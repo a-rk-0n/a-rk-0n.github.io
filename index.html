@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arkon (v1.0.1) — Systems Runtime &amp; Adaptation Toolkit for RWKV-7</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --card: #131a27;
+    --card2: #172030;
+    --border: #263248;
+    --txt: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #10b981;
+    --accent-dim: rgba(16,185,129,0.13);
+    --info: #38bdf8;
+    --info-dim: rgba(56,189,248,0.12);
+    --warn: #f59e0b;
+    --warn-dim: rgba(245,158,11,0.12);
+    --code: #070a10;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--txt);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    line-height: 1.58;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 72px; }
+  header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 18px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    font-family: Consolas, "JetBrains Mono", monospace; font-weight: 800; font-size: 21px;
+    padding: 6px 12px; border-radius: 8px; background: var(--accent-dim);
+    border: 1px solid var(--accent); color: var(--accent);
+  }
+  .tag-ver { font-size: 12.5px; color: var(--muted); font-family: Consolas, monospace; }
+  .lang-switch button {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    padding: 6px 13px; border-radius: 7px; cursor: pointer; font-weight: 700; font-size: 13px;
+  }
+  .lang-switch button.active { background: var(--accent); color: #04130d; border-color: var(--accent); }
+  .hero { padding: 30px 0 18px; }
+  h1 { font-size: 31px; line-height: 1.24; margin: 0 0 14px; letter-spacing: -0.3px; }
+  .lead { font-size: 16.5px; color: #cbd5e1; max-width: 940px; margin: 0 0 18px; }
+  .attrib-box {
+    background: var(--card2); border: 1px solid rgba(56,189,248,0.38); border-left: 4px solid var(--info);
+    border-radius: 10px; padding: 15px 18px; font-size: 14px; color: #e2e8f0; margin-bottom: 22px;
+  }
+  .attrib-box a { color: var(--info); text-decoration: none; font-weight: 600; }
+  .attrib-box a:hover { text-decoration: underline; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .pills a {
+    text-decoration: none; color: var(--txt); background: var(--card);
+    border: 1px solid var(--border); padding: 8px 14px; border-radius: 9px;
+    font-size: 13.5px; font-weight: 600; transition: border-color .15s;
+  }
+  .pills a:hover { border-color: var(--accent); color: var(--accent); }
+  .pills a.primary { background: var(--accent); color: #03150e; border-color: var(--accent); font-weight: 700; }
+  h2 { font-size: 21px; margin: 34px 0 12px; border-left: 3px solid var(--accent); padding-left: 12px; }
+  pre {
+    background: var(--code); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px 16px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13.5px; color: #a7f3d0;
+  }
+  table {
+    width: 100%; border-collapse: collapse; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13.3px; margin-top: 10px;
+  }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: #0f1522; color: #cbd5e1; font-weight: 700; }
+  tr:last-child td { border-bottom: none; }
+  .badge-rej {
+    display: inline-block; background: var(--warn-dim); color: var(--warn);
+    border: 1px solid rgba(245,158,11,.35); border-radius: 6px; padding: 2px 8px;
+    font-family: Consolas, monospace; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  .badge-ok {
+    display: inline-block; background: var(--accent-dim); color: var(--accent);
+    border: 1px solid rgba(16,185,129,.35); border-radius: 6px; padding: 2px 8px;
+    font-family: Consolas, monospace; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  .badge-exp {
+    display: inline-block; background: var(--info-dim); color: var(--info);
+    border: 1px solid rgba(56,189,248,.35); border-radius: 6px; padding: 2px 8px;
+    font-family: Consolas, monospace; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  .note { color: var(--muted); font-size: 13.5px; margin: 8px 0 0; }
+  footer {
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+    font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  [data-lang="en"] { display: none; }
+  body.en [data-lang="ru"] { display: none; }
+  body.en [data-lang="en"] { display: block; }
+  span[data-lang="en"] { display: none; }
+  body.en span[data-lang="ru"] { display: none; }
+  body.en span[data-lang="en"] { display: inline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">Arkon</div>
+      <div class="tag-ver">v1.0.1 · Apache-2.0 · Science(Honesty) = Result</div>
+    </div>
+    <div class="lang-switch">
+      <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div data-lang="ru">
+      <h1>Arkon — системный рантайм, целочисленные примитивы Q14.18 и инструментарий адаптации для рекуррентных моделей RWKV-7</h1>
+      <p class="lead">
+        Открытый инженерный набор поверх архитектуры <b>RWKV-7 («Goose»)</b>: автономный демон <code>arkond</code> (<code>Rust + C11 Q14.18</code>, <code>633 KiB</code>, <code>0</code> внешних крейтов),
+        кастомные VMEM-ядра <code>JAX Pallas</code> для <code>Google TPU v5e</code>, аналитические низкоранговые адаптеры гребневой регрессии Вудбери (<code>.arkplug</code>)
+        и внешние индексы точного возврата литералов (<code>ROSA-256</code>, <code>VSA</code>, <code>ARKENGTB</code>).
+      </p>
+    </div>
+
+    <div data-lang="en">
+      <h1>Arkon — Experimental Systems Runtime, Fixed-Point Q14.18 Primitives, and Adaptation Toolkit for RWKV-7</h1>
+      <p class="lead">
+        An open-source engineering toolkit built on top of the <b>RWKV-7 (“Goose”)</b> recurrent architecture: standalone <code>arkond</code> micro-daemon (<code>Rust + C11 Q14.18</code>, <code>633 KiB</code>, <code>0</code> external crates),
+        custom VMEM-resident <code>JAX Pallas</code> kernels for <code>Google TPU v5e</code>, closed-form Woodbury ridge-regression readout adapters (<code>.arkplug</code>),
+        and external exact-recall lookup indices (<code>ROSA-256</code>, <code>VSA</code>, <code>ARKENGTB</code>).
+      </p>
+    </div>
+
+    <div class="attrib-box" data-lang="ru">
+      <b>Происхождение базовой модели и атрибуция (Upstream Provenance):</b> Проект <code>Arkon</code> <b>не</b> обучал базовую <code>7.2B</code>-модель с нуля и не претендует на авторство архитектуры <code>RWKV-7</code>.
+      Архитектура <code>WKV-7</code>, свойство константного рекуррентного состояния (<code>0 Б</code> KV-кэша) и предобученный чекпоинт
+      <b><code>RWKV7-G1n-7.2B-20261212-ctx65536</code></b> созданы <b>Бо Пэном (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проектом RWKV</b>
+      (<a href="https://arxiv.org/abs/2503.14456">Peng et al., arXiv:2503.14456</a> · <a href="https://huggingface.co/BlinkDL/rwkv7-g1">BlinkDL/rwkv7-g1</a>, <code>Apache-2.0</code>; GGUF-квантизация <code>Q4_K_M</code> — <a href="https://huggingface.co/shoumenchougou/RWKV7-G1n-7.2B-GGUF">shoumenchougou</a>).
+      Побайтовый суффиксный автомат <code>ROSA-256</code> опирается на идею <b>BlinkDL RWKV-8 ROSA</b> (Rapid Online Suffix Automaton) и SAM-Decoding.
+    </div>
+
+    <div class="attrib-box" data-lang="en">
+      <b>Upstream Foundation &amp; Attribution:</b> <code>Arkon</code> did <b>not</b> pretrain the <code>7.2B</code> foundation model from scratch and does not claim authorship of the <code>RWKV-7</code> architecture.
+      The <code>WKV-7</code> recurrence, constant-size recurrent state (<code>0 B</code> KV-cache), and pretrained
+      <b><code>RWKV7-G1n-7.2B-20261212-ctx65536</code></b> weights were created by <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) and the RWKV Project</b>
+      (<a href="https://arxiv.org/abs/2503.14456">Peng et al., arXiv:2503.14456</a> · <a href="https://huggingface.co/BlinkDL/rwkv7-g1">BlinkDL/rwkv7-g1</a>, <code>Apache-2.0</code>; <code>Q4_K_M</code> GGUF quantization from <a href="https://huggingface.co/shoumenchougou/RWKV7-G1n-7.2B-GGUF">shoumenchougou</a>).
+      The byte-level suffix automaton <code>ROSA-256</code> follows <b>BlinkDL’s RWKV-8 ROSA</b> (Rapid Online Suffix Automaton) and SAM-Decoding lineage.
+    </div>
+
+    <div class="pills">
+      <a class="primary" href="https://github.com/a-rk-on/arkon">GitHub (a-rk-on/arkon)</a>
+      <a href="https://github.com/a-rk-on/arkon/tree/main/benchmarks">Reproducible Benchmarks</a>
+      <a href="https://huggingface.co/a-rk-on/arkon">Hugging Face (Weights &amp; Adapters)</a>
+      <a href="https://ollama.com/a-rk-on/arkon">Ollama (a-rk-on/arkon)</a>
+      <a href="https://crates.io/crates/arkond">crates.io (arkond)</a>
+      <a href="https://pypi.org/project/arkond/">PyPI (arkond)</a>
+      <a href="https://gitlab.com/a-rk-on/arkon">GitLab Mirror</a>
+      <a href="https://doi.org/10.5281/zenodo.25245858">Zenodo Archive DOI</a>
+    </div>
+
+    <pre># 1. Run unmodified RWKV7-G1n-7.2B (Q4_K_M, floating-point llama.cpp backend, ~5.2 GiB VRAM/RAM)
+ollama run a-rk-on/arkon
+
+# 2. Install &amp; verify standalone Rust + C11 Q14.18 fixed-point daemon (0 external crates, CPU bit-exact)
+cargo install arkond &amp;&amp; arkond --self-test
+
+# 3. Install Python TPU/Adapter toolkit &amp; run local verification suite
+pip install arkond</pre>
+  </section>
+
+  <section>
+    <h2><span data-lang="ru">1. Матрица трёх вычислительных бэкендов (без смешения свойств)</span><span data-lang="en">1. Backend Support Matrix (Three Distinct Execution Paths)</span></h2>
+    <p class="note">
+      <span data-lang="ru">Целочисленный демон <code>arkond</code>, квантованный <code>GGUF / Ollama</code> и <code>JAX Pallas TPU</code> — это три разных контура с разными численными гарантиями:</span>
+      <span data-lang="en">The fixed-point native daemon <code>arkond</code>, <code>GGUF / Ollama</code> inference, and the <code>JAX Pallas TPU</code> engine are separate implementations with distinct numerical guarantees:</span>
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th><span data-lang="ru">Возможность / Свойство</span><span data-lang="en">Capability / Property</span></th>
+          <th><code>GGUF / Ollama</code> (<code>llama.cpp</code>)</th>
+          <th><code>arkond</code> (<code>Rust + C11 Q14.18</code>)</th>
+          <th><code>python/arkon</code> (<code>JAX Pallas TPU &amp; NumPy</code>)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b><span data-lang="ru">Полный инференс 7.2B модели</span><span data-lang="en">Full 7.2B LLM text generation</span></b></td>
+          <td><span class="badge-ok">SUPPORTED</span> (<code>Q4_K_M</code>, <code>4.20 GiB</code> weights)</td>
+          <td><span class="badge-rej">UNSUPPORTED</span> (<span data-lang="ru">исполняет <code>.arkon</code> Q14.18 ядра, не <code>.gguf</code></span><span data-lang="en">runs <code>.arkon</code> Q14.18 kernels, not <code>.gguf</code></span>)</td>
+          <td><span class="badge-ok">SUPPORTED</span> (<code>TPU v5e-1 / v5e-8</code>, <code>BF16 / W8A16 / W4A16</code>)</td>
+        </tr>
+        <tr>
+          <td><b><span data-lang="ru">Арифметика вычислений</span><span data-lang="en">Numerical Arithmetic</span></b></td>
+          <td>Floating-point (<code>Q4_K_M → FP16/FP32</code>)</td>
+          <td><b>Integer <code>Q14.18</code></b> (<code>int32</code> state, <code>int64</code> accum + clamp)</td>
+          <td>Floating-point (<code>BF16 / FP32</code> MXU)</td>
+        </tr>
+        <tr>
+          <td><b><span data-lang="ru">Побитовый кросс-ISA SHA-256</span><span data-lang="en">Cross-ISA Bit-Exact SHA-256</span></b></td>
+          <td><b><span data-lang="ru">Нет</span><span data-lang="en">No</span></b> (<span data-lang="ru">обычный FP-дрейф CPU/CUDA/Metal</span><span data-lang="en">standard FP rounding drift across CPU/CUDA/Metal</span>)</td>
+          <td><span class="badge-ok">VERIFIED IN CI</span> (<b><code>Linux x86_64 == Linux ARM64</code></b>)</td>
+          <td><b><span data-lang="ru">Нет</span><span data-lang="en">No</span></b> (XLA <code>BF16</code> floating-point)</td>
+        </tr>
+        <tr>
+          <td><b><span data-lang="ru">Точный размер состояния 7.2B (8 650 752 скаляров)</span><span data-lang="en">Exact 7.2B Recurrent State Size (8,650,752 scalars)</span></b></td>
+          <td><b><code>16.50 MiB</code></b> (<code>FP16</code>, 2 B/elem) + <code>4.20 GiB</code> weights</td>
+          <td><b><code>33.00 MiB</code></b> (<code>int32 Q14.18</code>, 4 B/elem; <code>self-test</code> hashes reference vector)</td>
+          <td><b><code>16.50 MiB</code></b> (<code>BF16</code>, 2 B/elem) + HBM weights</td>
+        </tr>
+        <tr>
+          <td><b><span data-lang="ru">Аналитические адаптеры Вудбери (<code>.arkplug</code>)</span><span data-lang="en">Closed-Form Woodbury Readout Adapters (<code>.arkplug</code>)</span></b></td>
+          <td><span class="badge-rej">UNSUPPORTED</span></td>
+          <td><span class="badge-ok">SUPPORTED</span> (<code>ARKHAL01</code> 64B-aligned <code>mmap</code> arena)</td>
+          <td><span class="badge-ok">SUPPORTED</span> (dual ridge solver + eval)</td>
+        </tr>
+        <tr>
+          <td><b><span data-lang="ru">Внешний индекс точного возврата (<code>ROSA-256 / VSA</code>)</span><span data-lang="en">External Exact-Recall Index (<code>ROSA-256 / VSA</code>)</span></b></td>
+          <td><span class="badge-exp">PYTHON SIDECAR</span> (<code>benchmarks/</code>)</td>
+          <td><span class="badge-ok">SUPPORTED</span> (UTF-8 <code>ROSA-256</code> drafter)</td>
+          <td><span class="badge-ok">SUPPORTED</span></td>
+        </tr>
+        <tr>
+          <td><b><span data-lang="ru">Доменный роутинг <code>5 × r=32</code> адаптеров (<code>Stage C2</code>)</span><span data-lang="en">5-Branch <code>r=32</code> Low-Rank Adapter Routing (<code>Stage C2</code>)</span></b></td>
+          <td><span class="badge-rej">UNSUPPORTED</span></td>
+          <td><span class="badge-rej">UNSUPPORTED</span></td>
+          <td><span class="badge-exp">EXPERIMENTAL</span> (<code>43.16M</code> adapter params over frozen <code>7.2B</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span data-lang="ru">2. Архитектурное сравнение и честная бухгалтерия памяти</span><span data-lang="en">2. Architecture Comparison &amp; Honest Memory Accounting</span></h2>
+    <p class="note">
+      <span data-lang="ru">Полная память любой системы равна <code>M_total(n) = M_weights + M_state + M_index(n)</code>. Статические веса <code>7.2B</code> (<code>4.20 GiB Q4_K_M</code>) всегда лежат в RAM/VRAM (модель не предназначена для 16-МБ микроконтроллеров).</span>
+      <span data-lang="en">Total system memory is <code>M_total(n) = M_weights + M_state + M_index(n)</code>. Static <code>7.2B</code> weights (<code>4.20 GiB Q4_K_M</code>) always reside in RAM/VRAM (this is not a 16 MiB microcontroller model).</span>
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th><span data-lang="ru">Инженерная ось</span><span data-lang="en">Engineering Axis</span></th>
+          <th><span data-lang="ru">GQA Трансформер (Llama-3.1-8B / Qwen2.5-7B)</span><span data-lang="en">GQA Transformer (Llama-3.1-8B / Qwen2.5-7B)</span></th>
+          <th><span data-lang="ru">Гибрид SSM + Attention (Mamba-2 + GQA)</span><span data-lang="en">Hybrid SSM + Attention (Mamba-2 + GQA)</span></th>
+          <th><span data-lang="ru">RWKV-7 (7.2B) + Инструментарий Arkon</span><span data-lang="en">RWKV-7 (7.2B) + Arkon Toolkit</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b><span data-lang="ru">Память контекста 4K → 64K токенов (BF16, без весов)</span><span data-lang="en">Context State / KV Footprint at 4K → 64K Tokens (BF16, excl. weights)</span></b></td>
+          <td>Llama-3.1-8B (<code>128 KiB/tok</code>): <code>512 MiB → 8.0 GiB</code><br>Qwen2.5-7B (<code>56 KiB/tok</code>): <code>224 MiB → 3.5 GiB</code><br><span style="color:var(--muted)">(снижается при INT8/INT4 KV или SWA)</span></td>
+          <td><code>~64–160 MiB → ~1.0–2.5 GiB</code> KV + фиксированный SSM-стейт</td>
+          <td><b>Чистый RWKV-7 (<code>FP16/BF16</code>): <code>16.50 MiB → 16.50 MiB</code></b> (<code>0 B</code> KV)<br>В <code>int32 Q14.18</code>: <code>33.00 MiB</code> константно</td>
+        </tr>
+        <tr>
+          <td><b><span data-lang="ru">Стоимость внешнего индекса точного возврата M_index(n)</span><span data-lang="en">External Exact-Recall Index Cost M_index(n)</span></b></td>
+          <td>Не требуется в пределах окна KV-кэша (точные токены уже лежат в VRAM)</td>
+          <td>Обеспечивается оставшимися слоями <code>Attention</code></td>
+          <td><b>Честный компромисс:</b> без индекса — <code>0 B</code>, но <code>16.50 MiB</code> матрица теряет длинные случайные ключи; с онлайн-автоматом <code>ROSA-256</code> — <code>0 B</code> VRAM, но <b><code>O(n)</code> в RAM CPU</b> (или фикс. буфер с вытеснением)</td>
+        </tr>
+        <tr>
+          <td><b><span data-lang="ru">Асимптотика генерации 1 токена от длины n</span><span data-lang="en">Asymptotic Per-Token Decode Cost vs. Context n</span></b></td>
+          <td><code>O(n)</code> чтение KV-кэша на каждый токен</td>
+          <td><code>O(n)</code> на сохранённых слоях <code>Attention</code></td>
+          <td><b><code>O(1)</code> в ядре RWKV-7</b> (<code>~38.4 tok/s</code> при <code>bs=1</code>, <code>~72.5 tok/s</code> при <code>4</code> потоках на <code>Tesla T4</code>)</td>
+        </tr>
+        <tr>
+          <td><b><span data-lang="ru">Быстрая доменная подстройка vs. глубокая LoRA</span><span data-lang="en">Fast Readout Adaptation vs. Full Nonlinear LoRA</span></b></td>
+          <td>Градиентная <code>LoRA</code> меняет все 32 нелинейных слоя; линейный ридаут тоже применим</td>
+          <td>Градиентная <code>LoRA</code> / линейный ридаут</td>
+          <td><b>Два режима в Arkon:</b> (1) замкнутая dual ridge-регрессия Вудбери <code>W* = Xᵀ(XXᵀ+λI)⁻¹Y</code> на замороженных признаках (<code>58.85 мс</code> решатель, линейный ридаут, <i>не</i> замена полной LoRA); (2) обученные <code>5×r=32</code> адаптеры <code>C2</code></td>
+        </tr>
+        <tr>
+          <td><b><span data-lang="ru">Ветвление состояния / откат (State-Fork)</span><span data-lang="en">State Forking &amp; Rollback</span></b></td>
+          <td><code>PagedAttention / Prefix CoW</code> делит общий префикс без полного копирования; новые ветки растят KV</td>
+          <td>Копирование SSM-буферов + CoW страниц KV</td>
+          <td><b>Снимок всего <code>16.50 MiB</code> состояния RWKV-7 в один буфер <code>.arkdb</code></b> (детерминированный <code>SAVEPOINT</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span data-lang="ru">3. Воспроизводимые бенчмарки на GPU Tesla T4 (скрипты в <code>benchmarks/</code>)</span><span data-lang="en">3. Reproducible Standard Benchmarks on Tesla T4 GPU (Scripts in <code>benchmarks/</code>)</span></h2>
+    <p class="note">
+      <span data-lang="ru">Измерено напрямую на <code>Tesla T4</code> на чекпоинте <code>RWKV7-G1n-7.2B-20261212 (Q4_K_M, SHA-256: 3b69c8d2...)</code> при <code>temperature = 0.0, seed = 42</code>. Полные скрипты и сырой JSON лежат в <a href="https://github.com/a-rk-on/arkon/tree/main/benchmarks" style="color:var(--accent)"><code>benchmarks/</code></a>.</span>
+      <span data-lang="en">Measured directly on <code>Tesla T4</code> using <code>RWKV7-G1n-7.2B-20261212 (Q4_K_M, SHA-256: 3b69c8d2...)</code> at <code>temperature = 0.0, seed = 42</code>. Runnable scripts and raw JSON outputs are committed in <a href="https://github.com/a-rk-on/arkon/tree/main/benchmarks" style="color:var(--accent)"><code>benchmarks/</code></a>.</span>
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Benchmark</th>
+          <th>Dataset &amp; Protocol</th>
+          <th>Score (<code>RWKV7-G1n-7.2B Q4_K_M</code>)</th>
+          <th>Wilson 95% CI</th>
+          <th>Notes &amp; Attribution</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>HumanEval (Python <code>pass@1</code>)</b></td>
+          <td><code>openai/openai_humaneval</code> (<code>N = 50</code> tasks <code>0..49</code>, official unit tests)</td>
+          <td><b><code>42 / 50 (84.0%)</code></b></td>
+          <td><code>[71.49%, 91.66%]</code></td>
+          <td>Upstream <code>BlinkDL/rwkv7-g1</code> capability; <code>v1.0.1 Modelfile</code> removes forced <code>System✿</code> prefix (<code>0.0 pp</code> wrapper loss)</td>
+        </tr>
+        <tr>
+          <td><b>GSM8K (Math CoT <code>&lt;think&gt;</code>)</b></td>
+          <td><code>openai/gsm8k</code> test split (<code>N = 50</code> tasks <code>0..49</code>, exact numeric match)</td>
+          <td><b><code>39 / 50 (78.0%)</code></b></td>
+          <td><code>[64.76%, 87.25%]</code></td>
+          <td>Native <code>RWKV7-G1n</code> Chain-of-Thought reasoning</td>
+        </tr>
+        <tr>
+          <td><b>MMLU (5 STEM/CS/Logic subjects)</b></td>
+          <td><code>cais/mmlu</code> test (<code>N = 50</code>, 0-shot exact A/B/C/D)</td>
+          <td><b><code>22 / 50 (44.0%)</code></b></td>
+          <td><code>[31.16%, 57.69%]</code></td>
+          <td>High-school CS &amp; Physics, College Math, ML, Logical Fallacies</td>
+        </tr>
+        <tr>
+          <td><b>Q14.18 vs. FP64 Reference (<code>T = 65,536</code>)</b></td>
+          <td><code>bench_q14_numerics_and_woodbury.py</code> (<code>D = 64</code> DPLR head)</td>
+          <td><b><code>RMSE = 5.1e-06</code></b> (normal decay)<br><code>RMSE = 0.0001685</code> (near-unit <code>w ≥ 0.999</code>)</td>
+          <td><code>0</code> saturations</td>
+          <td>Verified bit-exact across <code>x86_64</code> &amp; <code>ARM64</code> in GitHub Actions CI; near-unit decay quantization limit reported openly</td>
+        </tr>
+        <tr>
+          <td><b>Dual Woodbury vs. Primal 4096×4096 Ridge</b></td>
+          <td><code>d = 4096, N_train = 512, K = 32</code> (CPU solver time isolated)</td>
+          <td><b><code>58.85 ms</code> vs. <code>2222.33 ms</code> (<code>37.76×</code>)</b></td>
+          <td><code>max|ΔW| = 1.47e-15</code></td>
+          <td>Held-out acc: <code>6.64%</code> (exact algebraic match to primal ridge; excludes 7.2B forward pass)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 style="margin-top:26px"><span data-lang="ru">3.1. Стресс-тест памяти и точного возврата ключа (Passkey NIAH: чистый RWKV-7 против RWKV-7 + ROSA-256)</span><span data-lang="en">3.1. VRAM Scaling &amp; Passkey Needle-In-A-Haystack Ablation (Plain RWKV-7 vs. RWKV-7 + ROSA-256)</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Context Tokens</th>
+          <th>GPU VRAM (<code>nvidia-smi</code>)</th>
+          <th>Decode Speed (<code>T4</code>)</th>
+          <th>Plain <code>RWKV-7</code> State Only (<code>0 B</code> index)</th>
+          <th><code>RWKV-7 + ROSA-256</code> Index</th>
+          <th><code>ROSA-256</code> Host CPU RAM (<code>O(n)</code> accounted!)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>512</code></td><td><code>4,749 MiB</code></td><td><code>38.37 tok/s</code></td><td><code>3/3</code> (100.0%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>120.6 KiB</code> (4,919 states)</td></tr>
+        <tr><td><code>2,048</code></td><td><code>4,757 MiB</code></td><td><code>38.26 tok/s</code></td><td><code>3/3</code> (100.0%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>468.7 KiB</code> (19,736 states)</td></tr>
+        <tr><td><code>8,192</code></td><td><code>5,091 MiB</code></td><td><code>35.67 tok/s</code></td><td><code>3/3</code> (100.0%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>1885.9 KiB</code> (80,068 states)</td></tr>
+        <tr><td><code>16,384</code></td><td><code>5,093 MiB</code></td><td><code>38.12 tok/s</code></td><td><code>1/3</code> (33.3%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>3765.3 KiB</code> (160,081 states)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span data-lang="ru">4. Отрицательные результаты и отвергнутые гипотезы (Exploratory Pilots)</span><span data-lang="en">4. Negative Results &amp; Rejected Hypotheses (Exploratory Pilots)</span></h2>
+    <p class="note">
+      <span data-lang="ru">Пилотные внутренние проверки (выборки <code>n = 48..80</code> без поправки на множественные сравнения; публикуются в стандартной инженерной терминологии как журнал того, что было исключено из кода):</span>
+      <span data-lang="en">Exploratory internal ablation pilots (sample sizes <code>n = 48..80</code>, unadjusted for multiple comparisons; documented in plain engineering terms to record mechanisms excluded from production):</span>
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th><span data-lang="ru">Проверенный механизм</span><span data-lang="en">Tested Mechanism</span></th>
+          <th><span data-lang="ru">Наблюдение и причина отказа</span><span data-lang="en">Empirical Finding &amp; Failure Mode</span></th>
+          <th><span data-lang="ru">Статус</span><span data-lang="en">Action</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Orthogonal Procrustes Alignment across Middle Layers (<code>L13..L24</code>)</b></td>
+          <td>Reduced held-out token accuracy (<code>86.86% → 86.38%</code>, <code>-0.48 pp</code>) due to cross-layer representation drift.</td>
+          <td><span class="badge-rej">EXCLUDED</span></td>
+        </tr>
+        <tr>
+          <td><b>Early-Layer Adapter Routing (<code>L6</code> &amp; Layer-0 Lexical Prefetch)</b></td>
+          <td>Paraphrased prompts without lexical overlap yielded only <code>33.33%</code> routing accuracy at <code>L6</code> and <code>14.58%</code> agreement at Layer-0 vs. late-layer (<code>L20..L28</code>) pooling.</td>
+          <td><span class="badge-rej">EXCLUDED</span></td>
+        </tr>
+        <tr>
+          <td><b>Post-Training 1.58-bit Ternary PTQ &amp; Uncalibrated Hard Top-4 FFN Pruning (<code>C1</code>)</b></td>
+          <td>Without QAT or fine-tuning, hard Top-4 FFN cluster pruning lost <code>5.41%</code> per-layer activation energy, degrading multi-step code generation across 32 layers.</td>
+          <td><span class="badge-rej">EXCLUDED</span></td>
+        </tr>
+        <tr>
+          <td><b>Non-Local Cross-Layer Skip Connections &amp; Heuristic State Gain on Frozen Trunk</b></td>
+          <td>Injecting untrained skip connections perturbed frozen LayerNorm calibration; heuristic multiplicative gain underperformed native <code>WKV-7</code> DPLR decay.</td>
+          <td><span class="badge-rej">EXCLUDED</span></td>
+        </tr>
+        <tr>
+          <td><b>Multi-Step Inverse State-Transition Division</b></td>
+          <td>Repeated inverse division amplifies rounding noise exponentially when decay eigenvalues approach zero; rollback uses direct <code>.arkdb</code> buffer snapshots instead.</td>
+          <td><span class="badge-rej">BOUNDED</span></td>
+        </tr>
+        <tr>
+          <td><b>Forced Default <code>System✿</code> Identity Prefix on <code>RWKV7-G1n</code> (<code>v1.0.0</code> → Fixed in <code>v1.0.1</code>)</b></td>
+          <td>Injecting a mandatory <code>System✿...✿</code> header ahead of <code>User✿</code> reduced 0-shot accuracy on our 10-task parity probe (HumanEval <code>100% → 80%</code>, MMLU <code>70% → 40%</code>). Fixed in <code>v1.0.1</code> by setting <code>SYSTEM ""</code> (pure upstream prompt parity).</td>
+          <td><span class="badge-ok">FIXED IN v1.0.1</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span data-lang="ru">5. Артефакты релиза v1.0.1 и криптографические SHA-256</span><span data-lang="en">5. Release v1.0.1 Artifacts &amp; Cryptographic SHA-256 Manifest</span></h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Artifact</th>
+          <th><span data-lang="ru">Описание и происхождение</span><span data-lang="en">Description &amp; Provenance</span></th>
+          <th>Size</th>
+          <th>SHA-256</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>arkon2-7b2-Q4_K_M.gguf</code></td>
+          <td>Unmodified upstream <b><code>BlinkDL/rwkv7-g1</code> (<code>RWKV7-G1n-7.2B-20261212-ctx65536</code>)</b> quantized to <code>Q4_K_M</code> (<code>Apache-2.0</code>, for <code>Ollama / llama.cpp</code>)</td>
+          <td>4.20 GiB</td>
+          <td><code>3b69c8d284d8496b...3384</code></td>
+        </tr>
+        <tr>
+          <td><code>rwkv7_7b2_c2_top2_5x_r32_adapters.npz</code></td>
+          <td>5 low-rank domain FFN adapter branches (<code>r = 32</code>) + Top-2 router (<code>43.16M</code> adapter params; requires frozen <code>7.2B</code> base, <b>not</b> a standalone model)</td>
+          <td>44.41 MiB</td>
+          <td><code>24dfb61aa373b990...d692</code></td>
+        </tr>
+        <tr>
+          <td><code>arkond-linux-x86_64</code></td>
+          <td>Standalone <code>Rust + Portable C11 Q14.18</code> fixed-point daemon (<code>0</code> external crates, verified on <code>x86_64</code> &amp; <code>ARM64</code>)</td>
+          <td>633.3 KiB</td>
+          <td><code>__SHA_ARKOND_SHO...RT__</code></td>
+        </tr>
+        <tr>
+          <td><code>arkon_aux_modules_v1_0_1.tar.gz</code></td>
+          <td>Auxiliary lookup tables: <code>lexical_stop_filter_v1.bin</code> (<code>11.16 KiB</code> pattern table), <code>vsa16384_index_v1.npz</code>, <code>arkengtb_core_64k.bin</code></td>
+          <td>156.7 KiB</td>
+          <td><code>__SHA_RUNTIME_SH...RT__</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <div>Arkon v1.0.1 (`a-rk-on`) · Apache-2.0 · Upstream RWKV-7 © Bo Peng (BlinkDL) &amp; RWKV Project</div>
+    <div>Zenodo Archive DOI: 10.5281/zenodo.25245858 (self-deposited software snapshot) · Mike Mantush</div>
+  </footer>
+</div>
+<script>
+function setLang(l) {
+  document.body.classList.toggle('en', l === 'en');
+  document.getElementById('btn-ru').classList.toggle('active', l === 'ru');
+  document.getElementById('btn-en').classList.toggle('active', l === 'en');
+}
+</script>
+</body>
+</html>
