@@ -1,462 +1,1281 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arkon (v1.0.1) — Systems Runtime &amp; Adaptation Toolkit for RWKV-7</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arkon (Ark-On · a-rk-on) — Приватная локальная нейросеть и рантайм фиксированной памяти на базе RWKV-7</title>
+<meta name="description" content="Arkon (Ark-On) — локальная приватная нейросеть и системный инструментарий на базе RWKV-7 (BlinkDL, Apache-2.0). 0 байт в облако, константное состояние диалога 16.50 МБ, демон arkond 633 КБ (Rust+C11 Q14.18). Без претензий на AGI/SI.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Arkon (a-rk-on)",
+  "version": "1.0.1",
+  "license": "https://www.apache.org/licenses/LICENSE-2.0",
+  "codeRepository": "https://github.com/a-rk-on/arkon",
+  "url": "https://a-rk-on.github.io",
+  "identifier": "https://doi.org/10.5281/zenodo.25248766",
+  "description": "Local private recurrent language model distribution and experimental systems toolkit built on RWKV-7 (Bo Peng / BlinkDL, arXiv:2503.14456, Apache-2.0): GGUF Q4_K_M for Ollama (16.50 MiB FP16 state + 4.27 GiB weights), standalone 633.4 KiB Rust+C11 Q14.18 fixed-point daemon arkond (verified bit-exact on x86_64 and ARM64), JAX Pallas TPU v5e kernels, closed-form dual Woodbury ridge readout adapters, and ROSA-256 exact-recall suffix index."
+}
+</script>
 <style>
-  :root {
-    --bg: #0b0f17;
-    --card: #131a27;
-    --card2: #172030;
-    --border: #263248;
-    --txt: #f1f5f9;
-    --muted: #94a3b8;
-    --accent: #10b981;
-    --accent-dim: rgba(16,185,129,0.13);
-    --info: #38bdf8;
-    --info-dim: rgba(56,189,248,0.12);
-    --warn: #f59e0b;
-    --warn-dim: rgba(245,158,11,0.12);
-    --code: #070a10;
+  :root, html[data-theme="light"] {
+    --bg: #ffffff;
+    --bg-alt: #f5f5f5;
+    --card: #ffffff;
+    --ink: #0a0a0a;
+    --ink-soft: #262626;
+    --muted: #525252;
+    --border: #d4d4d4;
+    --border-strong: #0a0a0a;
+    --pill-bg: #0a0a0a;
+    --pill-fg: #ffffff;
+    --code-bg: #f4f4f5;
+    --code-fg: #09090b;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  html[data-theme="dark"] {
+    --bg: #0a0a0a;
+    --bg-alt: #141414;
+    --card: #111111;
+    --ink: #fafafa;
+    --ink-soft: #e5e5e5;
+    --muted: #a3a3a3;
+    --border: #2e2e2e;
+    --border-strong: #fafafa;
+    --pill-bg: #fafafa;
+    --pill-fg: #0a0a0a;
+    --code-bg: #171717;
+    --code-fg: #f4f4f5;
+    --shadow: 0 1px 4px rgba(0,0,0,0.4);
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--txt);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
-    line-height: 1.58;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
+    transition: background-color .15s ease, color .15s ease;
   }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 72px; }
-  header {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 18px; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap;
+  a { color: var(--ink); text-underline-offset: 3px; font-weight: 600; }
+  a:hover { opacity: 0.75; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    border: 1px solid var(--border);
+    word-break: break-word;
   }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .logo {
-    font-family: Consolas, "JetBrains Mono", monospace; font-weight: 800; font-size: 21px;
-    padding: 6px 12px; border-radius: 8px; background: var(--accent-dim);
-    border: 1px solid var(--accent); color: var(--accent);
-  }
-  .tag-ver { font-size: 12.5px; color: var(--muted); font-family: Consolas, monospace; }
-  .lang-switch button {
-    background: var(--card); color: var(--muted); border: 1px solid var(--border);
-    padding: 6px 13px; border-radius: 7px; cursor: pointer; font-weight: 700; font-size: 13px;
-  }
-  .lang-switch button.active { background: var(--accent); color: #04130d; border-color: var(--accent); }
-  .hero { padding: 30px 0 18px; }
-  h1 { font-size: 31px; line-height: 1.24; margin: 0 0 14px; letter-spacing: -0.3px; }
-  .lead { font-size: 16.5px; color: #cbd5e1; max-width: 940px; margin: 0 0 18px; }
-  .attrib-box {
-    background: var(--card2); border: 1px solid rgba(56,189,248,0.38); border-left: 4px solid var(--info);
-    border-radius: 10px; padding: 15px 18px; font-size: 14px; color: #e2e8f0; margin-bottom: 22px;
-  }
-  .attrib-box a { color: var(--info); text-decoration: none; font-weight: 600; }
-  .attrib-box a:hover { text-decoration: underline; }
-  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
-  .pills a {
-    text-decoration: none; color: var(--txt); background: var(--card);
-    border: 1px solid var(--border); padding: 8px 14px; border-radius: 9px;
-    font-size: 13.5px; font-weight: 600; transition: border-color .15s;
-  }
-  .pills a:hover { border-color: var(--accent); color: var(--accent); }
-  .pills a.primary { background: var(--accent); color: #03150e; border-color: var(--accent); font-weight: 700; }
-  h2 { font-size: 21px; margin: 34px 0 12px; border-left: 3px solid var(--accent); padding-left: 12px; }
   pre {
-    background: var(--code); border: 1px solid var(--border); border-radius: 10px;
-    padding: 14px 16px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13.5px; color: #a7f3d0;
+    background: var(--code-bg);
+    color: var(--code-fg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.55;
+    margin: 12px 0;
+  }
+  pre code { border: none; padding: 0; background: transparent; font-size: inherit; word-break: normal; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-weight: 900;
+    font-size: 19px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    letter-spacing: 0.4px;
+  }
+  .brand-sub {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-group {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .btn-group button, .btn-toggle {
+    appearance: none;
+    background: var(--bg);
+    color: var(--ink);
+    border: none;
+    padding: 7px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .btn-group button + button { border-left: 1px solid var(--border); }
+  .btn-group button.active {
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+  }
+  .btn-toggle {
+    border: 1px solid var(--border-strong);
+    border-radius: 9px;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 18px 72px;
+  }
+
+  /* Hero & Name Decoding */
+  .hero {
+    padding: 12px 0 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+    letter-spacing: -0.5px;
+  }
+  .hero-lead {
+    font-size: clamp(16px, 2.1vw, 18.5px);
+    color: var(--ink-soft);
+    max-width: 920px;
+    margin: 0 0 20px;
+  }
+  .name-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 14px;
+    margin: 18px 0 22px;
+  }
+  .box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .box-strong {
+    border: 2px solid var(--border-strong);
+  }
+  .box h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .box p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .decode-pills {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .decode-pills div {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+  .kbadge {
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-weight: 800;
+    font-size: 12.5px;
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    padding: 2px 8px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+
+  /* Big Audience Switcher Banner */
+  .mode-bar {
+    margin: 26px 0 24px;
+    padding: 8px;
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mode-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    padding: 13px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s ease;
+  }
+  .mode-btn.active {
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    border-color: var(--border-strong);
+  }
+  .mode-btn .m-title {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 800;
+  }
+  .mode-btn .m-sub {
+    display: block;
+    font-size: 12.5px;
+    opacity: 0.82;
+    margin-top: 2px;
+  }
+
+  h2 {
+    font-size: clamp(20px, 2.8vw, 25px);
+    margin: 34px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-strong);
+    letter-spacing: -0.2px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 16px;
+  }
+  .svg-wrap {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: center;
+  }
+  .svg-wrap svg {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .benefit-num {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    font-weight: 800;
+    font-size: 14px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+
+  .cmd-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--code-bg);
+    border: 2px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+  .cmd-box code {
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 0;
+  }
+  .copy-btn {
+    appearance: none;
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    min-height: 36px;
+  }
+
+  .links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 16px;
+  }
+  .btn-link {
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    font-size: 13.5px;
+    font-weight: 700;
+    background: var(--bg);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+  }
+  .btn-link.primary {
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+  }
+
+  /* Responsive Scrollable Tables for Mobile & Laptop */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 12px 0;
+    background: var(--card);
   }
   table {
-    width: 100%; border-collapse: collapse; background: var(--card);
-    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; font-size: 13.3px; margin-top: 10px;
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 620px;
   }
-  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-  th { background: #0f1522; color: #cbd5e1; font-weight: 700; }
+  th, td {
+    padding: 11px 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--bg-alt);
+    font-weight: 800;
+    color: var(--ink);
+  }
   tr:last-child td { border-bottom: none; }
-  .badge-rej {
-    display: inline-block; background: var(--warn-dim); color: var(--warn);
-    border: 1px solid rgba(245,158,11,.35); border-radius: 6px; padding: 2px 8px;
-    font-family: Consolas, monospace; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+
+  .tag {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    white-space: nowrap;
   }
-  .badge-ok {
-    display: inline-block; background: var(--accent-dim); color: var(--accent);
-    border: 1px solid rgba(16,185,129,.35); border-radius: 6px; padding: 2px 8px;
-    font-family: Consolas, monospace; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  .tag-solid {
+    background: var(--pill-bg);
+    color: var(--pill-fg);
   }
-  .badge-exp {
-    display: inline-block; background: var(--info-dim); color: var(--info);
-    border: 1px solid rgba(56,189,248,.35); border-radius: 6px; padding: 2px 8px;
-    font-family: Consolas, monospace; font-size: 11.5px; font-weight: 700; white-space: nowrap;
+
+  .note {
+    font-size: 14px;
+    color: var(--muted);
+    margin: 8px 0 12px;
   }
-  .note { color: var(--muted); font-size: 13.5px; margin: 8px 0 0; }
-  footer {
-    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
-    font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-  }
+
+  /* View visibility (both stay in DOM for AI crawlers; CSS switches focus cleanly) */
+  body[data-view="human"] #section-ai { display: none; }
+  body[data-view="ai"] #section-human { display: none; }
+  body[data-view="both"] #section-human,
+  body[data-view="both"] #section-ai { display: block; }
+
+  /* Bilingual visibility */
   [data-lang="en"] { display: none; }
   body.en [data-lang="ru"] { display: none; }
   body.en [data-lang="en"] { display: block; }
   span[data-lang="en"] { display: none; }
   body.en span[data-lang="ru"] { display: none; }
   body.en span[data-lang="en"] { display: inline; }
+  svg [data-lang="en"] { display: none; }
+  body.en svg [data-lang="ru"] { display: none; }
+  body.en svg [data-lang="en"] { display: inline; }
+
+  footer {
+    margin-top: 52px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 680px) {
+    .topbar-inner { padding: 10px 14px; }
+    .brand-sub { display: none; }
+    .mode-bar { grid-template-columns: 1fr; }
+    .wrap { padding: 18px 14px 56px; }
+    .box { padding: 15px; }
+    .cmd-box { flex-direction: column; align-items: stretch; }
+    .copy-btn { width: 100%; }
+  }
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div class="brand">
-      <div class="logo">Arkon</div>
-      <div class="tag-ver">v1.0.1 · Apache-2.0 · Science(Honesty) = Result</div>
-    </div>
-    <div class="lang-switch">
-      <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
-      <button id="btn-en" onclick="setLang('en')">EN</button>
-    </div>
-  </header>
+<body data-view="human">
 
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="logo">Arkon</span>
+      <span class="brand-sub">Ark-On · a-rk-on · v1.0.1</span>
+    </div>
+    <div class="controls">
+      <button class="btn-toggle" id="btn-theme" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme">
+        <span id="theme-icon">🌙</span>
+        <span data-lang="ru" id="theme-lbl-ru">Тёмная</span>
+        <span data-lang="en" id="theme-lbl-en">Dark</span>
+      </button>
+      <div class="btn-group" role="group" aria-label="Language">
+        <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- ======================== HERO & NAME MEANING ======================== -->
   <section class="hero">
+    <div class="eyebrow">
+      <span data-lang="ru">Наука(Честность) = Результат · Локальная модель · 0 байт в облако · Мы не AGI и не SI</span>
+      <span data-lang="en">Science(Honesty) = Result · 100% Local &amp; Private · 0 Bytes Sent Out · Not AGI / Not SI</span>
+    </div>
+
     <div data-lang="ru">
-      <h1>Arkon — системный рантайм, целочисленные примитивы Q14.18 и инструментарий адаптации для рекуррентных моделей RWKV-7</h1>
-      <p class="lead">
-        Открытый инженерный набор поверх архитектуры <b>RWKV-7 («Goose»)</b>: автономный демон <code>arkond</code> (<code>Rust + C11 Q14.18</code>, <code>633 KiB</code>, <code>0</code> внешних крейтов),
-        кастомные VMEM-ядра <code>JAX Pallas</code> для <code>Google TPU v5e</code>, аналитические низкоранговые адаптеры гребневой регрессии Вудбери (<code>.arkplug</code>)
-        и внешние индексы точного возврата литералов (<code>ROSA-256</code>, <code>VSA</code>, <code>ARKENGTB</code>).
+      <h1>Arkon (<code>Ark-On</code>) — ваш личный локальный ИИ-ковчег, который никуда ничего не отправляет и не переполняет память на длинных текстах</h1>
+      <p class="hero-lead">
+        Бесплатная локальная нейросеть и набор инструментов на базе открытой рекуррентной архитектуры <b>RWKV-7</b> (автор базовой модели — <b>Бо Пэн / <a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a></b>, лицензия <code>Apache-2.0</code>). Работает полностью на вашем ноутбуке или ПК без интернета, сохраняя 100% приватность. Честно без хайпа: это прикладная математическая модель, а не «сверхразум» (<code>SI / ASI</code>) и не «общий интеллект» (<code>AGI</code>).
       </p>
     </div>
 
     <div data-lang="en">
-      <h1>Arkon — Experimental Systems Runtime, Fixed-Point Q14.18 Primitives, and Adaptation Toolkit for RWKV-7</h1>
-      <p class="lead">
-        An open-source engineering toolkit built on top of the <b>RWKV-7 (“Goose”)</b> recurrent architecture: standalone <code>arkond</code> micro-daemon (<code>Rust + C11 Q14.18</code>, <code>633 KiB</code>, <code>0</code> external crates),
-        custom VMEM-resident <code>JAX Pallas</code> kernels for <code>Google TPU v5e</code>, closed-form Woodbury ridge-regression readout adapters (<code>.arkplug</code>),
-        and external exact-recall lookup indices (<code>ROSA-256</code>, <code>VSA</code>, <code>ARKENGTB</code>).
+      <h1>Arkon (<code>Ark-On</code>) — Your Always-On Local Private AI Ark That Sends Nothing to the Cloud and Never Bloats Dialogue Memory</h1>
+      <p class="hero-lead">
+        A free local neural model distribution and systems toolkit built on the open-source <b>RWKV-7</b> recurrent architecture (base model by <b>Bo Peng / <a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a></b>, <code>Apache-2.0</code>). Runs 100% offline on your own laptop or PC with complete privacy. Zero hype: this is a practical mathematical language model — not Artificial General Intelligence (<code>AGI</code>) and not Superintelligence (<code>SI / ASI</code>).
       </p>
     </div>
 
-    <div class="attrib-box" data-lang="ru">
-      <b>Происхождение базовой модели и атрибуция (Upstream Provenance):</b> Проект <code>Arkon</code> <b>не</b> обучал базовую <code>7.2B</code>-модель с нуля и не претендует на авторство архитектуры <code>RWKV-7</code>.
-      Архитектура <code>WKV-7</code>, свойство константного рекуррентного состояния (<code>0 Б</code> KV-кэша) и предобученный чекпоинт
-      <b><code>RWKV7-G1n-7.2B-20261212-ctx65536</code></b> созданы <b>Бо Пэном (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проектом RWKV</b>
-      (<a href="https://arxiv.org/abs/2503.14456">Peng et al., arXiv:2503.14456</a> · <a href="https://huggingface.co/BlinkDL/rwkv7-g1">BlinkDL/rwkv7-g1</a>, <code>Apache-2.0</code>; GGUF-квантизация <code>Q4_K_M</code> — <a href="https://huggingface.co/shoumenchougou/RWKV7-G1n-7.2B-GGUF">shoumenchougou</a>).
-      Побайтовый суффиксный автомат <code>ROSA-256</code> опирается на идею <b>BlinkDL RWKV-8 ROSA</b> (Rapid Online Suffix Automaton) и SAM-Decoding.
+    <!-- Meaning of Ark-On and A-RK-ON -->
+    <div class="name-grid">
+      <div class="box box-strong">
+        <div data-lang="ru">
+          <h3>Что значит имя <code>Ark-On</code> («Постоянный Ковчег»)</h3>
+          <p>
+            <b>Ark</b> — автономный ковчег знаний на вашем собственном компьютере. <b>On</b> — включён всегда, даже при отключённом интернете.<br><br>
+            Ваши договоры, исходный код, медицинские записи и личные заметки <b>никогда не уходят на чужие серверы</b>. Никаких ежемесячных подписок, блокировок аккаунтов и утечек данных.
+          </p>
+        </div>
+        <div data-lang="en">
+          <h3>What <code>Ark-On</code> Means (“Always-On Knowledge Ark”)</h3>
+          <p>
+            <b>Ark</b> — a self-contained knowledge vault on your own machine. <b>On</b> — always available offline, even when the internet is unplugged.<br><br>
+            Your contracts, source code, private documents, and notes <b>never leave your computer</b>. Zero cloud subscriptions, zero API keys, zero data leaks.
+          </p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div data-lang="ru">
+          <h3>Почему пишется через дефисы: <code>A-RK-ON</code></h3>
+          <div class="decode-pills">
+            <div><span class="kbadge">A</span> <span><b>Alphabet &amp; Allostatic Q14.18</b> — побайтовый поиск точных цитат <code>UTF-8</code> (<code>ROSA-256</code>) + точное целочисленное ядро <code>Q14.18</code>.</span></div>
+            <div><span class="kbadge">RK</span> <span><b>Recurrent Kernel (<code>WKV-7</code>)</b> — рекуррентное ядро (архитектура <code>RWKV-7</code> от <code>BlinkDL</code>) вместо раздувающегося кэша обычных моделей.</span></div>
+            <div><span class="kbadge">ON</span> <span><b>Always-On Fixed State</b> — рабочий блокнот диалога всегда занимает ровно <code>16.50 МБ</code> (<code>FP16</code>) и не растёт от длины беседы.</span></div>
+          </div>
+        </div>
+        <div data-lang="en">
+          <h3>Why Hyphenated as <code>A-RK-ON</code></h3>
+          <div class="decode-pills">
+            <div><span class="kbadge">A</span> <span><b>Alphabet &amp; Allostatic Q14.18</b> — byte-level <code>UTF-8</code> exact quote lookup (<code>ROSA-256</code>) + deterministic <code>Q14.18</code> integer core.</span></div>
+            <div><span class="kbadge">RK</span> <span><b>Recurrent Kernel (<code>WKV-7</code>)</b> — recurrent state engine (<code>RWKV-7</code> by <code>BlinkDL</code>) instead of growing Transformer KV-cache.</span></div>
+            <div><span class="kbadge">ON</span> <span><b>Always-On Fixed State</b> — dialogue working state stays fixed at <code>16.50 MiB</code> (<code>FP16</code>) regardless of conversation length.</span></div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <div class="attrib-box" data-lang="en">
-      <b>Upstream Foundation &amp; Attribution:</b> <code>Arkon</code> did <b>not</b> pretrain the <code>7.2B</code> foundation model from scratch and does not claim authorship of the <code>RWKV-7</code> architecture.
-      The <code>WKV-7</code> recurrence, constant-size recurrent state (<code>0 B</code> KV-cache), and pretrained
-      <b><code>RWKV7-G1n-7.2B-20261212-ctx65536</code></b> weights were created by <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) and the RWKV Project</b>
-      (<a href="https://arxiv.org/abs/2503.14456">Peng et al., arXiv:2503.14456</a> · <a href="https://huggingface.co/BlinkDL/rwkv7-g1">BlinkDL/rwkv7-g1</a>, <code>Apache-2.0</code>; <code>Q4_K_M</code> GGUF quantization from <a href="https://huggingface.co/shoumenchougou/RWKV7-G1n-7.2B-GGUF">shoumenchougou</a>).
-      The byte-level suffix automaton <code>ROSA-256</code> follows <b>BlinkDL’s RWKV-8 ROSA</b> (Rapid Online Suffix Automaton) and SAM-Decoding lineage.
+    <div class="links-row">
+      <a class="btn-link primary" href="https://ollama.com/a-rk-on/arkon">Ollama (1-Command Run)</a>
+      <a class="btn-link" href="https://github.com/a-rk-on/arkon">GitHub (Source &amp; CI)</a>
+      <a class="btn-link" href="https://huggingface.co/a-rk-on/arkon">Hugging Face (Weights)</a>
+      <a class="btn-link" href="https://crates.io/crates/arkond">crates.io (arkond)</a>
+      <a class="btn-link" href="https://pypi.org/project/arkond/">PyPI (arkond)</a>
+      <a class="btn-link" href="https://doi.org/10.5281/zenodo.25248766">Zenodo DOI</a>
+    </div>
+  </section>
+
+  <!-- ======================== TWO-PART AUDIENCE SWITCHER ======================== -->
+  <div class="mode-bar" role="tablist" aria-label="Select Explanation Mode">
+    <button class="mode-btn active" id="tab-human" onclick="setView('human')" role="tab" aria-selected="true">
+      <span class="m-title">
+        <span data-lang="ru">👤 1. Описание для людей (максимально просто и с картинками)</span>
+        <span data-lang="en">👤 1. For Humans (Plain Language &amp; Visual Diagrams)</span>
+      </span>
+      <span class="m-sub">
+        <span data-lang="ru">Какую проблему решает, в чём выгода и как запустить за 1 минуту</span>
+        <span data-lang="en">What problem it solves, key benefits, and 1-minute setup</span>
+      </span>
+    </button>
+    <button class="mode-btn" id="tab-ai" onclick="setView('ai')" role="tab" aria-selected="false">
+      <span class="m-title">
+        <span data-lang="ru">🤖 2. Описание для ИИ и инженеров (техпаспорт и бенчмарки)</span>
+        <span data-lang="en">🤖 2. For Engineers &amp; AI Auditors (Specs, Math &amp; Benchmarks)</span>
+      </span>
+      <span class="m-sub">
+        <span data-lang="ru">Атрибуция RWKV-7, матрица 3 рантаймов, замеры Tesla T4, SHA-256</span>
+        <span data-lang="en">RWKV-7 provenance, 3-backend matrix, Tesla T4 evals, SHA-256</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- PART 1: FOR HUMANS (ULTRA-SIMPLE, VISUAL SVG DIAGRAMS, CLEAR BENEFITS)   -->
+  <!-- ======================================================================== -->
+  <main id="section-human">
+    <h2>
+      <span data-lang="ru">1. Какую проблему мы решили? (В двух словах)</span>
+      <span data-lang="en">1. What Problem Does Arkon Solve? (In Plain Words)</span>
+    </h2>
+
+    <div class="grid-2">
+      <div class="box">
+        <div data-lang="ru">
+          <h3>Проблема №1: Облачные чаты читают ваши файлы</h3>
+          <p>
+            Когда вы вставляете рабочий договор, финансовую таблицу или закрытый код в облачный чат в браузере, ваш текст улетает на чужой сервер. Без интернета или подписки сервис превращается в тыкву.
+          </p>
+        </div>
+        <div data-lang="en">
+          <h3>Problem #1: Cloud AI Reads Your Private Files</h3>
+          <p>
+            Whenever you paste a work contract, spreadsheet, or proprietary code into a cloud chatbot, your text is uploaded to someone else’s server. Unplug the internet or lose your subscription, and it stops working.
+          </p>
+        </div>
+        <!-- SVG Illustration 1: Cloud Leak vs Private Local Ark -->
+        <div class="svg-wrap">
+          <svg viewBox="0 0 420 155" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cloud vs Local Private Ark">
+            <rect x="8" y="12" width="188" height="130" rx="10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <rect x="28" y="88" width="56" height="36" rx="5" stroke="currentColor" stroke-width="2"/>
+            <path d="M90 104 C115 104, 115 66, 136 66" stroke="currentColor" stroke-width="2"/>
+            <polygon points="134,61 144,66 134,71" fill="currentColor"/>
+            <rect x="132" y="48" width="54" height="36" rx="12" stroke="currentColor" stroke-width="1.8"/>
+            <rect x="218" y="12" width="194" height="130" rx="10" stroke="currentColor" stroke-width="2.5"/>
+            <rect x="260" y="54" width="110" height="54" rx="8" stroke="currentColor" stroke-width="2.2"/>
+            <g data-lang="ru">
+              <text x="102" y="34" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">ОБЛАЧНЫЙ ЧАТ</text>
+              <text x="56" y="110" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Ваш ПК</text>
+              <text x="159" y="70" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Сервер</text>
+              <text x="102" y="134" text-anchor="middle" fill="currentColor" font-size="10.5">Файлы уходят в сеть</text>
+              <text x="315" y="34" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">ARKON (У ВАС ДОМА)</text>
+              <text x="315" y="77" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">ВАШ НОУТБУК</text>
+              <text x="315" y="95" text-anchor="middle" fill="currentColor" font-size="10.5">0 байт в интернет</text>
+              <text x="315" y="132" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">100% ПРИВАТНО И ОФЛАЙН</text>
+            </g>
+            <g data-lang="en">
+              <text x="102" y="34" text-anchor="middle" fill="currentColor" font-size="12" font-weight="700">CLOUD CHATBOT</text>
+              <text x="56" y="110" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">Your PC</text>
+              <text x="159" y="70" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Cloud</text>
+              <text x="102" y="134" text-anchor="middle" fill="currentColor" font-size="10.5">Files uploaded outside</text>
+              <text x="315" y="34" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">ARKON (ON YOUR PC)</text>
+              <text x="315" y="77" text-anchor="middle" fill="currentColor" font-size="11.5" font-weight="800">YOUR LAPTOP</text>
+              <text x="315" y="95" text-anchor="middle" fill="currentColor" font-size="10.5">0 bytes sent online</text>
+              <text x="315" y="132" text-anchor="middle" fill="currentColor" font-size="11" font-weight="700">100% PRIVATE &amp; OFFLINE</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="box">
+        <div data-lang="ru">
+          <h3>Проблема №2: Обычные модели «пухнут» от длинных текстов</h3>
+          <p>
+            Обычная нейросеть (Трансформер) при каждом новом слове перечитывает весь разговор с самого начала и копит гигабайты временной памяти (<code>KV-кэш</code>). В <code>Arkon</code> (архитектура <code>RWKV-7</code>) модель ведёт <b>компактный блокнот состояния ровно на 16.5 МБ</b> — он не растёт вообще.
+          </p>
+        </div>
+        <div data-lang="en">
+          <h3>Problem #2: Standard Models Bloat Memory on Long Chats</h3>
+          <p>
+            A standard Transformer re-reads the entire chat history on every word, growing a multi-gigabyte memory buffer (<code>KV-cache</code>) until your laptop slows down or crashes. <code>Arkon</code> (<code>RWKV-7</code>) updates a <b>fixed 16.5 MiB dialogue notebook</b> that never grows.
+          </p>
+        </div>
+        <!-- SVG Illustration 2: Growing KV Backpack vs Fixed 16.5 MB Notebook -->
+        <div class="svg-wrap">
+          <svg viewBox="0 0 420 155" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Memory Growth Comparison">
+            <line x1="36" y1="126" x2="396" y2="126" stroke="currentColor" stroke-width="1.8"/>
+            <line x1="36" y1="22" x2="36" y2="126" stroke="currentColor" stroke-width="1.8"/>
+            <polyline points="46,112 135,96 245,68 368,36" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+            <circle cx="368" cy="36" r="4" fill="currentColor"/>
+            <line x1="46" y1="115" x2="376" y2="115" stroke="currentColor" stroke-width="3.2"/>
+            <circle cx="376" cy="115" r="4.5" fill="currentColor"/>
+            <g data-lang="ru">
+              <text x="42" y="32" fill="currentColor" font-size="10.5" font-weight="700">Память диалога (сверх 4.3 ГБ самой модели)</text>
+              <text x="242" y="54" fill="currentColor" font-size="10.5">Трансформер: +0.5 → +8 ГБ</text>
+              <text x="195" y="108" fill="currentColor" font-size="11.5" font-weight="800">Arkon (RWKV-7): всегда 16.5 МБ</text>
+              <text x="52" y="143" fill="currentColor" font-size="10">4 стр.</text>
+              <text x="195" y="143" fill="currentColor" font-size="10">50 стр.</text>
+              <text x="320" y="143" fill="currentColor" font-size="10">Книга (64K+ слов)</text>
+            </g>
+            <g data-lang="en">
+              <text x="42" y="32" fill="currentColor" font-size="10.5" font-weight="700">Dialogue state memory (on top of 4.3 GiB weights)</text>
+              <text x="242" y="54" fill="currentColor" font-size="10.5">Transformer: +0.5 → +8 GiB</text>
+              <text x="195" y="108" fill="currentColor" font-size="11.5" font-weight="800">Arkon (RWKV-7): always 16.5 MiB</text>
+              <text x="52" y="143" fill="currentColor" font-size="10">4 pages</text>
+              <text x="195" y="143" fill="currentColor" font-size="10">50 pages</text>
+              <text x="315" y="143" fill="currentColor" font-size="10">Book (64K+ tokens)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
     </div>
 
-    <div class="pills">
-      <a class="primary" href="https://github.com/a-rk-on/arkon">GitHub (a-rk-on/arkon)</a>
-      <a href="https://github.com/a-rk-on/arkon/tree/main/benchmarks">Reproducible Benchmarks</a>
-      <a href="https://huggingface.co/a-rk-on/arkon">Hugging Face (Weights &amp; Adapters)</a>
-      <a href="https://ollama.com/a-rk-on/arkon">Ollama (a-rk-on/arkon)</a>
-      <a href="https://crates.io/crates/arkond">crates.io (arkond)</a>
-      <a href="https://pypi.org/project/arkond/">PyPI (arkond)</a>
-      <a href="https://gitlab.com/a-rk-on/arkon">GitLab Mirror</a>
-      <a href="https://doi.org/10.5281/zenodo.25248766">Zenodo Archive DOI</a>
+    <h2>
+      <span data-lang="ru">2. А как маленький блокнот 16.5 МБ не забывает мелкие цифры? (Секрет с закладкой)</span>
+      <span data-lang="en">2. How Does a 16.5 MiB Notebook Remember Exact Numbers? (The Bookmark Trick)</span>
+    </h2>
+
+    <div class="box">
+      <div class="grid-2" style="align-items:center">
+        <div>
+          <div data-lang="ru">
+            <p style="font-size:15.5px;margin-top:0">
+              Представьте, что вы прочитали толстую книгу на 200 страниц:
+            </p>
+            <ul style="padding-left:20px;margin:8px 0;font-size:15px">
+              <li><b>Сама модель (4.3 ГБ)</b> — это ваши знания языка, логики и программирования (загружаются в память компьютера один раз).</li>
+              <li><b>Блокнот состояния (16.5 МБ)</b> — держит общий смысл вашей текущей беседы и не пухнет.</li>
+              <li><b>Быстрая закладка <code>ROSA-256</code> (в обычной памяти процессора)</b> — если на странице №3 встретился сложный 8-значный пароль или номер договора, на 16 000-м слове один блокнот угадывает его только в <code>33%</code> случаев, а вместе с закладкой <code>ROSA-256</code> — в <b><code>100%</code> наших тестов</b>, занимая всего <code>~3.7 МБ</code> обычной памяти!</li>
+            </ul>
+          </div>
+          <div data-lang="en">
+            <p style="font-size:15.5px;margin-top:0">
+              Imagine reading a 200-page contract book:
+            </p>
+            <ul style="padding-left:20px;margin:8px 0;font-size:15px">
+              <li><b>Model Weights (4.3 GiB)</b> — general knowledge of language, math, and coding (loaded once at startup).</li>
+              <li><b>Dialogue Notebook (16.5 MiB)</b> — tracks the live meaning of your conversation at constant size.</li>
+              <li><b><code>ROSA-256</code> Exact Bookmark (in normal CPU RAM)</b> — if page 3 contained a random 8-character code, at 16,384 tokens the fixed 16.5 MiB notebook alone recalls it <code>33%</code> of the time, while pairing it with <code>ROSA-256</code> recalls <b><code>100%</code> in our tests</b> using just <code>~3.7 MiB</code> of CPU RAM and <code>0 B</code> of extra GPU memory!</li>
+            </ul>
+          </div>
+        </div>
+        <!-- SVG Illustration 3: Brain Notebook + Exact Bookmark -->
+        <div class="svg-wrap" style="margin:0">
+          <svg viewBox="0 0 400 150" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="16.5 MB Summary plus ROSA Bookmark">
+            <rect x="16" y="22" width="156" height="106" rx="10" stroke="currentColor" stroke-width="2.2"/>
+            <text x="198" y="80" text-anchor="middle" fill="currentColor" font-size="22" font-weight="900">+</text>
+            <rect x="224" y="22" width="160" height="106" rx="10" stroke="currentColor" stroke-width="2.2"/>
+            <g data-lang="ru">
+              <text x="94" y="52" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">Блокнот 16.5 МБ</text>
+              <text x="94" y="74" text-anchor="middle" fill="currentColor" font-size="11">Понимает смысл,</text>
+              <text x="94" y="91" text-anchor="middle" fill="currentColor" font-size="11">пишет код и текст</text>
+              <text x="94" y="114" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">(0 Б роста в видеокарте)</text>
+              <text x="304" y="52" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">Закладка ROSA</text>
+              <text x="304" y="74" text-anchor="middle" fill="currentColor" font-size="11">Мгновенно достаёт</text>
+              <text x="304" y="91" text-anchor="middle" fill="currentColor" font-size="11">точные цифры и коды</text>
+              <text x="304" y="114" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">(100% точность ключа на 16K)</text>
+            </g>
+            <g data-lang="en">
+              <text x="94" y="52" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">16.5 MiB Notebook</text>
+              <text x="94" y="74" text-anchor="middle" fill="currentColor" font-size="11">Tracks meaning,</text>
+              <text x="94" y="91" text-anchor="middle" fill="currentColor" font-size="11">writes code &amp; answers</text>
+              <text x="94" y="114" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">(0 B GPU cache growth)</text>
+              <text x="304" y="52" text-anchor="middle" fill="currentColor" font-size="13" font-weight="800">ROSA Bookmark</text>
+              <text x="304" y="74" text-anchor="middle" fill="currentColor" font-size="11">Fetches exact quotes,</text>
+              <text x="304" y="91" text-anchor="middle" fill="currentColor" font-size="11">IDs &amp; numbers in CPU</text>
+              <text x="304" y="114" text-anchor="middle" fill="currentColor" font-size="10.5" font-weight="700">(100% passkey recall @ 16K)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
     </div>
 
-    <pre># 1. Run unmodified RWKV7-G1n-7.2B (Q4_K_M, floating-point llama.cpp backend, ~5.2 GiB VRAM/RAM)
-ollama run a-rk-on/arkon
+    <h2>
+      <span data-lang="ru">3. Все ваши выгоды и плюсы одним списком</span>
+      <span data-lang="en">3. All Key Benefits at a Glance</span>
+    </h2>
 
-# 2. Install &amp; verify standalone Rust + C11 Q14.18 fixed-point daemon (0 external crates, CPU bit-exact)
+    <div class="grid-3">
+      <div class="box">
+        <div class="benefit-num">1</div>
+        <div data-lang="ru">
+          <h3>Полная приватность (Ковчег)</h3>
+          <p>Работает без интернета. Никто не видит ваши вопросы, файлы, коммерческую тайну и исходный код.</p>
+        </div>
+        <div data-lang="en">
+          <h3>100% Private &amp; Offline</h3>
+          <p>Works with Wi-Fi turned off. Nobody sees your prompts, private documents, trade secrets, or source code.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="benefit-num">2</div>
+        <div data-lang="ru">
+          <h3>Ровная память и скорость</h3>
+          <p>Рабочее состояние диалога — <code>16.5 МБ</code> всегда. Скорость ответа не проседает от начала и до конца большой беседы (<code>~38 токенов/с</code> на видеокарте T4).</p>
+        </div>
+        <div data-lang="en">
+          <h3>Flat Memory &amp; Steady Speed</h3>
+          <p>Dialogue state stays <code>16.5 MiB</code> forever. Response speed stays flat from message #1 to message #1,000 (<code>~38 tok/s</code> on a T4 GPU).</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="benefit-num">3</div>
+        <div data-lang="ru">
+          <h3>Готовый ассистент с рассуждением (не «сырая» база)</h3>
+          <p>Серия <code>RWKV7-G1n-7.2B</code> (<code>G1</code> = обученный чат-ассистент с цепочкой рассуждений <code>&lt;think&gt;</code>, а не сырая base-модель): грамотный русский и английский (17+ языков), <b><code>84%</code></b> на коде Python (<code>HumanEval</code>) и <b><code>78%</code></b> на математике (<code>GSM8K</code>) с выверенным безпробельным шаблоном <code>User✿...✿</code>.</p>
+        </div>
+        <div data-lang="en">
+          <h3>Instruction &amp; Reasoning Assistant (Not a Raw Base Model)</h3>
+          <p><code>RWKV7-G1n-7.2B</code> (<code>G1</code> = instruction &amp; CoT <code>&lt;think&gt;</code> tuned assistant, not an untuned base checkpoint): fluent English &amp; Russian (17+ languages), <b><code>84%</code></b> Python <code>HumanEval</code> and <b><code>78%</code></b> <code>GSM8K</code> math with strict zero-trailing-space <code>User✿...✿</code> formatting.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="benefit-num">4</div>
+        <div data-lang="ru">
+          <h3>Движок <code>arkond</code> весом всего 633 КБ</h3>
+          <p>Для разработчиков в комплекте идёт микро-сервер на <code>Rust + C11</code> без единой внешней библиотеки — считает бит-в-бит одинаково на <code>Intel/AMD</code> и <code>ARM</code>.</p>
+        </div>
+        <div data-lang="en">
+          <h3>Tiny 633 KiB Native Engine (<code>arkond</code>)</h3>
+          <p>Includes a zero-dependency <code>Rust + C11</code> fixed-point daemon verified bit-for-bit identical across <code>x86_64</code> and <code>ARM64</code> processors.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="benefit-num">5</div>
+        <div data-lang="ru">
+          <h3>Быстрые насадки-навыки (<code>.arkplug</code>)</h3>
+          <p>Математический решатель Вудбери позволяет за <code>~0.06 сек</code> подогнать лёгкую выходную насадку под ваши примеры на обычном процессоре.</p>
+        </div>
+        <div data-lang="en">
+          <h3>Fast Readout Plug-ins (<code>.arkplug</code>)</h3>
+          <p>Closed-form Woodbury ridge solver fits lightweight readout adapters on frozen features in <code>~0.06 s</code> on a standard CPU.</p>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="benefit-num">6</div>
+        <div data-lang="ru">
+          <h3>Абсолютная честность (0% хайпа)</h3>
+          <p>Открытая лицензия <code>Apache-2.0</code>, честная ссылка на авторов <code>RWKV-7</code>, никаких сказок про «живой разум / AGI / SI» и открытый список неудачных экспериментов.</p>
+        </div>
+        <div data-lang="en">
+          <h3>Radical Honesty (0% Hype)</h3>
+          <p>Open <code>Apache-2.0</code> license, full credit to upstream <code>RWKV-7</code> authors, zero “AGI / SI” fairy tales, and failed experiments published openly.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2>
+      <span data-lang="ru">4. Как запустить у себя на ноутбуке или ПК за 1 минуту</span>
+      <span data-lang="en">4. How to Run It on Your Laptop or PC in 1 Minute</span>
+    </h2>
+
+    <div class="box box-strong">
+      <div class="svg-wrap" style="margin-top:0;margin-bottom:14px">
+        <svg viewBox="0 0 600 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3-Step 1-Minute Local Setup">
+          <rect x="8" y="14" width="166" height="68" rx="10" stroke="currentColor" stroke-width="2"/>
+          <line x1="178" y1="48" x2="206" y2="48" stroke="currentColor" stroke-width="2"/>
+          <polygon points="204,43 214,48 204,53" fill="currentColor"/>
+          <rect x="218" y="14" width="176" height="68" rx="10" stroke="currentColor" stroke-width="2"/>
+          <line x1="398" y1="48" x2="424" y2="48" stroke="currentColor" stroke-width="2"/>
+          <polygon points="422,43 432,48 422,53" fill="currentColor"/>
+          <rect x="436" y="14" width="156" height="68" rx="10" stroke="currentColor" stroke-width="2.4"/>
+          <g data-lang="ru">
+            <text x="91" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">1. Установить Ollama</text>
+            <text x="91" y="62" text-anchor="middle" fill="currentColor" font-size="10.5">бесплатно с ollama.com</text>
+            <text x="306" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">2. Вставить 1 строку</text>
+            <text x="306" y="62" text-anchor="middle" fill="currentColor" font-size="10.5">ollama run a-rk-on/arkon</text>
+            <text x="514" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">3. Выключить Wi-Fi</text>
+            <text x="514" y="62" text-anchor="middle" fill="currentColor" font-size="10.5">и работать приватно!</text>
+          </g>
+          <g data-lang="en">
+            <text x="91" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">1. Install Ollama</text>
+            <text x="91" y="62" text-anchor="middle" fill="currentColor" font-size="10.5">free from ollama.com</text>
+            <text x="306" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">2. Run 1 Command</text>
+            <text x="306" y="62" text-anchor="middle" fill="currentColor" font-size="10.5">ollama run a-rk-on/arkon</text>
+            <text x="514" y="42" text-anchor="middle" fill="currentColor" font-size="12" font-weight="800">3. Turn Off Wi-Fi</text>
+            <text x="514" y="62" text-anchor="middle" fill="currentColor" font-size="10.5">&amp; work 100% privately!</text>
+          </g>
+        </svg>
+      </div>
+      <div data-lang="ru">
+        <p style="margin:0 0 8px"><b>Шаг 1.</b> Скачайте бесплатную программу запуска локальных моделей с сайта <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a> (Windows, macOS, Linux).</p>
+        <p style="margin:0 0 8px"><b>Шаг 2.</b> Откройте командную строку (Терминал) и вставьте одну команду:</p>
+      </div>
+      <div data-lang="en">
+        <p style="margin:0 0 8px"><b>Step 1.</b> Install the free local model runner from <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a> (Windows, macOS, Linux).</p>
+        <p style="margin:0 0 8px"><b>Step 2.</b> Open your terminal and paste this single command:</p>
+      </div>
+
+      <div class="cmd-box">
+        <code id="ollama-cmd">ollama run a-rk-on/arkon</code>
+        <button class="copy-btn" onclick="copyCmd()">
+          <span data-lang="ru" id="copy-ru">Скопировать команду</span>
+          <span data-lang="en" id="copy-en">Copy Command</span>
+        </button>
+      </div>
+
+      <p class="note" style="margin-bottom:0">
+        <span data-lang="ru"><b>Шаг 3.</b> Программа один раз скачает модель (<code>4.3 ГБ</code>), после чего вы можете отключить интернет и общаться полностью приватно. Для комфортной работы нужно ~6 ГБ свободной оперативной или видеопамяти. Хотите посмотреть строгие формулы, таблицы сравнения и замеры? Переключитесь на вкладку <b>«🤖 2. Описание для ИИ и инженеров»</b> выше!</span>
+        <span data-lang="en"><b>Step 3.</b> Ollama downloads the model once (<code>4.3 GiB</code>); after that you can disconnect from the internet and chat offline. Requires ~6 GiB of free RAM or GPU VRAM. Want full equations, architecture tables, and raw benchmarks? Switch to tab <b>“🤖 2. For Engineers &amp; AI Auditors”</b> above!</span>
+      </p>
+    </div>
+  </main>
+
+  <!-- ======================================================================== -->
+  <!-- PART 2: FOR ENGINEERS & AI AUDITORS (RIGOROUS SPECS, MATH, BENCHMARKS)   -->
+  <!-- ======================================================================== -->
+  <section id="section-ai">
+    <h2>
+      <span data-lang="ru">Технический паспорт для инженеров и ИИ-аудиторов (Arkon v1.0.1)</span>
+      <span data-lang="en">Technical Specification for Engineers &amp; AI Auditors (Arkon v1.0.1)</span>
+    </h2>
+
+    <div class="box box-strong" style="margin-bottom:20px">
+      <div data-lang="ru">
+        <h3>Происхождение базовой модели и атрибуция (Upstream Provenance — Apache-2.0)</h3>
+        <p>
+          Проект <code>Arkon</code> <b>не</b> обучал базовую <code>7.2B</code> модель с нуля и не претендует на изобретение архитектуры <code>RWKV-7</code>.
+          Рекуррентная архитектура <code>WKV-7</code> («Goose»), константный размер рекуррентного состояния (<code>0 B</code> KV-кэша) и предобученный чекпоинт
+          <b><code>RWKV7-G1n-7.2B-20261212-ctx65536</code></b> разработаны <b>Бо Пэном (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проектом RWKV</b>
+          (<a href="https://arxiv.org/abs/2503.14456">Peng et al., arXiv:2503.14456</a> · <a href="https://huggingface.co/BlinkDL/rwkv7-g1">BlinkDL/rwkv7-g1</a>, <code>Apache-2.0</code>; квантизация <code>Q4_K_M</code> — <a href="https://huggingface.co/shoumenchougou/RWKV7-G1n-7.2B-GGUF">shoumenchougou</a>, <code>0</code> изменённых байт весов).
+          Побайтовый суффиксный автомат <code>ROSA-256</code> следует концепции <b>BlinkDL RWKV-8 ROSA</b> (Rapid Online Suffix Automaton) и алгоритмам Укконена / SAM-Decoding. Полные уведомления: <a href="https://github.com/a-rk-on/arkon/blob/main/NOTICE"><code>NOTICE</code></a> и <a href="https://github.com/a-rk-on/arkon/blob/main/UPSTREAM.md"><code>UPSTREAM.md</code></a>.
+        </p>
+      </div>
+      <div data-lang="en">
+        <h3>Upstream Model Provenance &amp; Attribution (Apache-2.0)</h3>
+        <p>
+          <code>Arkon</code> did <b>not</b> pretrain the <code>7.2B</code> foundation model from scratch and does not claim authorship of <code>RWKV-7</code>.
+          The <code>WKV-7</code> (“Goose”) recurrence, constant-size recurrent state (<code>0 B</code> KV-cache), and pretrained
+          <b><code>RWKV7-G1n-7.2B-20261212-ctx65536</code></b> checkpoint were created by <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) and the RWKV Project</b>
+          (<a href="https://arxiv.org/abs/2503.14456">Peng et al., arXiv:2503.14456</a> · <a href="https://huggingface.co/BlinkDL/rwkv7-g1">BlinkDL/rwkv7-g1</a>, <code>Apache-2.0</code>; unmodified <code>Q4_K_M</code> GGUF conversion from <a href="https://huggingface.co/shoumenchougou/RWKV7-G1n-7.2B-GGUF">shoumenchougou</a>).
+          Byte-level suffix-automaton drafting (<code>ROSA-256</code>) builds on <b>BlinkDL’s RWKV-8 ROSA</b> and Ukkonen / SAM-Decoding literature. Full notices: <a href="https://github.com/a-rk-on/arkon/blob/main/NOTICE"><code>NOTICE</code></a> and <a href="https://github.com/a-rk-on/arkon/blob/main/UPSTREAM.md"><code>UPSTREAM.md</code></a>.
+        </p>
+      </div>
+    </div>
+
+    <h2>
+      <span data-lang="ru">A. Матрица трёх независимых вычислительных контуров</span>
+      <span data-lang="en">A. Three-Backend Support Matrix (No Conflation of Guarantees)</span>
+    </h2>
+    <p class="note">
+      <span data-lang="ru">Квантованный <code>GGUF / Ollama</code>, целочисленный демон <code>arkond</code> и <code>JAX Pallas TPU</code> — разные реализации с разными численными свойствами:</span>
+      <span data-lang="en"><code>GGUF / Ollama</code>, the integer <code>arkond</code> daemon, and <code>JAX Pallas TPU</code> are distinct implementations with separate numerical contracts:</span>
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability / Contract</th>
+            <th><code>GGUF / Ollama</code> (<code>llama.cpp</code>)</th>
+            <th><code>arkond</code> (<code>Rust + C11 Q14.18</code>)</th>
+            <th><code>python/arkon</code> (<code>JAX Pallas TPU &amp; NumPy</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Full <code>7.2B</code> LLM text generation</b></td>
+            <td><span class="tag tag-solid">SUPPORTED</span> (<code>Q4_K_M .gguf</code>, <code>4.265 GiB</code> weights)</td>
+            <td><span class="tag">VIA .ARKHAL FORMAT</span> (<code>--serve --weights *.arkhal</code> runs <code>INT8+Q14.18</code>; does not load <code>.gguf</code>; no <code>7.2B .arkhal</code> bundled in v1.0.1)</td>
+            <td><span class="tag tag-solid">SUPPORTED</span> (<code>TPU v5e-1 / v5e-8</code>, <code>BF16 / W8A16 / W4A16</code>)</td>
+          </tr>
+          <tr>
+            <td><b>Arithmetic</b></td>
+            <td>Floating-point (<code>Q4_K_M → FP16/FP32</code>)</td>
+            <td><b>Signed <code>int32 Q14.18</code></b> (<code>int64</code> widened accumulators + clamp)</td>
+            <td>Floating-point (<code>BF16 / FP32</code> MXU)</td>
+          </tr>
+          <tr>
+            <td><b>Cross-ISA Bit-Exact <code>SHA-256</code></b></td>
+            <td><b>No</b> (standard FP rounding drift across CPU/CUDA/Metal)</td>
+            <td><span class="tag tag-solid">CI VERIFIED</span> (<b><code>Linux x86_64 == Linux ARM64</code></b> on GitHub Actions)</td>
+            <td><b>No</b> (XLA <code>BF16</code> floating-point)</td>
+          </tr>
+          <tr>
+            <td><b>Exact <code>7.2B</code> State Size (<code>8,650,752</code> scalars)</b></td>
+            <td><b><code>16.50 MiB</code></b> (<code>FP16</code>, 2 B/elem) + <code>4.265 GiB</code> static weights</td>
+            <td><b><code>33.00 MiB</code></b> (<code>int32 Q14.18</code>, 4 B/elem; <code>--self-test</code> hashes ref vector)</td>
+            <td><b><code>16.50 MiB</code></b> (<code>BF16</code>, 2 B/elem) + HBM weights</td>
+          </tr>
+          <tr>
+            <td><b>Dual Woodbury Readout Adapters (<code>.arkplug</code>)</b></td>
+            <td>Unsupported in stock <code>Ollama</code></td>
+            <td><span class="tag tag-solid">SUPPORTED</span> (<code>ARKHAL01</code> 64B-aligned <code>mmap</code> arena)</td>
+            <td><span class="tag tag-solid">SUPPORTED</span> (dual ridge solver + eval)</td>
+          </tr>
+          <tr>
+            <td><b>External Exact-Recall Index (<code>ROSA-256 / VSA</code>)</b></td>
+            <td>Python sidecar (<a href="https://github.com/a-rk-on/arkon/tree/main/benchmarks"><code>benchmarks/</code></a>)</td>
+            <td><span class="tag tag-solid">SUPPORTED</span> (UTF-8 <code>ROSA-256</code>; 929 simple 1:1 case-folds)</td>
+            <td><span class="tag tag-solid">SUPPORTED</span></td>
+          </tr>
+          <tr>
+            <td><b><code>5 × r=32</code> Low-Rank Adapter Router (<code>Stage C2</code>)</b></td>
+            <td>Unsupported in stock <code>Ollama</code></td>
+            <td>Unsupported</td>
+            <td><span class="tag">EXPERIMENTAL</span> (<code>43.16M</code> adapter params over frozen <code>7.2B</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>
+      <span data-lang="ru">B. Сравнение архитектур и точное уравнение памяти</span>
+      <span data-lang="en">B. Architecture Comparison &amp; Total Memory Accounting</span>
+    </h2>
+    <p class="note">
+      <code>M_total(n) = M_weights + M_state + M_index(n)</code>.
+      <span data-lang="ru">Для <code>7.2B</code> модели <code>M_weights = 4.265 GiB (Q4_K_M)</code> всегда находятся в RAM/VRAM (~<code>5.1 GiB</code> VRAM на <code>Tesla T4</code>).</span>
+      <span data-lang="en">For the <code>7.2B</code> model, <code>M_weights = 4.265 GiB (Q4_K_M)</code> always reside in RAM/VRAM (~<code>5.1 GiB</code> VRAM on <code>Tesla T4</code>).</span>
+    </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Engineering Axis</th>
+            <th>GQA Transformer (<code>Llama-3.1-8B</code> / <code>Qwen2.5-7B</code>)</th>
+            <th>Hybrid <code>SSM + Attention</code> (<code>Mamba-2 + GQA</code>)</th>
+            <th><code>RWKV-7 (7.2B)</code> + <code>Arkon</code> Toolkit</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Context State / KV at <code>4K → 64K</code> (<code>BF16</code>, excl. weights)</b></td>
+            <td><code>Llama-3.1-8B</code> (<code>128 KiB/tok</code>): <code>512 MiB → 8.0 GiB</code><br><code>Qwen2.5-7B</code> (<code>56 KiB/tok</code>): <code>224 MiB → 3.5 GiB</code><br><i>(reducible with INT8/INT4 KV or SWA)</i></td>
+            <td><code>~64–160 MiB → ~1.0–2.5 GiB</code> KV on retained Attention layers + fixed SSM state</td>
+            <td><b>Pure <code>RWKV-7</code> (<code>FP16/BF16</code>): <code>16.50 MiB → 16.50 MiB</code></b> (<code>0 B</code> KV)<br>In <code>int32 Q14.18</code>: <code>33.00 MiB</code> constant</td>
+          </tr>
+          <tr>
+            <td><b>External Exact-Recall Index Cost <code>M_index(n)</code></b></td>
+            <td><code>0 B</code> within KV window (exact history already stored in VRAM KV-cache)</td>
+            <td>Handled by retained <code>Attention</code> KV layers</td>
+            <td><b>Trade-off:</b> <code>0 B</code> without index (16.50 MiB state loses random passkeys at 16K+); <b><code>0 B</code> VRAM + <code>O(n)</code> host CPU RAM</b> with unbounded <code>ROSA-256</code> (<code>3.68 MiB</code> @ 16K)</td>
+          </tr>
+          <tr>
+            <td><b>Per-Token Decode Cost vs. Context <code>n</code></b></td>
+            <td><code>O(n)</code> KV-cache read per token</td>
+            <td><code>O(n)</code> on retained <code>Attention</code> layers</td>
+            <td><b><code>O(1)</code> recurrence</b> (<code>38.37 → 38.12 tok/s</code> single-stream on <code>Tesla T4</code>)</td>
+          </tr>
+          <tr>
+            <td><b>Fast Readout Fit vs. Nonlinear <code>LoRA</code></b></td>
+            <td>Gradient <code>LoRA</code> adapts all 32 layers; linear probes also applicable</td>
+            <td>Gradient <code>LoRA</code> / linear probes</td>
+            <td>Dual Woodbury ridge readout <code>W* = Xᵀ(XXᵀ+λI)⁻¹Y</code> on frozen features (<code>58.85 ms</code> solve, linear readout only) + pretrained <code>5×r=32</code> <code>C2</code> adapters</td>
+          </tr>
+          <tr>
+            <td><b>State Branching &amp; Rollback</b></td>
+            <td><code>PagedAttention / Prefix CoW</code> shares prefix pages; divergent tokens allocate KV</td>
+            <td>SSM state copy + paged KV CoW</td>
+            <td>Direct <code>16.50 MiB</code> <code>.arkdb</code> recurrent buffer snapshot / restore</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>
+      <span data-lang="ru">C. Воспроизводимые бенчмарки на GPU Tesla T4 (папка <code>benchmarks/</code>)</span>
+      <span data-lang="en">C. Reproducible Tesla T4 GPU Benchmarks (Committed in <code>benchmarks/</code>)</span>
+    </h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Benchmark</th>
+            <th>Dataset &amp; Protocol (<code>temperature = 0.0, seed = 42</code>)</th>
+            <th>Measured Result</th>
+            <th>Wilson 95% CI / Error</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>HumanEval (Python <code>pass@1</code>)</b></td>
+            <td><code>openai/openai_humaneval</code> (<code>N = 50</code>, tasks <code>0..49</code>, official unit tests)</td>
+            <td><b><code>42 / 50 (84.0%)</code></b></td>
+            <td><code>[71.49%, 91.66%]</code></td>
+            <td>Upstream <code>RWKV7-G1n-7.2B</code> capability (<code>v1.0.1 Modelfile</code> uses <code>SYSTEM ""</code>: <code>0.0 pp</code> wrapper loss)</td>
+          </tr>
+          <tr>
+            <td><b>GSM8K (Math CoT <code>&lt;think&gt;</code>)</b></td>
+            <td><code>openai/gsm8k</code> test (<code>N = 50</code>, tasks <code>0..49</code>, exact final number)</td>
+            <td><b><code>39 / 50 (78.0%)</code></b></td>
+            <td><code>[64.76%, 87.25%]</code></td>
+            <td>Native <code>RWKV7-G1n</code> Chain-of-Thought reasoning</td>
+          </tr>
+          <tr>
+            <td><b>MMLU (5 STEM/CS/Logic subjects)</b></td>
+            <td><code>cais/mmlu</code> test (<code>N = 50</code>, strict 0-shot no-CoT <code>A/B/C/D</code>)</td>
+            <td><b><code>22 / 50 (44.0%)</code></b></td>
+            <td><code>[31.16%, 57.69%]</code></td>
+            <td>CS, Physics, College Math, ML, Logical Fallacies</td>
+          </tr>
+          <tr>
+            <td><b>Q14.18 vs. FP64 Reference (<code>T = 65,536</code>)</b></td>
+            <td><code>bench_q14_numerics_and_woodbury.py</code> (<code>D = 64</code> DPLR head)</td>
+            <td><b><code>RMSE = 5.1e-6</code></b> (<code>w ∈ [0.60, 0.99]</code>)<br><code>RMSE = 1.685e-4</code> (<code>w ∈ [0.999, 0.99999]</code>)</td>
+            <td><code>0</code> saturations</td>
+            <td>Golden <code>SHA-256</code> verified identical across <code>x86_64</code> &amp; <code>ARM64</code> in GitHub Actions CI</td>
+          </tr>
+          <tr>
+            <td><b>Dual Woodbury vs. Primal 4096×4096 Ridge</b></td>
+            <td><code>d = 4096, N_train = 512, K = 32</code> (CPU solver time isolated)</td>
+            <td><b><code>58.85 ms</code> vs. <code>2222.33 ms</code> (<code>37.76×</code>)</b></td>
+            <td><code>max|ΔW| = 1.47e-15</code></td>
+            <td>Exact <code>FP64</code> algebraic match to primal ridge (excludes <code>7.2B</code> feature extraction forward pass)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:22px">
+      <span data-lang="ru">C.1. Масштабирование VRAM и Passkey Needle-In-A-Haystack (Tesla T4, глубины 15% / 50% / 85%)</span>
+      <span data-lang="en">C.1. VRAM Scaling &amp; Passkey Needle-In-A-Haystack Ablation (Tesla T4, Depths 15% / 50% / 85%)</span>
+    </h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Context Tokens</th>
+            <th>GPU VRAM (<code>nvidia-smi</code>)</th>
+            <th>Decode Speed (<code>bs=1</code>)</th>
+            <th>Plain <code>RWKV-7</code> State Only (<code>0 B</code> index)</th>
+            <th><code>RWKV-7 + ROSA-256</code> Suffix Index</th>
+            <th><code>ROSA-256</code> Host CPU RAM (<code>O(n)</code> accounted)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>512</code></td><td><code>4,749 MiB</code></td><td><code>38.37 tok/s</code></td><td><code>3/3</code> (100.0%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>120.6 KiB</code> (4,919 states)</td></tr>
+          <tr><td><code>2,048</code></td><td><code>4,757 MiB</code></td><td><code>38.26 tok/s</code></td><td><code>3/3</code> (100.0%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>468.7 KiB</code> (19,736 states)</td></tr>
+          <tr><td><code>8,192</code></td><td><code>5,091 MiB</code></td><td><code>35.67 tok/s</code></td><td><code>3/3</code> (100.0%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>1,885.9 KiB</code> (80,068 states)</td></tr>
+          <tr><td><code>16,384</code></td><td><code>5,093 MiB</code></td><td><code>38.12 tok/s</code></td><td><code>1/3</code> (33.3%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>3,765.3 KiB</code> (160,081 states)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>
+      <span data-lang="ru">D. Отрицательные результаты и исключённые гипотезы (Negative Results)</span>
+      <span data-lang="en">D. Exploratory Negative Results &amp; Excluded Mechanisms</span>
+    </h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Tested Mechanism</th>
+            <th>Empirical Finding &amp; Failure Mode</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>1. Orthogonal Procrustes Alignment across Middle Layers (<code>L13..L24</code>)</b></td>
+            <td>Reduced held-out token accuracy (<code>86.86% → 86.38%</code>, <code>-0.48 pp</code>) due to cross-layer representation drift.</td>
+            <td><span class="tag">EXCLUDED</span></td>
+          </tr>
+          <tr>
+            <td><b>2. Early-Layer Adapter Routing (<code>L6</code> &amp; Layer-0 Lexical Prefetch)</b></td>
+            <td>Zero-overlap paraphrases yielded <code>33.33%</code> routing accuracy at <code>L6</code> and <code>14.58%</code> agreement at Layer-0 vs. late-layer (<code>L20..L28</code>) pooling.</td>
+            <td><span class="tag">EXCLUDED</span></td>
+          </tr>
+          <tr>
+            <td><b>3. Post-Training 1.58-bit Ternary PTQ &amp; Uncalibrated Hard Top-4 FFN Pruning (<code>C1</code>)</b></td>
+            <td>Without QAT or fine-tuning, hard Top-4 FFN pruning lost <code>5.41%</code> per-layer activation energy, degrading multi-step code synthesis across 32 layers.</td>
+            <td><span class="tag">EXCLUDED</span></td>
+          </tr>
+          <tr>
+            <td><b>4. Untrained Cross-Layer Skip Connections &amp; Heuristic Multiplicative State Gain</b></td>
+            <td>Perturbed frozen LayerNorm calibration; heuristic state gain underperformed native <code>WKV-7</code> DPLR decay.</td>
+            <td><span class="tag">EXCLUDED</span></td>
+          </tr>
+          <tr>
+            <td><b>5. Multi-Step Inverse State-Transition Division</b></td>
+            <td>Amplifies rounding noise exponentially as decay eigenvalues approach zero; rollback uses direct <code>.arkdb</code> buffer snapshots instead.</td>
+            <td><span class="tag">BOUNDED</span></td>
+          </tr>
+          <tr>
+            <td><b>6. Mandatory <code>System✿</code> Identity Prefix on <code>RWKV7-G1n</code> (<code>v1.0.0 → Fixed in v1.0.1</code>)</b></td>
+            <td>Prepending a default <code>System✿...✿</code> header ahead of <code>User✿</code> reduced 0-shot accuracy on our 10-task parity probe (HumanEval <code>100% → 80%</code>, MMLU <code>70% → 40%</code>). Fixed in <code>v1.0.1</code> via <code>SYSTEM ""</code>.</td>
+            <td><span class="tag tag-solid">FIXED IN v1.0.1</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>
+      <span data-lang="ru">E. Артефакты релиза и полные 64-символьные SHA-256</span>
+      <span data-lang="en">E. Release Artifacts &amp; Full 64-Hex Cryptographic SHA-256 Manifest</span>
+    </h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Artifact</th>
+            <th>Role &amp; Provenance</th>
+            <th>Size</th>
+            <th>Full <code>SHA-256</code> (64 hex)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>arkon2-7b2-Q4_K_M.gguf</code></td>
+            <td>Unmodified upstream <code>BlinkDL/rwkv7-g1</code> (<code>RWKV7-G1n-7.2B-20261212-ctx65536</code>) <code>Q4_K_M</code> (<code>Apache-2.0</code>)</td>
+            <td><code>4.27 GiB</code></td>
+            <td><code>3b69c8d284d8496b75b9f9c5ca046766059d363a9a3e6244ca183d4e233c3384</code></td>
+          </tr>
+          <tr>
+            <td><code>rwkv7_7b2_c2_top2_5x_r32_adapters.npz</code></td>
+            <td>5 low-rank domain FFN adapter branches (<code>r=32</code>) + Top-2 router (<code>43,163,818</code> params over frozen <code>7.2B</code>)</td>
+            <td><code>44.41 MiB</code></td>
+            <td><code>24dfb61aa373b99073a4b1afc89dd5317cd3fd08916b20ec89ae264e59bdd692</code></td>
+          </tr>
+          <tr>
+            <td><code>arkond-linux-x86_64</code></td>
+            <td>Standalone zero-crate <code>Rust + Portable C11 Q14.18</code> daemon (<code>x86_64 == ARM64</code> CI verified)</td>
+            <td><code>633.4 KiB</code></td>
+            <td><code>854cec5b8a3476242ff3d42f87c8d0842127081c13f8c38501759b9f3b0dd369</code></td>
+          </tr>
+          <tr>
+            <td><code>arkon_aux_modules_v1_0_1.tar.gz</code></td>
+            <td><code>lexical_stop_filter_v1.bin</code> (11.16 KiB), <code>vsa16384_index_v1.npz</code>, <code>arkengtb_core_64k.bin</code></td>
+            <td><code>156.7 KiB</code></td>
+            <td><code>7910ec46944c5f8dbc0617f7e88523e39e72a60c4a896e2ec6b0b4e063833d6c</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <pre># Reproducible local benchmark &amp; cross-ISA verification commands
 cargo install arkond &amp;&amp; arkond --self-test
-
-# 3. Install Python TPU/Adapter toolkit &amp; run local verification suite
-pip install arkond</pre>
-  </section>
-
-  <section>
-    <h2><span data-lang="ru">1. Матрица трёх вычислительных бэкендов (без смешения свойств)</span><span data-lang="en">1. Backend Support Matrix (Three Distinct Execution Paths)</span></h2>
-    <p class="note">
-      <span data-lang="ru">Целочисленный демон <code>arkond</code>, квантованный <code>GGUF / Ollama</code> и <code>JAX Pallas TPU</code> — это три разных контура с разными численными гарантиями:</span>
-      <span data-lang="en">The fixed-point native daemon <code>arkond</code>, <code>GGUF / Ollama</code> inference, and the <code>JAX Pallas TPU</code> engine are separate implementations with distinct numerical guarantees:</span>
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <th><span data-lang="ru">Возможность / Свойство</span><span data-lang="en">Capability / Property</span></th>
-          <th><code>GGUF / Ollama</code> (<code>llama.cpp</code>)</th>
-          <th><code>arkond</code> (<code>Rust + C11 Q14.18</code>)</th>
-          <th><code>python/arkon</code> (<code>JAX Pallas TPU &amp; NumPy</code>)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b><span data-lang="ru">Полный инференс 7.2B модели</span><span data-lang="en">Full 7.2B LLM text generation</span></b></td>
-          <td><span class="badge-ok">SUPPORTED</span> (<code>Q4_K_M</code>, <code>4.20 GiB</code> weights)</td>
-          <td><span class="badge-rej">UNSUPPORTED</span> (<span data-lang="ru">исполняет <code>.arkon</code> Q14.18 ядра, не <code>.gguf</code></span><span data-lang="en">runs <code>.arkon</code> Q14.18 kernels, not <code>.gguf</code></span>)</td>
-          <td><span class="badge-ok">SUPPORTED</span> (<code>TPU v5e-1 / v5e-8</code>, <code>BF16 / W8A16 / W4A16</code>)</td>
-        </tr>
-        <tr>
-          <td><b><span data-lang="ru">Арифметика вычислений</span><span data-lang="en">Numerical Arithmetic</span></b></td>
-          <td>Floating-point (<code>Q4_K_M → FP16/FP32</code>)</td>
-          <td><b>Integer <code>Q14.18</code></b> (<code>int32</code> state, <code>int64</code> accum + clamp)</td>
-          <td>Floating-point (<code>BF16 / FP32</code> MXU)</td>
-        </tr>
-        <tr>
-          <td><b><span data-lang="ru">Побитовый кросс-ISA SHA-256</span><span data-lang="en">Cross-ISA Bit-Exact SHA-256</span></b></td>
-          <td><b><span data-lang="ru">Нет</span><span data-lang="en">No</span></b> (<span data-lang="ru">обычный FP-дрейф CPU/CUDA/Metal</span><span data-lang="en">standard FP rounding drift across CPU/CUDA/Metal</span>)</td>
-          <td><span class="badge-ok">VERIFIED IN CI</span> (<b><code>Linux x86_64 == Linux ARM64</code></b>)</td>
-          <td><b><span data-lang="ru">Нет</span><span data-lang="en">No</span></b> (XLA <code>BF16</code> floating-point)</td>
-        </tr>
-        <tr>
-          <td><b><span data-lang="ru">Точный размер состояния 7.2B (8 650 752 скаляров)</span><span data-lang="en">Exact 7.2B Recurrent State Size (8,650,752 scalars)</span></b></td>
-          <td><b><code>16.50 MiB</code></b> (<code>FP16</code>, 2 B/elem) + <code>4.20 GiB</code> weights</td>
-          <td><b><code>33.00 MiB</code></b> (<code>int32 Q14.18</code>, 4 B/elem; <code>self-test</code> hashes reference vector)</td>
-          <td><b><code>16.50 MiB</code></b> (<code>BF16</code>, 2 B/elem) + HBM weights</td>
-        </tr>
-        <tr>
-          <td><b><span data-lang="ru">Аналитические адаптеры Вудбери (<code>.arkplug</code>)</span><span data-lang="en">Closed-Form Woodbury Readout Adapters (<code>.arkplug</code>)</span></b></td>
-          <td><span class="badge-rej">UNSUPPORTED</span></td>
-          <td><span class="badge-ok">SUPPORTED</span> (<code>ARKHAL01</code> 64B-aligned <code>mmap</code> arena)</td>
-          <td><span class="badge-ok">SUPPORTED</span> (dual ridge solver + eval)</td>
-        </tr>
-        <tr>
-          <td><b><span data-lang="ru">Внешний индекс точного возврата (<code>ROSA-256 / VSA</code>)</span><span data-lang="en">External Exact-Recall Index (<code>ROSA-256 / VSA</code>)</span></b></td>
-          <td><span class="badge-exp">PYTHON SIDECAR</span> (<code>benchmarks/</code>)</td>
-          <td><span class="badge-ok">SUPPORTED</span> (UTF-8 <code>ROSA-256</code> drafter)</td>
-          <td><span class="badge-ok">SUPPORTED</span></td>
-        </tr>
-        <tr>
-          <td><b><span data-lang="ru">Доменный роутинг <code>5 × r=32</code> адаптеров (<code>Stage C2</code>)</span><span data-lang="en">5-Branch <code>r=32</code> Low-Rank Adapter Routing (<code>Stage C2</code>)</span></b></td>
-          <td><span class="badge-rej">UNSUPPORTED</span></td>
-          <td><span class="badge-rej">UNSUPPORTED</span></td>
-          <td><span class="badge-exp">EXPERIMENTAL</span> (<code>43.16M</code> adapter params over frozen <code>7.2B</code>)</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span data-lang="ru">2. Архитектурное сравнение и честная бухгалтерия памяти</span><span data-lang="en">2. Architecture Comparison &amp; Honest Memory Accounting</span></h2>
-    <p class="note">
-      <span data-lang="ru">Полная память любой системы равна <code>M_total(n) = M_weights + M_state + M_index(n)</code>. Статические веса <code>7.2B</code> (<code>4.20 GiB Q4_K_M</code>) всегда лежат в RAM/VRAM (модель не предназначена для 16-МБ микроконтроллеров).</span>
-      <span data-lang="en">Total system memory is <code>M_total(n) = M_weights + M_state + M_index(n)</code>. Static <code>7.2B</code> weights (<code>4.20 GiB Q4_K_M</code>) always reside in RAM/VRAM (this is not a 16 MiB microcontroller model).</span>
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <th><span data-lang="ru">Инженерная ось</span><span data-lang="en">Engineering Axis</span></th>
-          <th><span data-lang="ru">GQA Трансформер (Llama-3.1-8B / Qwen2.5-7B)</span><span data-lang="en">GQA Transformer (Llama-3.1-8B / Qwen2.5-7B)</span></th>
-          <th><span data-lang="ru">Гибрид SSM + Attention (Mamba-2 + GQA)</span><span data-lang="en">Hybrid SSM + Attention (Mamba-2 + GQA)</span></th>
-          <th><span data-lang="ru">RWKV-7 (7.2B) + Инструментарий Arkon</span><span data-lang="en">RWKV-7 (7.2B) + Arkon Toolkit</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b><span data-lang="ru">Память контекста 4K → 64K токенов (BF16, без весов)</span><span data-lang="en">Context State / KV Footprint at 4K → 64K Tokens (BF16, excl. weights)</span></b></td>
-          <td>Llama-3.1-8B (<code>128 KiB/tok</code>): <code>512 MiB → 8.0 GiB</code><br>Qwen2.5-7B (<code>56 KiB/tok</code>): <code>224 MiB → 3.5 GiB</code><br><span style="color:var(--muted)">(снижается при INT8/INT4 KV или SWA)</span></td>
-          <td><code>~64–160 MiB → ~1.0–2.5 GiB</code> KV + фиксированный SSM-стейт</td>
-          <td><b>Чистый RWKV-7 (<code>FP16/BF16</code>): <code>16.50 MiB → 16.50 MiB</code></b> (<code>0 B</code> KV)<br>В <code>int32 Q14.18</code>: <code>33.00 MiB</code> константно</td>
-        </tr>
-        <tr>
-          <td><b><span data-lang="ru">Стоимость внешнего индекса точного возврата M_index(n)</span><span data-lang="en">External Exact-Recall Index Cost M_index(n)</span></b></td>
-          <td>Не требуется в пределах окна KV-кэша (точные токены уже лежат в VRAM)</td>
-          <td>Обеспечивается оставшимися слоями <code>Attention</code></td>
-          <td><b>Честный компромисс:</b> без индекса — <code>0 B</code>, но <code>16.50 MiB</code> матрица теряет длинные случайные ключи; с онлайн-автоматом <code>ROSA-256</code> — <code>0 B</code> VRAM, но <b><code>O(n)</code> в RAM CPU</b> (или фикс. буфер с вытеснением)</td>
-        </tr>
-        <tr>
-          <td><b><span data-lang="ru">Асимптотика генерации 1 токена от длины n</span><span data-lang="en">Asymptotic Per-Token Decode Cost vs. Context n</span></b></td>
-          <td><code>O(n)</code> чтение KV-кэша на каждый токен</td>
-          <td><code>O(n)</code> на сохранённых слоях <code>Attention</code></td>
-          <td><b><code>O(1)</code> в ядре RWKV-7</b> (<code>~38.4 tok/s</code> при <code>bs=1</code>, <code>~72.5 tok/s</code> при <code>4</code> потоках на <code>Tesla T4</code>)</td>
-        </tr>
-        <tr>
-          <td><b><span data-lang="ru">Быстрая доменная подстройка vs. глубокая LoRA</span><span data-lang="en">Fast Readout Adaptation vs. Full Nonlinear LoRA</span></b></td>
-          <td>Градиентная <code>LoRA</code> меняет все 32 нелинейных слоя; линейный ридаут тоже применим</td>
-          <td>Градиентная <code>LoRA</code> / линейный ридаут</td>
-          <td><b>Два режима в Arkon:</b> (1) замкнутая dual ridge-регрессия Вудбери <code>W* = Xᵀ(XXᵀ+λI)⁻¹Y</code> на замороженных признаках (<code>58.85 мс</code> решатель, линейный ридаут, <i>не</i> замена полной LoRA); (2) обученные <code>5×r=32</code> адаптеры <code>C2</code></td>
-        </tr>
-        <tr>
-          <td><b><span data-lang="ru">Ветвление состояния / откат (State-Fork)</span><span data-lang="en">State Forking &amp; Rollback</span></b></td>
-          <td><code>PagedAttention / Prefix CoW</code> делит общий префикс без полного копирования; новые ветки растят KV</td>
-          <td>Копирование SSM-буферов + CoW страниц KV</td>
-          <td><b>Снимок всего <code>16.50 MiB</code> состояния RWKV-7 в один буфер <code>.arkdb</code></b> (детерминированный <code>SAVEPOINT</code>)</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span data-lang="ru">3. Воспроизводимые бенчмарки на GPU Tesla T4 (скрипты в <code>benchmarks/</code>)</span><span data-lang="en">3. Reproducible Standard Benchmarks on Tesla T4 GPU (Scripts in <code>benchmarks/</code>)</span></h2>
-    <p class="note">
-      <span data-lang="ru">Измерено напрямую на <code>Tesla T4</code> на чекпоинте <code>RWKV7-G1n-7.2B-20261212 (Q4_K_M, SHA-256: 3b69c8d2...)</code> при <code>temperature = 0.0, seed = 42</code>. Полные скрипты и сырой JSON лежат в <a href="https://github.com/a-rk-on/arkon/tree/main/benchmarks" style="color:var(--accent)"><code>benchmarks/</code></a>.</span>
-      <span data-lang="en">Measured directly on <code>Tesla T4</code> using <code>RWKV7-G1n-7.2B-20261212 (Q4_K_M, SHA-256: 3b69c8d2...)</code> at <code>temperature = 0.0, seed = 42</code>. Runnable scripts and raw JSON outputs are committed in <a href="https://github.com/a-rk-on/arkon/tree/main/benchmarks" style="color:var(--accent)"><code>benchmarks/</code></a>.</span>
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <th>Benchmark</th>
-          <th>Dataset &amp; Protocol</th>
-          <th>Score (<code>RWKV7-G1n-7.2B Q4_K_M</code>)</th>
-          <th>Wilson 95% CI</th>
-          <th>Notes &amp; Attribution</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>HumanEval (Python <code>pass@1</code>)</b></td>
-          <td><code>openai/openai_humaneval</code> (<code>N = 50</code> tasks <code>0..49</code>, official unit tests)</td>
-          <td><b><code>42 / 50 (84.0%)</code></b></td>
-          <td><code>[71.49%, 91.66%]</code></td>
-          <td>Upstream <code>BlinkDL/rwkv7-g1</code> capability; <code>v1.0.1 Modelfile</code> removes forced <code>System✿</code> prefix (<code>0.0 pp</code> wrapper loss)</td>
-        </tr>
-        <tr>
-          <td><b>GSM8K (Math CoT <code>&lt;think&gt;</code>)</b></td>
-          <td><code>openai/gsm8k</code> test split (<code>N = 50</code> tasks <code>0..49</code>, exact numeric match)</td>
-          <td><b><code>39 / 50 (78.0%)</code></b></td>
-          <td><code>[64.76%, 87.25%]</code></td>
-          <td>Native <code>RWKV7-G1n</code> Chain-of-Thought reasoning</td>
-        </tr>
-        <tr>
-          <td><b>MMLU (5 STEM/CS/Logic subjects)</b></td>
-          <td><code>cais/mmlu</code> test (<code>N = 50</code>, 0-shot exact A/B/C/D)</td>
-          <td><b><code>22 / 50 (44.0%)</code></b></td>
-          <td><code>[31.16%, 57.69%]</code></td>
-          <td>High-school CS &amp; Physics, College Math, ML, Logical Fallacies</td>
-        </tr>
-        <tr>
-          <td><b>Q14.18 vs. FP64 Reference (<code>T = 65,536</code>)</b></td>
-          <td><code>bench_q14_numerics_and_woodbury.py</code> (<code>D = 64</code> DPLR head)</td>
-          <td><b><code>RMSE = 5.1e-06</code></b> (normal decay)<br><code>RMSE = 0.0001685</code> (near-unit <code>w ≥ 0.999</code>)</td>
-          <td><code>0</code> saturations</td>
-          <td>Verified bit-exact across <code>x86_64</code> &amp; <code>ARM64</code> in GitHub Actions CI; near-unit decay quantization limit reported openly</td>
-        </tr>
-        <tr>
-          <td><b>Dual Woodbury vs. Primal 4096×4096 Ridge</b></td>
-          <td><code>d = 4096, N_train = 512, K = 32</code> (CPU solver time isolated)</td>
-          <td><b><code>58.85 ms</code> vs. <code>2222.33 ms</code> (<code>37.76×</code>)</b></td>
-          <td><code>max|ΔW| = 1.47e-15</code></td>
-          <td>Held-out acc: <code>6.64%</code> (exact algebraic match to primal ridge; excludes 7.2B forward pass)</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h2 style="margin-top:26px"><span data-lang="ru">3.1. Стресс-тест памяти и точного возврата ключа (Passkey NIAH: чистый RWKV-7 против RWKV-7 + ROSA-256)</span><span data-lang="en">3.1. VRAM Scaling &amp; Passkey Needle-In-A-Haystack Ablation (Plain RWKV-7 vs. RWKV-7 + ROSA-256)</span></h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Context Tokens</th>
-          <th>GPU VRAM (<code>nvidia-smi</code>)</th>
-          <th>Decode Speed (<code>T4</code>)</th>
-          <th>Plain <code>RWKV-7</code> State Only (<code>0 B</code> index)</th>
-          <th><code>RWKV-7 + ROSA-256</code> Index</th>
-          <th><code>ROSA-256</code> Host CPU RAM (<code>O(n)</code> accounted!)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td><code>512</code></td><td><code>4,749 MiB</code></td><td><code>38.37 tok/s</code></td><td><code>3/3</code> (100.0%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>120.6 KiB</code> (4,919 states)</td></tr>
-        <tr><td><code>2,048</code></td><td><code>4,757 MiB</code></td><td><code>38.26 tok/s</code></td><td><code>3/3</code> (100.0%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>468.7 KiB</code> (19,736 states)</td></tr>
-        <tr><td><code>8,192</code></td><td><code>5,091 MiB</code></td><td><code>35.67 tok/s</code></td><td><code>3/3</code> (100.0%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>1885.9 KiB</code> (80,068 states)</td></tr>
-        <tr><td><code>16,384</code></td><td><code>5,093 MiB</code></td><td><code>38.12 tok/s</code></td><td><code>1/3</code> (33.3%)</td><td><b><code>3/3</code> (100.0%)</b></td><td><code>3765.3 KiB</code> (160,081 states)</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span data-lang="ru">4. Отрицательные результаты и отвергнутые гипотезы (Exploratory Pilots)</span><span data-lang="en">4. Negative Results &amp; Rejected Hypotheses (Exploratory Pilots)</span></h2>
-    <p class="note">
-      <span data-lang="ru">Пилотные внутренние проверки (выборки <code>n = 48..80</code> без поправки на множественные сравнения; публикуются в стандартной инженерной терминологии как журнал того, что было исключено из кода):</span>
-      <span data-lang="en">Exploratory internal ablation pilots (sample sizes <code>n = 48..80</code>, unadjusted for multiple comparisons; documented in plain engineering terms to record mechanisms excluded from production):</span>
-    </p>
-    <table>
-      <thead>
-        <tr>
-          <th><span data-lang="ru">Проверенный механизм</span><span data-lang="en">Tested Mechanism</span></th>
-          <th><span data-lang="ru">Наблюдение и причина отказа</span><span data-lang="en">Empirical Finding &amp; Failure Mode</span></th>
-          <th><span data-lang="ru">Статус</span><span data-lang="en">Action</span></th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><b>Orthogonal Procrustes Alignment across Middle Layers (<code>L13..L24</code>)</b></td>
-          <td>Reduced held-out token accuracy (<code>86.86% → 86.38%</code>, <code>-0.48 pp</code>) due to cross-layer representation drift.</td>
-          <td><span class="badge-rej">EXCLUDED</span></td>
-        </tr>
-        <tr>
-          <td><b>Early-Layer Adapter Routing (<code>L6</code> &amp; Layer-0 Lexical Prefetch)</b></td>
-          <td>Paraphrased prompts without lexical overlap yielded only <code>33.33%</code> routing accuracy at <code>L6</code> and <code>14.58%</code> agreement at Layer-0 vs. late-layer (<code>L20..L28</code>) pooling.</td>
-          <td><span class="badge-rej">EXCLUDED</span></td>
-        </tr>
-        <tr>
-          <td><b>Post-Training 1.58-bit Ternary PTQ &amp; Uncalibrated Hard Top-4 FFN Pruning (<code>C1</code>)</b></td>
-          <td>Without QAT or fine-tuning, hard Top-4 FFN cluster pruning lost <code>5.41%</code> per-layer activation energy, degrading multi-step code generation across 32 layers.</td>
-          <td><span class="badge-rej">EXCLUDED</span></td>
-        </tr>
-        <tr>
-          <td><b>Non-Local Cross-Layer Skip Connections &amp; Heuristic State Gain on Frozen Trunk</b></td>
-          <td>Injecting untrained skip connections perturbed frozen LayerNorm calibration; heuristic multiplicative gain underperformed native <code>WKV-7</code> DPLR decay.</td>
-          <td><span class="badge-rej">EXCLUDED</span></td>
-        </tr>
-        <tr>
-          <td><b>Multi-Step Inverse State-Transition Division</b></td>
-          <td>Repeated inverse division amplifies rounding noise exponentially when decay eigenvalues approach zero; rollback uses direct <code>.arkdb</code> buffer snapshots instead.</td>
-          <td><span class="badge-rej">BOUNDED</span></td>
-        </tr>
-        <tr>
-          <td><b>Forced Default <code>System✿</code> Identity Prefix on <code>RWKV7-G1n</code> (<code>v1.0.0</code> → Fixed in <code>v1.0.1</code>)</b></td>
-          <td>Injecting a mandatory <code>System✿...✿</code> header ahead of <code>User✿</code> reduced 0-shot accuracy on our 10-task parity probe (HumanEval <code>100% → 80%</code>, MMLU <code>70% → 40%</code>). Fixed in <code>v1.0.1</code> by setting <code>SYSTEM ""</code> (pure upstream prompt parity).</td>
-          <td><span class="badge-ok">FIXED IN v1.0.1</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2><span data-lang="ru">5. Артефакты релиза v1.0.1 и криптографические SHA-256</span><span data-lang="en">5. Release v1.0.1 Artifacts &amp; Cryptographic SHA-256 Manifest</span></h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Artifact</th>
-          <th><span data-lang="ru">Описание и происхождение</span><span data-lang="en">Description &amp; Provenance</span></th>
-          <th>Size</th>
-          <th>SHA-256</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><code>arkon2-7b2-Q4_K_M.gguf</code></td>
-          <td>Unmodified upstream <b><code>BlinkDL/rwkv7-g1</code> (<code>RWKV7-G1n-7.2B-20261212-ctx65536</code>)</b> quantized to <code>Q4_K_M</code> (<code>Apache-2.0</code>, for <code>Ollama / llama.cpp</code>)</td>
-          <td>4.20 GiB</td>
-          <td><code>3b69c8d284d8496b...3384</code></td>
-        </tr>
-        <tr>
-          <td><code>rwkv7_7b2_c2_top2_5x_r32_adapters.npz</code></td>
-          <td>5 low-rank domain FFN adapter branches (<code>r = 32</code>) + Top-2 router (<code>43.16M</code> adapter params; requires frozen <code>7.2B</code> base, <b>not</b> a standalone model)</td>
-          <td>44.41 MiB</td>
-          <td><code>24dfb61aa373b990...d692</code></td>
-        </tr>
-        <tr>
-          <td><code>arkond-linux-x86_64</code></td>
-          <td>Standalone <code>Rust + Portable C11 Q14.18</code> fixed-point daemon (<code>0</code> external crates, verified on <code>x86_64</code> &amp; <code>ARM64</code>)</td>
-          <td>633.3 KiB</td>
-          <td><code>__SHA_ARKOND_SHO...RT__</code></td>
-        </tr>
-        <tr>
-          <td><code>arkon_aux_modules_v1_0_1.tar.gz</code></td>
-          <td>Auxiliary lookup tables: <code>lexical_stop_filter_v1.bin</code> (<code>11.16 KiB</code> pattern table), <code>vsa16384_index_v1.npz</code>, <code>arkengtb_core_64k.bin</code></td>
-          <td>156.7 KiB</td>
-          <td><code>__SHA_RUNTIME_SH...RT__</code></td>
-        </tr>
-      </tbody>
-    </table>
+pip install arkond
+git clone https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
+python benchmarks/run_all.py</pre>
   </section>
 
   <footer>
-    <div>Arkon v1.0.1 (`a-rk-on`) · Apache-2.0 · Upstream RWKV-7 © Bo Peng (BlinkDL) &amp; RWKV Project</div>
-    <div>Zenodo Archive DOI: 10.5281/zenodo.25248766 (self-deposited software snapshot) · Mike Mantush</div>
+    <div>Arkon (`Ark-On` · `a-rk-on`) v1.0.1 · Apache-2.0 · Upstream RWKV-7 © Bo Peng (BlinkDL) &amp; RWKV Project</div>
+    <div>Zenodo Archive DOI: <a href="https://doi.org/10.5281/zenodo.25248766">10.5281/zenodo.25248766</a> (self-deposited software snapshot) · <a href="javascript:void(0)" onclick="setView('both')">Show Both Views</a></div>
   </footer>
 </div>
+
 <script>
 function setLang(l) {
   document.body.classList.toggle('en', l === 'en');
+  document.documentElement.lang = l;
   document.getElementById('btn-ru').classList.toggle('active', l === 'ru');
   document.getElementById('btn-en').classList.toggle('active', l === 'en');
+  try { localStorage.setItem('arkon_lang', l); } catch(e) {}
 }
+
+function applyTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  var isDark = (t === 'dark');
+  document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+  document.getElementById('theme-lbl-ru').textContent = isDark ? 'Светлая' : 'Тёмная';
+  document.getElementById('theme-lbl-en').textContent = isDark ? 'Light' : 'Dark';
+}
+
+function toggleTheme() {
+  var cur = document.documentElement.getAttribute('data-theme') || 'light';
+  var nxt = (cur === 'dark') ? 'light' : 'dark';
+  applyTheme(nxt);
+  try { localStorage.setItem('arkon_theme', nxt); } catch(e) {}
+}
+
+function setView(v) {
+  document.body.setAttribute('data-view', v);
+  document.getElementById('tab-human').classList.toggle('active', v === 'human' || v === 'both');
+  document.getElementById('tab-ai').classList.toggle('active', v === 'ai' || v === 'both');
+  document.getElementById('tab-human').setAttribute('aria-selected', String(v === 'human' || v === 'both'));
+  document.getElementById('tab-ai').setAttribute('aria-selected', String(v === 'ai' || v === 'both'));
+}
+
+function copyCmd() {
+  var txt = document.getElementById('ollama-cmd').textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt);
+  }
+  document.getElementById('copy-ru').textContent = 'Скопировано ✓';
+  document.getElementById('copy-en').textContent = 'Copied ✓';
+  setTimeout(function() {
+    document.getElementById('copy-ru').textContent = 'Скопировать команду';
+    document.getElementById('copy-en').textContent = 'Copy Command';
+  }, 1800);
+}
+
+(function initPrefs() {
+  try {
+    var savedTheme = localStorage.getItem('arkon_theme');
+    if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+    var savedLang = localStorage.getItem('arkon_lang');
+    if (savedLang === 'en' || savedLang === 'ru') setLang(savedLang);
+  } catch(e) {}
+})();
 </script>
 </body>
 </html>
