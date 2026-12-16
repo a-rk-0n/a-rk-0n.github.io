@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" id="meta-theme-color">
-<title>Arkon = Ark-On + a-rk-on — Не AI, не SI и не AGI, а честная локальная рекуррентная система RWKV-7</title>
-<meta name="description" content="Arkon = Ark-On + a-rk-on — не AI, не SI и не AGI, а честная локальная статистическая рекуррентная модель RWKV-7 (BlinkDL, Apache-2.0) и целочисленный инструментарий arkond (Rust+C11 Q14.18) до последнего бита.">
+<title>Arkon = Ark-On + a-rk-on — Не AI, не SI и не AGI, а честная локальная статистическая рекуррентная система</title>
+<meta name="description" content="Arkon = Ark-On + a-rk-on — не AI, не SI и не AGI, а честная локальная статистическая рекуррентная система с фиксированной памятью (RWKV-7 7.2B для Ollama + целочисленный движок arkond Rust+C11 Q14.18 + собственная обучаемая с нуля архитектура Arkon-Zero).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://a-rk-on.github.io/">
-<meta property="og:title" content="Arkon = Ark-On + a-rk-on — Not AI, SI, or AGI: Honest Local Fixed-Memory Recurrent System">
-<meta property="og:description" content="Run RWKV-7 7.2B locally on Windows, macOS &amp; Linux with one command (`ollama run a-rk-on/arkon`). Constant 16.50 MiB FP16 recurrent state, zero-float C11 Q14.18 daemon `arkond`, full HumanEval-164 &amp; N=30 Passkey NIAH benchmarks.">
+<meta property="og:title" content="Arkon = Ark-On + a-rk-on — Not AI, SI, or AGI: Honest Local Fixed-Memory Statistical Recurrent System">
+<meta property="og:description" content="Run RWKV-7 7.2B locally (`ollama run a-rk-on/arkon`). Constant 16.50 MiB FP16 state, zero-float C11 Q14.18 daemon `arkond` verified over 1,024 real tokens, N=30 post-hoc NIAH, and from-scratch Arkon-Zero Iso-FLOPs Knockout Duel (-42.1% PPL vs Transformer).">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='900' font-size='34'%3EA%3C/text%3E%3C/svg%3E">
 <script>
@@ -35,7 +35,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "Arkon (Ark-On / a-rk-on)",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "codeRepository": "https://github.com/a-rk-on/arkon",
   "url": "https://a-rk-on.github.io",
@@ -52,7 +52,7 @@
     "codeRepository": "https://github.com/BlinkDL/RWKV-LM",
     "url": "https://arxiv.org/abs/2503.14456"
   },
-  "description": "Open-source local distribution of RWKV-7 7.2B (`4.27 GiB` Q4_K_M GGUF for Ollama, 16.50 MiB FP16 logical recurrent state) and experimental systems toolkit (`633.3 KiB` zero-float Rust+C11 Q14.18 daemon `arkond` verified end-to-end on real 12-layer RWKV7-G1d-0.1B, ROSA-256 byte suffix automaton, JAX Pallas TPU kernels, and closed-form dual Woodbury readout adapters)."
+  "description": "Open-source local distribution of RWKV-7 7.2B (`4.27 GiB` Q4_K_M GGUF for Ollama, 16.50 MiB FP16 logical state), zero-float Rust+C11 Q14.18 daemon `arkond` (`580.1 KiB`) verified across 1,024 real tokens, ROSA-256 suffix automaton, JAX Pallas TPU kernels, and native from-scratch `Arkon-Zero` architecture (`-42.1%` held-out PPL vs Transformer under Iso-FLOPs)."
 }
 </script>
 <style>
@@ -330,7 +330,7 @@
     width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
     border: 1px solid var(--border); border-radius: 12px; margin: 12px 0; background: var(--card);
   }
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 620px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 640px; }
   th, td { padding: 10px 13px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
   th { background: var(--bg-alt); font-weight: 800; color: var(--ink); }
   tr:last-child td { border-bottom: none; }
@@ -396,8 +396,8 @@
         <span class="logo">a-rk-on</span>
       </div>
       <div class="brand-honest">
-        <span data-lang="ru"><b>ARKON</b> — не <code>AI</code>, не <code>SI</code> и не <code>AGI</code>, а локальная математическая языковая система фиксированной памяти</span>
-        <span data-lang="en"><b>ARKON</b> is not <code>AI</code>, not <code>SI</code>, and not <code>AGI</code> — it is a local fixed-memory mathematical language system</span>
+        <span data-lang="ru"><b>ARKON</b> — не <code>AI</code>, не <code>SI</code> и не <code>AGI</code>, а честная локальная статистическая рекуррентная система с фиксированной памятью</span>
+        <span data-lang="en"><b>ARKON</b> is not <code>AI</code>, not <code>SI</code>, and not <code>AGI</code> — it is an honest local fixed-memory statistical recurrent system</span>
       </div>
     </div>
     <div class="controls">
@@ -425,18 +425,18 @@
     <div data-lang="ru">
       <h1>Arkon (<code>Ark-On</code> / <code>A-RK-ON</code>) не вводит людей в заблуждение и не рассказывает сказки про <code>AI</code>, <code>SI</code> и <code>AGI</code>, которых не существует — мы честно называем вещи своими именами и показываем устройство системы до самого последнего бита</h1>
       <p class="hero-lead">
-        Ваш автономный локальный ковчег для работы с текстами, кодом и документами на базе открытой рекуррентной математической модели <b>RWKV-7 7.2B</b> (автор базовой архитектуры и чекпоинта — <b>Бо Пэн / <a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a></b> и проект RWKV, <code>Apache-2.0</code>): работает прямо на вашем компьютере без интернета, никуда ничего не отправляет и держит контекст диалога в матрице состояния фиксированного размера <b><code>16.50 MiB</code></b>, не раздувая память на длинных текстах — плюс наш целочисленный рантайм <code>arkond</code> (<code>Rust + C11 Q14.18</code>, <code>0</code> float-инструкций) и индекс точного поиска <code>ROSA-256</code>.
+        Ваш автономный локальный ковчег для работы с текстами, кодом и документами на базе открытой рекуррентной статистической модели <b>RWKV-7 7.2B</b> (автор базовой архитектуры и чекпоинта — <b>Бо Пэн / <a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a></b> и проект RWKV, <code>Apache-2.0</code>): работает прямо на вашем компьютере без интернета, никуда ничего не отправляет и держит контекст диалога в матрице состояния фиксированного размера <b><code>16.50 MiB</code></b>, не раздувая память на длинных текстах — плюс наш целочисленный движок <code>arkond</code> (<code>Rust + C11 Q14.18</code>, <code>0</code> float-инструкций), индекс точного поиска <code>ROSA-256</code> и собственная обучаемая с нуля архитектура <b><code>Arkon-Zero</code></b> (<code>-42.1%</code> PPL против Трансформера в честной дуэли Iso-FLOPs).
       </p>
     </div>
 
     <div data-lang="en">
       <h1>Arkon (<code>Ark-On</code> / <code>A-RK-ON</code>) Never Misleads Users or Tells Fairy Tales About <code>AI</code>, <code>SI</code>, or <code>AGI</code> That Do Not Exist — We Call Things by Their Real Mathematical Names and Lay Bare How Everything Works Down to the Last Bit</h1>
       <p class="hero-lead">
-        Your self-contained local knowledge ark for text, code, and documents built on the open-source <b>RWKV-7 7.2B</b> recurrent mathematical language model (created by <b>Bo Peng / <a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a></b> &amp; the RWKV Project, <code>Apache-2.0</code>): runs offline on your own computer, sends nothing anywhere, and maintains dialogue context in a constant <b><code>16.50 MiB</code></b> recurrent state matrix without bloating memory on long texts — paired with our zero-float integer runtime <code>arkond</code> (<code>Rust + C11 Q14.18</code>) and <code>ROSA-256</code> byte suffix index.
+        Your self-contained local knowledge ark for text, code, and documents built on the open-source <b>RWKV-7 7.2B</b> statistical recurrent model (created by <b>Bo Peng / <a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a></b> &amp; the RWKV Project, <code>Apache-2.0</code>): runs offline on your own computer, sends nothing anywhere, and maintains dialogue context in a constant <b><code>16.50 MiB</code></b> recurrent state matrix without bloating memory on long texts — paired with our zero-float integer runtime <code>arkond</code> (<code>Rust + C11 Q14.18</code>), <code>ROSA-256</code> byte suffix index, and our native from-scratch <b><code>Arkon-Zero</code></b> architecture (<code>-42.1%</code> PPL vs. Transformer under controlled Iso-FLOPs).
       </p>
     </div>
 
-    <!-- FIRST-SCREEN 1-COMMAND LAUNCH + CLEAR PC SPECS -->
+    <!-- FIRST-SCREEN 1-COMMAND LAUNCH + CLEAR PC vs SMARTPHONE SPECS -->
     <div class="box box-strong" style="margin:14px 0 16px">
       <div data-lang="ru">
         <strong style="font-size:15.5px">Запуск одной командой на Windows, macOS и Linux (через бесплатный <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a>):</strong>
@@ -453,10 +453,12 @@
       </div>
       <p class="note" style="margin:6px 0 0">
         <span data-lang="ru">
-          <b>Железо:</b> работает на ПК и ноутбуках (<code>Windows / macOS / Linux</code>, от 6–8 GiB свободной памяти для полной <code>7.2B</code>; разовая загрузка <code>4.27 GiB / 4.58 GB</code>), а также на <code>ARM64</code>-устройствах и смартфонах (нативное ядро <code>arkond</code> весит <code>633.3 KiB</code> + компактные модели <code>0.1B–1.5B</code> или локальный доступ по домашнему Wi-Fi). Скорость <code>7.2B</code>: <code>32.7–34.4 tok/s</code> на Tesla T4; ~15–40 tok/s на NVIDIA RTX / Apple M1–M4; ~3–8 tok/s на обычном CPU.
+          <b>ПК и ноутбуки (<code>Windows / macOS / Linux</code>):</b> полная модель <code>7.2B</code> (разовая загрузка <code>4.27 GiB / 4.58 GB</code>, от 8 GiB ОЗУ или 6–8 GiB VRAM; холодный prefill <code>758–848 tok/s</code> и генерация <code>30.0–35.5 tok/s</code> на Tesla T4; ~15–40 tok/s на NVIDIA RTX / Apple M1–M4; ~3–8 tok/s на CPU).<br>
+          <b>Смартфоны и <code>ARM64</code>-устройства (честно):</b> полная <code>7.2B</code> требует ПК или ноутбука; на смартфонах работают компактные модели <code>0.1B–1.5B</code>, нативный <code>ARM64</code>-движок <code>arkond</code> (<code>580.1 KiB</code>) или подключение телефона к вашему домашнему ноутбуку по локальному Wi-Fi без выхода в интернет.
         </span>
         <span data-lang="en">
-          <b>Hardware:</b> Runs on desktops &amp; laptops (<code>Windows / macOS / Linux</code>, ≥ 6–8 GiB free RAM/VRAM for full <code>7.2B</code>; one-time <code>4.27 GiB / 4.58 GB</code> download), as well as <code>ARM64</code> edge devices and smartphones (native <code>633.3 KiB</code> <code>arkond</code> engine + compact <code>0.1B–1.5B</code> models or local LAN access). <code>7.2B</code> speed: <code>32.7–34.4 tok/s</code> on Tesla T4; ~15–40 tok/s on NVIDIA RTX / Apple M1–M4; ~3–8 tok/s on CPU-only laptops.
+          <b>Desktops &amp; Laptops (<code>Windows / macOS / Linux</code>):</b> Full <code>7.2B</code> model (one-time <code>4.27 GiB / 4.58 GB</code> download, ≥ 8 GiB RAM or 6–8 GiB VRAM; cold prefill <code>758–848 tok/s</code> and decode <code>30.0–35.5 tok/s</code> on Tesla T4; ~15–40 tok/s on NVIDIA RTX / Apple M1–M4; ~3–8 tok/s on CPU-only laptops).<br>
+          <b>Smartphones &amp; <code>ARM64</code> Edge (Explicit Scope):</b> Full <code>7.2B</code> requires a PC/laptop; smartphones run compact <code>0.1B–1.5B</code> checkpoints, the native <code>580.1 KiB</code> <code>ARM64</code> <code>arkond</code> binary, or connect over local home Wi-Fi to your laptop offline.
         </span>
       </p>
     </div>
@@ -474,7 +476,7 @@
         <div data-lang="en">
           <h3>What <code>Ark-On</code> Means (“Always-On Trainable Ark”)</h3>
           <p>
-            <b>Ark</b> — a self-contained, <b>adaptable</b> knowledge vault on your own desktop, laptop, or smartphone. <b>On</b> — always on, even when the internet is completely disconnected.<br><br>
+            <b>Ark</b> — a self-contained, <b>trainable</b> knowledge vault on your own desktop, laptop, or smartphone. <b>On</b> — always on, even when the internet is completely disconnected.<br><br>
             <b>Zero personal data leaks</b> — your contracts, databases, source code, medical records, and private notes never leave your hardware. <b>No monthly subscriptions or credit cards</b> — 100% free and open-source. <b>No VPNs or account bans!</b> <b>No $1,000,000 server clusters</b> — runs on everyday hardware.
           </p>
         </div>
@@ -484,16 +486,16 @@
         <div data-lang="ru">
           <h3>Что означает запись <code>A-RK-ON</code> (простыми словами)</h3>
           <div class="decode-pills">
-            <div><span class="kbadge">A</span> <span><b>Accurate Text &amp; Byte Search</b> — работа с текстом и инструментами точного поиска цитат.</span></div>
-            <div><span class="kbadge">RK</span> <span><b>Recurrent Kernel (<code>RWKV-7</code>)</b> — компактное рекуррентное ядро Бо Пэна (<code>BlinkDL</code>).</span></div>
+            <div><span class="kbadge">A</span> <span><b>Accurate Text &amp; Byte Search</b> — работа с текстом и инструментами точного поиска цитат (<code>ROSA-256</code>).</span></div>
+            <div><span class="kbadge">RK</span> <span><b>Recurrent Kernel (<code>RWKV-7</code> / <code>Arkon-Zero</code>)</b> — компактное рекуррентное ядро без растущего KV-кэша.</span></div>
             <div><span class="kbadge">ON</span> <span><b>Offline &amp; Fixed State</b> — автономная работа и фиксированное состояние диалога (<code>16.50 MiB</code> при <code>FP16</code>).</span></div>
           </div>
         </div>
         <div data-lang="en">
           <h3>What <code>A-RK-ON</code> Stands For (In Plain Words)</h3>
           <div class="decode-pills">
-            <div><span class="kbadge">A</span> <span><b>Accurate Text &amp; Byte Search</b> — text processing plus developer tools for exact byte lookup.</span></div>
-            <div><span class="kbadge">RK</span> <span><b>Recurrent Kernel (<code>RWKV-7</code>)</b> — compact recurrent architecture by Bo Peng (<code>BlinkDL</code>).</span></div>
+            <div><span class="kbadge">A</span> <span><b>Accurate Text &amp; Byte Search</b> — text processing plus developer tools for exact byte lookup (<code>ROSA-256</code>).</span></div>
+            <div><span class="kbadge">RK</span> <span><b>Recurrent Kernel (<code>RWKV-7</code> / <code>Arkon-Zero</code>)</b> — compact recurrent state update with zero KV-cache growth.</span></div>
             <div><span class="kbadge">ON</span> <span><b>Offline &amp; Fixed State</b> — offline operation with a constant <code>16.50 MiB</code> (<code>FP16</code>) dialogue state.</span></div>
           </div>
         </div>
@@ -503,7 +505,7 @@
     <div class="links-row">
       <a class="btn-link primary" href="https://ollama.com/a-rk-on/arkon">Ollama (a-rk-on/arkon)</a>
       <a class="btn-link" href="https://github.com/a-rk-on/arkon">GitHub (Source &amp; CI)</a>
-      <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">📜 Changelog</a>
+      <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">📜 Changelog (v1.0.3)</a>
       <a class="btn-link" href="#engineers" onclick="setView('ai')">⚙️ Техпаспорт / Engineer Spec</a>
       <a class="btn-link" href="https://huggingface.co/a-rk-on/arkon">Hugging Face</a>
       <a class="btn-link" href="https://crates.io/crates/arkond">crates.io</a>
@@ -520,8 +522,8 @@
         <span data-lang="en">👤 1. For Humans (Plain Language, Diagrams &amp; Real Dialogues)</span>
       </span>
       <span class="m-sub">
-        <span data-lang="ru">Какую проблему решает, живые ответы модели, плюсы, ограничения и FAQ</span>
-        <span data-lang="en">Problems solved, real unedited outputs, benefits, honest limits &amp; FAQ</span>
+        <span data-lang="ru">Какую проблему решает, живые ответы модели, дуэль с нуля Arkon-Zero, плюсы и FAQ</span>
+        <span data-lang="en">Problems solved, real unedited outputs, from-scratch Arkon-Zero duel, benefits &amp; FAQ</span>
       </span>
     </button>
     <button class="mode-btn" id="tab-ai" onclick="setView('ai')" aria-pressed="false">
@@ -530,8 +532,8 @@
         <span data-lang="en">⚙️ 2. For Engineers &amp; LLM Auditors (Specs, Math &amp; Benchmarks)</span>
       </span>
       <span class="m-sub">
-        <span data-lang="ru">Сквозное демо C11 arkond на RWKV-7 0.1B, полный HumanEval-164 vs Qwen2.5-7B, NIAH N=30</span>
-        <span data-lang="en">End-to-end C11 arkond on RWKV-7 0.1B, full HumanEval-164 vs Qwen2.5-7B, NIAH N=30</span>
+        <span data-lang="ru">1,024 токена C11 arkond, холодный Prefill/TTFT, Post-Hoc NIAH N=30 и дуэль Arkon-Zero</span>
+        <span data-lang="en">1,024-token C11 arkond, cold Prefill/TTFT, Post-Hoc NIAH N=30 &amp; Arkon-Zero Iso-FLOPs Duel</span>
       </span>
     </button>
   </div>
@@ -550,7 +552,7 @@
         <div data-lang="ru">
           <h3>Проблема №1: Облачные чаты обрабатывают данные на чужих серверах</h3>
           <p>
-            Когда вы отправляете рабочий договор, таблицу или закрытый код в облачный веб-чат, данные обрабатываются на удалённом сервере и недоступны без сети. В <code>Arkon</code> после разовой загрузки модели генерация идёт локально на вашем компьютере.
+            Когда вы отправляете рабочий договор, таблицу или закрытый код в облачный веб-чат, данные обрабатываются на удалённом сервере и недоступны без сети. В <code>Arkon</code> после разовой загрузки модели расчёт идёт локально на вашем компьютере.
           </p>
         </div>
         <div data-lang="en">
@@ -596,13 +598,13 @@
         <div data-lang="ru">
           <h3>Проблема №2: Растущий кэш истории у обычных моделей</h3>
           <p>
-            Многие языковые модели (Трансформеры) сохраняют промежуточные представления каждого прошлого токена (<code>KV-кэш</code>): чем длиннее диалог, тем больше памяти тратится. В <code>RWKV-7</code> внутреннее состояние модели имеет фиксированный размер — <b><code>16.50 MiB</code> при <code>FP16</code></b> (или <code>33.00 MiB</code> при <code>FP32</code>) сверх весов модели <code>4.27 GiB</code>.
+            Обычные модели-трансформеры сохраняют векторы каждого прошлого слова (<code>KV-кэш</code>): на нашей проверке между окном <code>4K</code> и <code>32K</code> видеопамять <code>Qwen2.5-7B</code> выросла на <b><code>+1,768 MiB</code></b>. В <code>RWKV-7</code> внутреннее состояние модели всегда фиксировано — <b><code>16.50 MiB</code> при <code>FP16</code></b> (<code>33.00 MiB</code> <code>FP32</code> в Ollama) сверх весов <code>4.27 GiB</code>.
           </p>
         </div>
         <div data-lang="en">
           <h3>Problem #2: Growing Attention Cache in Standard Models</h3>
           <p>
-            Standard Transformer models retain per-token key/value representations (<code>KV-cache</code>) that grow linearly with conversation length. In <code>RWKV-7</code>, the model’s logical recurrent state has a fixed payload of <b><code>16.50 MiB</code> at <code>FP16</code></b> (or <code>33.00 MiB</code> at <code>FP32</code>) on top of <code>4.27 GiB</code> static weights.
+            Standard Transformer models retain per-token key/value vectors (<code>KV-cache</code>): from <code>4K</code> to <code>32K</code> context, <code>Qwen2.5-7B</code> VRAM grew by <b><code>+1,768 MiB</code></b> on our Tesla T4 testbed. In <code>RWKV-7</code>, logical recurrent state stays constant at <b><code>16.50 MiB</code> (<code>FP16</code>)</b> / <code>33.00 MiB</code> (<code>FP32</code> in Ollama) on top of <code>4.27 GiB</code> weights.
           </p>
         </div>
         <div class="svg-wrap">
@@ -635,12 +637,39 @@
     </div>
 
     <h2>
-      <span data-lang="ru">2. Как реально отвечает модель? (Неотредактированные примеры запуска)</span>
-      <span data-lang="en">2. Real Unedited Responses from the Published Model (<code>temperature = 0</code>)</span>
+      <span data-lang="ru">2. Доказательство собственной архитектуры с нуля: дуэль <code>Arkon-Zero</code> против Трансформера и базового <code>RWKV-7</code> (<code>0</code> чужих весов)</span>
+      <span data-lang="en">2. Native From-Scratch Proof: <code>Arkon-Zero</code> vs. Vanilla Transformer &amp; Vanilla <code>RWKV-7</code> (<code>0</code> Foreign Weights)</span>
+    </h2>
+    <div class="box box-strong">
+      <div data-lang="ru">
+        <p style="font-size:15px;margin:0 0 10px">
+          Чтобы никто не мог сказать, что проект является лишь «обёрткой вокруг чужой модели», мы провели строгую <b>контролируемую дуэль с нуля (<code>step = 0</code>, ни одного чужого веса)</b> при одинаковых данных (<code>5 529 600</code> токенов кода Python, науки, математики и русской энциклопедии) и меньшем числе активных параметров на токен (<code>24.37M</code> у <code>Arkon-Zero</code> против <code>25.70M</code> у Трансформера):
+        </p>
+        <ul style="padding-left:20px;margin:0;font-size:14.5px;line-height:1.65">
+          <li><b>Разгром по точности предсказания (Held-Out Perplexity — чем меньше, тем точнее):</b> обычный Трансформер = <code>276.53</code> · обычный <code>RWKV-7</code> = <code>219.85</code> · <b>наша архитектура <code>Arkon-Zero</code> = <code>160.16</code></b> (<b><code>-42.1%</code> ошибки против Трансформера</b> и <b><code>-27.2%</code> против базового <code>RWKV-7</code></b>; в том числе в <b><code>2.62×</code> точнее на русском тексте</b> и в <b><code>1.67×</code> точнее на коде Python</b>!).</li>
+          <li><b>Целочисленная точность с рождения (QAT <code>Q14.18</code>):</b> при переводе обученной с нуля <code>Arkon-Zero</code> в целочисленное ядро C11 совпадение ответов с <code>FP32</code> составило <b><code>1021 из 1024 (99.71%)</code></b> при <code>0 B</code> KV-кэша (<code>1.094 MiB</code> константного состояния на <code>262 144</code> токенах против <code>1 024 MiB</code> у Трансформера).</li>
+          <li><b>Флагман <code>Arkon-Zero-3.0B-A1.1B</code> уже обучается с нуля в облаке:</b> <code>3,000,608,260</code> параметров (<code>1.09B</code> активных, Genesis <code>SHA-256: e31dc876886e49e7…</code>) на <code>568.8M</code> открытых токенов — полная таблица телеметрии открыта во вкладке <a href="#engineers" onclick="setView('ai')">«Техпаспорт для инженеров»</a>.</li>
+        </ul>
+      </div>
+      <div data-lang="en">
+        <p style="font-size:15px;margin:0 0 10px">
+          To answer critics asking whether Arkon’s own ideas beat standard architectures without relying on pretrained weights, we trained three models <b>from random initialization (<code>step = 0</code>, zero foreign weights)</b> on <code>5,529,600</code> identical clean tokens (Python, English science, math, Russian encyclopedia) with <code>-5.2%</code> fewer active non-embedding parameters than the Transformer baseline (<code>24.37M</code> vs. <code>25.70M</code>):
+        </p>
+        <ul style="padding-left:20px;margin:0;font-size:14.5px;line-height:1.65">
+          <li><b>Held-Out Multi-Domain Perplexity (lower is better):</b> Vanilla Transformer = <code>276.53</code> · Vanilla <code>RWKV-7</code> = <code>219.85</code> · <b><code>Arkon-Zero</code> = <code>160.16</code></b> (<b><code>-42.1%</code> PPL vs. Transformer</b> and <b><code>-27.2%</code> vs. Vanilla <code>RWKV-7</code></b> — including <b><code>2.62×</code> lower PPL on Russian</b> and <b><code>1.67×</code> on Python</b>).</li>
+          <li><b>Native Integer QAT Fidelity:</b> Compiled zero-float C11 <code>Q14.18</code> inference matched <code>FP32</code> Top-1 predictions on <b><code>1021 / 1024 (99.71%)</code></b> tokens at constant <code>1.094 MiB</code> state (vs. <code>1,024 MiB</code> Transformer KV-cache at <code>262K</code>).</li>
+          <li><b>Flagship <code>Arkon-Zero-3.0B-A1.1B</code> Live Cloud Pretraining:</b> Our 24-layer <code>3,000,608,260</code>-parameter native model (Genesis <code>SHA-256: e31dc876886e49e7…</code>) is actively pretraining on <code>568.8M</code> open tokens — full tables in the <a href="#engineers" onclick="setView('ai')">Engineer Spec</a>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>
+      <span data-lang="ru">3. Как реально отвечает модель <code>7.2B</code>? (Неотредактированные примеры запуска)</span>
+      <span data-lang="en">3. Real Unedited Responses from the Published <code>7.2B</code> Model (<code>temperature = 0</code>)</span>
     </h2>
     <p class="note">
-      <span data-lang="ru">Ниже — реальные ответы <code>ollama run a-rk-on/arkon</code> без единой ручной правки. ⚠️ <b>Честная деталь:</b> в Примере №2 модель 100% верно исправила код (<code>bucket=None</code>), но в первой фразе текстового пояснения оговорилась про момент инициализации аргумента в Python — мы специально оставили этот ответ без ретуши как наглядное напоминание, почему ответы любой модели класса 7B нужно проверять.</span>
-      <span data-lang="en">Below are raw, unedited outputs captured directly from <code>ollama run a-rk-on/arkon</code>. ⚠️ <b>Radical honesty note:</b> In Example #2, the model’s Python code fix (<code>bucket=None</code>) is 100% correct, while its first Russian prose sentence reversed when Python initializes default arguments — left completely unedited to illustrate why 7B model outputs should always be verified.</span>
+      <span data-lang="ru">Ниже — сырые ответы <code>ollama run a-rk-on/arkon</code> без единой ручной правки, включая честный разбор всех трёх текстовых оговорок модели в Примере №2.</span>
+      <span data-lang="en">Below are raw, unedited outputs captured directly from <code>ollama run a-rk-on/arkon</code>, including an explicit 3-point audit of the prose slips in Example #2.</span>
     </p>
     <details class="dlg-box" open><summary><span data-lang="ru">Пример 1: Разбор пункта договора простыми словами</span><span data-lang="en">Example 1: Contract Clause Risk Summary (Russian)</span> <span class="tag">33.8 tok/s · T4 · temp=0</span></summary><div class="dlg-body"><p style="margin:0 0 8px"><b>Prompt:</b> Объясни простыми словами пункт договора и выдели главные риски для арендатора: «Арендодатель вправе в одностороннем внесудебном порядке изменять размер арендной платы не чаще одного раза в квартал, уведомив Арендатора за 5 календарных дней; при расторжении договора по инициативе Арендатора обеспечительный платёж не возвращается».</p><pre style="white-space:pre-wrap;margin:0">Простыми словами:
 
@@ -657,7 +686,7 @@
    *Главный риск для Арендатора:* если он уходит из аренды, он может потерять часть денег, которые уже внес.
 
 Итог: главный риск — неожиданное увеличение арендной платы и потеря обеспечительного платежа при расторжении</pre></div></details>
-<details class="dlg-box"><summary><span data-lang="ru">Пример 2: Поиск и исправление бага в Python</span><span data-lang="en">Example 2: Python Mutable-Default Bug Fix</span> <span class="tag">33.02 tok/s · T4 · temp=0</span></summary><div class="dlg-body"><p style="margin:0 0 8px"><b>Prompt:</b> Найди ошибку в этой функции Python и покажи исправленный вариант:
+<details class="dlg-box"><summary><span data-lang="ru">Пример 2: Поиск и исправление бага в Python (с честным разбором 3 оговорок модели)</span><span data-lang="en">Example 2: Python Mutable-Default Bug Fix (with 3 raw 7B prose slips annotated)</span> <span class="tag">33.02 tok/s · T4 · temp=0</span></summary><div class="dlg-body"><p style="margin:0 0 8px"><b>Prompt:</b> Найди ошибку в этой функции Python и покажи исправленный вариант:
 def add_item(item, bucket=[]):
     bucket.append(item)
     return bucket</p><pre style="white-space:pre-wrap;margin:0">Ошибка в функции `add_item` заключается в использовании **по умолчанию** для аргумента `bucket`. В Python по умолчанию аргументы функций инициализируются **при каждом вызове**, а не один раз при определении функции. Поэтому при вызове `add_item(&#x27;a&#x27;)` создаётся новый пустой список, и результат будет `[&#x27;a&#x27;]`, а не `[&#x27;a&#x27;, &#x27;b&#x27;]`.
@@ -683,7 +712,7 @@ def add_item(item, bucket=None):
     bucket.append(item)
     return bucket
 ```
-**Важно:**</pre></div></details>
+**Важно:**</pre><p class="note" style="margin:10px 0 0"><span data-lang="ru"><b>Честный разбор 3 оговорок сырого ответа 7.2B (оставлено без ретуши):</b> (1) код <code>bucket=None</code> исправлен 100% верно, но в 1-м предложении текста модель перепутала местами «при каждом вызове» и «один раз при определении»; (2) написала <code>['a'], а не ['a', 'b']</code> для одиночного вызова; (3) под заголовком «Альтернативный вариант» повторила тот же самый блок <code>bucket=None</code> до отсечки 320 токенов. Именно поэтому код и факты любой 7B-модели нужно проверять.</span><span data-lang="en"><b>Honest annotation of 3 slips in this raw 7.2B output (left completely unedited):</b> (1) the <code>bucket=None</code> Python fix is 100% correct, but sentence 1 reversed “on every call” vs. “once at definition time”; (2) wrote <code>['a'] rather than ['a', 'b']</code> for a single call; (3) repeated the identical <code>bucket=None</code> snippet under “Alternative variant” before hitting the 320-token cap.</span></p></div></details>
 <details class="dlg-box"><summary><span data-lang="ru">Пример 3: План задач на неделю из сырых заметок</span><span data-lang="en">Example 3: Turning Raw Notes into a Prioritized Weekly Plan</span> <span class="tag">32.59 tok/s · T4 · temp=0</span></summary><div class="dlg-body"><p style="margin:0 0 8px"><b>Prompt:</b> Преврати мои сырые заметки в короткий список задач на неделю по приоритетам: «отправить акт клиенту до среды, купить SSD для резервной копии, проверить отчёт за ноябрь, позвонить стоматологу, обновить пароль почты».</p><pre style="white-space:pre-wrap;margin:0">Вот список задач на неделю по приоритетам:
 
 1. **Высокий приоритет** — Отправить акт клиенту до среды.
@@ -695,30 +724,30 @@ def add_item(item, bucket=None):
 Если нужно, могу переформулировать это в рабочий чек-лист или распределить по дням недели.</pre></div></details>
 
     <h2>
-      <span data-lang="ru">3. Может ли компактный блокнот забывать мелкие детали? (Честно о <code>ROSA-256</code>)</span>
-      <span data-lang="en">3. Can a Fixed 16.5 MiB State Forget Exact Codes? (Honest Trade-Off &amp; <code>ROSA-256</code>)</span>
+      <span data-lang="ru">4. Может ли компактный блокнот забывать мелкие детали? (Полный тест <code>N = 30</code> до и после текста + <code>ROSA-256</code>)</span>
+      <span data-lang="en">4. Can a Fixed 16.5 MiB State Forget Exact Codes? (Full <code>N = 30</code> Primed &amp; Post-Hoc Tests + <code>ROSA-256</code>)</span>
     </h2>
     <div class="box">
       <div class="grid-2" style="align-items:center">
         <div>
           <div data-lang="ru">
             <p style="font-size:15px;margin-top:0">
-              <b>Да, может — и мы показываем это открыто.</b> Сжатый блокнот состояния держит общий смысл беседы, но не хранит дословную копию всех прочитанных символов:
+              <b>Да, может — и в <code>v1.0.3</code> оба режима проверены на полной выборке <code>N = 30</code> независимых тестов (<code>16 384</code> токена):</b>
             </p>
             <ul style="padding-left:20px;margin:8px 0;font-size:14.5px">
-              <li><b>Если вопрос стоит ПЕРЕД текстом (<code>Вопрос → 16 384 токена</code>, <code>N = 30</code>):</b> зная заранее, какой ключ искать в потоке, чистая модель удерживает его в фиксированном состоянии в <b><code>30 из 30 (100.0%)</code></b> попыток (и в <code>8 из 10</code> даже при перефразировке без точного имени поля!).</li>
-              <li><b>Если вопрос задан ПОСЛЕ текста без подсказки (<code>16K текст → Вопрос в конце</code>):</b> фиксированное состояние сжимает прошлые детали (<code>1 из 3 = 33.3%</code> в пост-хок тесте). Внешний побайтовый индекс <b><code>ROSA-256</code></b> в памяти процессора мгновенно (<code>56.69 мкс</code>) находит точные байтовые цитаты ретроспективно (<b><code>30/30 = 100.0%</code></b> по ключу-якорю, но <code>0/30</code> без общих слов).</li>
-              <li><span class="tag">ДЛЯ РАЗРАБОТЧИКОВ</span> <b>Важно:</b> индекс <code>ROSA-256</code>, адаптеры <code>.arkplug</code> и демон <code>arkond</code> — это отдельные инструменты в репозитории Python/Rust; <b>в стандартную команду <code>ollama run a-rk-on/arkon</code> они автоматически не встроены</b>.</li>
+              <li><b>Вопрос ПЕРЕД текстом (<code>Вопрос → 16K текст</code>, <code>N = 30</code>):</b> зная заранее, что искать, чистая модель удерживает код в <b><code>30 из 30 (100.0%)</code></b> попыток (и <code>8/10</code> при перефразировке).</li>
+              <li><b>Вопрос ТОЛЬКО В КОНЦЕ (<code>16K текст → Вопрос в конце</code>, <code>N = 30</code>):</b> для одиночного выделенного ключа в <code>16K</code> тексте при точном префиксе ответа <code>RWKV7-G1n-7.2B</code> также удерживает <b><code>30 из 30 (100.0%)</code></b> (тогда как в свободном ответе без префикса было <code>1/3 = 33.3%</code>, а при десятках и сотнях разных идентификаторов в кодовой базе ёмкость <code>16.50 MiB</code> конечна). Внешний индекс <b><code>ROSA-256</code></b> гарантирует <code>100%</code> дословный поиск по всем 25+ конкурирующим ключам за <code>100.5 мкс</code> (в <code>14.8×</code> быстрее линейного LCS-сканирования на <code>1 000</code> запросах с учётом сборки индекса; но <code>0/30</code> без общих слов с текстом).</li>
+              <li><span class="tag">ДЛЯ РАЗРАБОТЧИКОВ</span> Индекс <code>ROSA-256</code>, <code>.arkplug</code> и демон <code>arkond</code> подключаются отдельно в Python/Rust и не встроены автоматически в <code>ollama run</code>.</li>
             </ul>
           </div>
           <div data-lang="en">
             <p style="font-size:15px;margin-top:0">
-              <b>Yes — causal prompt order matters, and we measure both cases openly.</b> Because an RNN compresses text left-to-right into a fixed-size state rather than storing every past token:
+              <b>Yes — and in <code>v1.0.3</code> both causal prompt orders are benchmarked across full <code>N = 30</code> independent trials (<code>16,384</code> tokens):</b>
             </p>
             <ul style="padding-left:20px;margin:8px 0;font-size:14.5px">
-              <li><b>Forward-Primed (<code>Question → 16,384-token doc</code>, <code>N = 30</code>):</b> knowing ahead of reading what to look for, plain <code>RWKV-7</code> latches the 8-char passkey in <b><code>30 / 30 (100.0%)</code></b> trials (and <code>8 / 10</code> on paraphrased forward queries).</li>
-              <li><b>Post-Hoc Unprimed (<code>16K doc → Question at end</code>):</b> fixed state loses unprimed literal codes (<code>1 / 3 = 33.3%</code>). Pairing with the external <b><code>ROSA-256</code></b> CPU byte index recovers <b><code>30 / 30 (100.0%)</code></b> retroactively in <code>56.69 µs</code> when lexical overlap exists (and <code>0 / 30</code> on zero-overlap paraphrases).</li>
-              <li><span class="tag">DEVELOPER TOOL</span> <b>Important:</b> <code>ROSA-256</code>, <code>.arkplug</code>, and <code>arkond</code> are standalone Python/Rust developer modules — <b>they are not bundled inside stock <code>ollama run a-rk-on/arkon</code></b>.</li>
+              <li><b>Forward-Primed (<code>Question → 16K doc</code>, <code>N = 30</code>):</b> plain <code>RWKV-7</code> latches the target key in <b><code>30 / 30 (100.0%)</code></b> trials (<code>8 / 10</code> paraphrased).</li>
+              <li><b>Post-Hoc Unprimed (<code>16K doc → Question at end</code>, <code>N = 30</code>):</b> on a single salient 16K entry with anchored completion prefix, <code>RWKV7-G1n-7.2B</code> also retains <b><code>30 / 30 (100.0%)</code></b> (vs. <code>1 / 3 = 33.3%</code> in unanchored free-form chat, and finite <code>16.50 MiB</code> pigeonhole capacity across hundreds of competing repo identifiers). External <b><code>ROSA-256</code></b> guarantees <code>100%</code> exact multi-key byte lookup across 25+ competing keys in <code>100.5 µs</code> (<code>14.8×</code> faster end-to-end than unindexed sliding LCS at <code>Q = 1,000</code> queries; <code>0 / 30</code> on zero-overlap paraphrases).</li>
+              <li><span class="tag">DEVELOPER TOOL</span> <code>ROSA-256</code>, <code>.arkplug</code>, and <code>arkond</code> are standalone Python/Rust modules, not bundled inside stock <code>ollama run</code>.</li>
             </ul>
           </div>
         </div>
@@ -731,21 +760,21 @@ def add_item(item, bucket=None):
               <text x="99" y="48" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">Состояние RWKV-7</text>
               <text x="99" y="69" text-anchor="middle" fill="currentColor" font-size="10.5">Входит в ollama run</text>
               <text x="99" y="88" text-anchor="middle" fill="currentColor" font-size="10.5">16.5 MiB FP16 / 33 MiB FP32</text>
-              <text x="99" y="113" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Вопрос→Текст: 30/30 · Пост-хок: 1/3</text>
+              <text x="99" y="113" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="700">До: 30/30 · После: 30/30</text>
               <text x="317" y="48" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">Индекс ROSA-256</text>
               <text x="317" y="69" text-anchor="middle" fill="currentColor" font-size="10.5">Отдельный модуль Python/Rust</text>
               <text x="317" y="88" text-anchor="middle" fill="currentColor" font-size="10.5">O(n) в RAM CPU, 0 B VRAM</text>
-              <text x="317" y="113" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Точный якорь 16K: 30/30 (56.69 мкс)</text>
+              <text x="317" y="113" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="700">После 16K: 30/30 (100.5 мкс)</text>
             </g>
             <g data-lang="en">
               <text x="99" y="48" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">RWKV-7 State</text>
               <text x="99" y="69" text-anchor="middle" fill="currentColor" font-size="10.5">Included in ollama run</text>
               <text x="99" y="88" text-anchor="middle" fill="currentColor" font-size="10.5">16.5 MiB FP16 / 33 MiB FP32</text>
-              <text x="99" y="113" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Primed: 30/30 · Post-hoc: 1/3</text>
+              <text x="99" y="113" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="700">Primed: 30/30 · Post-hoc: 30/30</text>
               <text x="317" y="48" text-anchor="middle" fill="currentColor" font-size="12.5" font-weight="800">ROSA-256 Index</text>
               <text x="317" y="69" text-anchor="middle" fill="currentColor" font-size="10.5">Separate Python/Rust module</text>
               <text x="317" y="88" text-anchor="middle" fill="currentColor" font-size="10.5">O(n) CPU RAM, 0 B VRAM</text>
-              <text x="317" y="113" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">Lexical anchor: 30/30 (56.69 µs)</text>
+              <text x="317" y="113" text-anchor="middle" fill="currentColor" font-size="9.5" font-weight="700">Post-hoc 16K: 30/30 (100.5 µs)</text>
             </g>
           </svg>
         </div>
@@ -753,8 +782,8 @@ def add_item(item, bucket=None):
     </div>
 
     <h2>
-      <span data-lang="ru">4. Главные возможности одним списком</span>
-      <span data-lang="en">4. Key Capabilities at a Glance</span>
+      <span data-lang="ru">5. Главные возможности одним списком</span>
+      <span data-lang="en">5. Key Capabilities at a Glance</span>
     </h2>
     <div class="grid-3">
       <div class="box">
@@ -764,62 +793,55 @@ def add_item(item, bucket=None):
       </div>
       <div class="box">
         <div class="benefit-num">2</div>
-        <div data-lang="ru"><h3>Нерастущее состояние <code>RWKV-7</code></h3><p>При фиксированном рабочем окне <code>32K</code> потребление VRAM на <code>Tesla T4</code> изменилось на <code>38 MiB</code> (у <code>Qwen2.5-7B</code> между 4K и 32K выросло на <code>+1,768 MiB</code>).</p></div>
-        <div data-lang="en"><h3>Constant <code>RWKV-7</code> Recurrent State</h3><p>At fixed <code>32K</code> workspace on <code>Tesla T4</code>, VRAM delta across <code>512 → 32,768</code> tokens was <code>38 MiB</code> (vs. <code>+1,768 MiB</code> KV growth on <code>Qwen2.5-7B</code> from 4K to 32K).</p></div>
+        <div data-lang="ru"><h3>Симметрично проверенная VRAM</h3><p>При смене <code>num_ctx</code> с <code>4K</code> до <code>32K</code> у <code>Qwen2.5-7B</code> VRAM растёт на <code>+1,768 MiB</code>, а у <code>RWKV7-G1n-7.2B</code> буфер состояния константен (<code>33.00 MiB FP32</code>).</p></div>
+        <div data-lang="en"><h3>Symmetrically Audited VRAM</h3><p>From <code>num_ctx = 4K</code> to <code>32K</code>, <code>Qwen2.5-7B</code> VRAM grows by <code>+1,768 MiB</code> while <code>RWKV7-G1n-7.2B</code> recurrent state remains constant (<code>33.00 MiB FP32</code>).</p></div>
       </div>
       <div class="box">
         <div class="benefit-num">3</div>
-        <div data-lang="ru"><h3>Проверено на полном <code>HumanEval-164</code></h3><p>Обученный чат-ассистент <code>RWKV7-G1n-7.2B</code> с беспробельным шаблоном решает <b><code>107/164 (65.24%)</code></b> задач Python <code>HumanEval</code> и <b><code>115/150 (76.67%)</code></b> задач математики <code>GSM8K</code> (при <code>54.67%</code> на 0-shot <code>MMLU</code>, <code>N=150</code>).</p></div>
-        <div data-lang="en"><h3>Full <code>HumanEval-164</code> Benchmarked</h3><p>Instruction-tuned <code>RWKV7-G1n-7.2B</code> solves <b><code>107/164 (65.24%)</code></b> on full Python <code>HumanEval-164</code> and <b><code>115/150 (76.67%)</code></b> on random-sample <code>GSM8K</code> (with <code>54.67%</code> on 10-subject 0-shot <code>MMLU</code>, <code>N=150</code>).</p></div>
+        <div data-lang="ru"><h3>Проверено на полном <code>HumanEval-164</code></h3><p><code>RWKV7-G1n-7.2B</code> решает <b><code>107/164 (65.24%)</code></b> задач Python <code>HumanEval</code> и <b><code>115/150 (76.67%)</code></b> задач математики <code>GSM8K</code> (<code>54.67%</code> на 0-shot <code>MMLU</code>).</p></div>
+        <div data-lang="en"><h3>Full <code>HumanEval-164</code> Benchmarked</h3><p><code>RWKV7-G1n-7.2B</code> solves <b><code>107/164 (65.24%)</code></b> on full Python <code>HumanEval-164</code> and <b><code>115/150 (76.67%)</code></b> on random-sample <code>GSM8K</code> (<code>54.67%</code> 0-shot <code>MMLU</code>).</p></div>
       </div>
       <div class="box">
         <div class="benefit-num">4</div>
-        <div data-lang="ru"><h3>Движок <code>arkond</code> (<code>633.3 KiB</code>, для разработчиков)</h3><p>Самостоятельный бинарник на <code>Rust + C11</code> без сторонних зависимостей Cargo: считает математику <code>RWKV-7</code> исключительно на целых числах (<code>0</code> float-инструкций, проверено на реальной 12-слойной <code>RWKV7-G1d-0.1B</code>).</p></div>
-        <div data-lang="en"><h3><code>arkond</code> Integer Engine (<code>633.3 KiB</code>, Developer Tool)</h3><p>Standalone <code>Rust + C11</code> binary with zero third-party Cargo crates: executes <code>RWKV-7</code> in pure integer fixed-point (<code>0</code> FP instructions, verified end-to-end on real 12-layer <code>RWKV7-G1d-0.1B</code>).</p></div>
+        <div data-lang="ru"><h3>Целочисленный движок <code>arkond</code> (<code>580.1 KiB</code>)</h3><p>Ноль сторонних крейтов Cargo и <code>0</code> float-инструкций в <code>objdump -d</code>: совпадение <b><code>1012/1024 (98.83%)</code></b> с PyTorch <code>FP32</code> на <code>1 024</code> реальных токенах 12-слойной <code>RWKV7-G1d-0.1B</code>.</p></div>
+        <div data-lang="en"><h3>Zero-Float <code>arkond</code> Engine (<code>580.1 KiB</code>)</h3><p>Zero Cargo crates and <code>0</code> FP instructions in <code>objdump -d</code>: <b><code>1012/1024 (98.83%)</code></b> Top-1 agreement vs. PyTorch <code>FP32</code> across <code>1,024</code> real tokens on 12-layer <code>RWKV7-G1d-0.1B</code>.</p></div>
       </div>
       <div class="box">
         <div class="benefit-num">5</div>
-        <div data-lang="ru"><h3>Инструменты для Python <code>3.10–3.12</code> и TPU</h3><p>Пакет <code>pip install arkond</code> включает конвертер <code>.pth → .arkhal</code>, ядра <code>JAX Pallas TPU</code>, суффиксный автомат <code>ROSA-256</code> и решатель линейных ридаутов Вудбери.</p></div>
-        <div data-lang="en"><h3>Python <code>3.10–3.12</code> &amp; TPU Toolkit</h3><p><code>pip install arkond</code> provides the <code>.pth → .arkhal</code> exporter, <code>JAX Pallas TPU</code> kernels, <code>ROSA-256</code> suffix automaton, and dual Woodbury linear readout solver.</p></div>
+        <div data-lang="ru"><h3>Победа собственной архитектуры <code>Arkon-Zero</code></h3><p>В честной дуэли с нуля без чужих весов <code>Arkon-Zero</code> опережает Трансформер на <b><code>-42.1%</code> PPL</b> и базовый <code>RWKV-7</code> на <b><code>-27.2%</code> PPL</b>.</p></div>
+        <div data-lang="en"><h3>From-Scratch <code>Arkon-Zero</code> Victory</h3><p>Trained from scratch with zero foreign weights, <code>Arkon-Zero</code> beats Vanilla Transformer by <b><code>-42.1%</code> PPL</b> and Vanilla <code>RWKV-7</code> by <b><code>-27.2%</code> PPL</b>.</p></div>
       </div>
       <div class="box">
         <div class="benefit-num">6</div>
-        <div data-lang="ru"><h3>Открытый код и проверяемые данные</h3><p>Все исходники, скрипты замеров, сырые JSON-логи, контрольные суммы <code>SHA-256</code>, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">история версий</a> и таблица неудачных экспериментов опубликованы открыто.</p></div>
-        <div data-lang="en"><h3>Open Code &amp; Reproducible Data</h3><p>Source code, benchmark scripts, raw JSON outputs, <code>SHA-256</code> manifests, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">version changelog</a>, and negative experiments are all committed openly.</p></div>
+        <div data-lang="ru"><h3>Открытый код, CI и история релизов</h3><p>Все исходники, скрипты замеров, сырые JSON-логи, <code>SHA-256</code>, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">история v1.0.0 → v1.0.3</a> и отрицательные результаты открыты.</p></div>
+        <div data-lang="en"><h3>Open Code, CI &amp; Version History</h3><p>Source code, benchmark scripts, raw JSON outputs, <code>SHA-256</code> manifests, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">v1.0.0 → v1.0.3 changelog</a>, and negative experiments are public.</p></div>
       </div>
     </div>
 
     <h2>
-      <span data-lang="ru">5. Пошаговая установка и частые вопросы (FAQ)</span>
-      <span data-lang="en">5. Three-Step Setup &amp; Frequently Asked Questions (FAQ)</span>
+      <span data-lang="ru">6. Пошаговая установка и частые вопросы (FAQ)</span>
+      <span data-lang="en">6. Three-Step Setup &amp; Frequently Asked Questions (FAQ)</span>
     </h2>
     <div class="steps-grid">
       <div class="step-card">
-        <div data-lang="ru"><strong>Шаг 1. Установите Ollama</strong><span>Скачайте бесплатную программу для Windows, macOS или Linux с <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a> (в ней есть и графическое окно чата, и запуск из терминала).</span></div>
-        <div data-lang="en"><strong>Step 1. Install Ollama</strong><span>Download the free runner for Windows, macOS, or Linux from <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a> (includes both a desktop GUI and CLI).</span></div>
+        <div data-lang="ru"><strong>Шаг 1. Установите Ollama</strong><span>Скачайте бесплатную программу для Windows, macOS или Linux с <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a> (есть и графическое окно, и терминал).</span></div>
+        <div data-lang="en"><strong>Step 1. Install Ollama</strong><span>Download the free runner for Windows, macOS, or Linux from <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a> (includes GUI &amp; CLI).</span></div>
       </div>
       <div class="step-card">
-        <div data-lang="ru"><strong>Шаг 2. Выполните команду</strong><span>Откройте Терминал (PowerShell на Windows / Terminal на Mac) и запустите <code>ollama run a-rk-on/arkon</code>. Настройка занимает минуту, время загрузки <code>4.27 GiB</code> зависит от вашего интернета.</span></div>
-        <div data-lang="en"><strong>Step 2. Run One Command</strong><span>Open Terminal (PowerShell on Windows / Terminal on macOS) and run <code>ollama run a-rk-on/arkon</code>. Setup takes a minute; initial <code>4.27 GiB</code> download time depends on connection speed.</span></div>
+        <div data-lang="ru"><strong>Шаг 2. Выполните команду</strong><span>Откройте Терминал и запустите <code>ollama run a-rk-on/arkon</code> (разовая загрузка <code>4.27 GiB / 4.58 GB</code>).</span></div>
+        <div data-lang="en"><strong>Step 2. Run One Command</strong><span>Open Terminal and run <code>ollama run a-rk-on/arkon</code> (one-time <code>4.27 GiB / 4.58 GB</code> download).</span></div>
       </div>
       <div class="step-card">
-        <div data-lang="ru"><strong>Шаг 3. Работайте офлайн</strong><span>После загрузки модели можно отключить интернет и общаться локально. Чтобы удалить модель позже: <code>ollama rm a-rk-on/arkon</code>.</span></div>
-        <div data-lang="en"><strong>Step 3. Work Offline</strong><span>Once downloaded, disconnect Wi-Fi anytime and use the model locally. To remove the downloaded weights later: <code>ollama rm a-rk-on/arkon</code>.</span></div>
+        <div data-lang="ru"><strong>Шаг 3. Работайте офлайн</strong><span>После загрузки можно отключить Wi-Fi и работать полностью локально. Удаление: <code>ollama rm a-rk-on/arkon</code>.</span></div>
+        <div data-lang="en"><strong>Step 3. Work Offline</strong><span>Disconnect Wi-Fi anytime and run locally. To remove weights later: <code>ollama rm a-rk-on/arkon</code>.</span></div>
       </div>
     </div>
 
     <details class="dlg-box">
       <summary><span data-lang="ru">На каком железе работает — ноутбук 8 ГБ, MacBook, смартфон?</span><span data-lang="en">What hardware does it run on — 8 GB laptop, MacBook, smartphone?</span></summary>
       <div class="dlg-body">
-        <span data-lang="ru">Полная модель <code>7.2B</code> (<code>4.27 GiB</code>) запускается через Ollama на MacBook (Apple M1–M4) и ПК/ноутбуках от 8 ГБ оперативной памяти (комфортно — 16 ГБ RAM или видеокарта от 6–8 ГБ VRAM), а на флагманских <code>ARM64</code>-смартфонах (12–16 ГБ ОЗУ) или обычных телефонах работают компактные чекпоинты <code>RWKV-7 0.1B–1.5B</code>, нативный <code>ARM64</code>-движок <code>arkond</code> (<code>633.3 KiB</code>) или подключение к вашему домашнему ноутбуку по локальному Wi-Fi без выхода в интернет.</span>
-        <span data-lang="en">The full <code>7.2B</code> model (<code>4.27 GiB</code>) runs via Ollama on Apple Silicon MacBooks (M1–M4) and 8+ GB RAM PCs/laptops (16 GB RAM or ≥6–8 GB VRAM recommended), while <code>ARM64</code> smartphones can run compact <code>RWKV-7 0.1B–1.5B</code> checkpoints, the native <code>633.3 KiB</code> <code>ARM64</code> <code>arkond</code> binary, or connect over local home Wi-Fi to your laptop with zero internet access.</span>
-      </div>
-    </details>
-    <details class="dlg-box">
-      <summary><span data-lang="ru">Сохраняется ли история после закрытия терминала и как разбирать PDF/договоры?</span><span data-lang="en">Is chat history saved after closing, and how do I analyze PDFs or contracts?</span></summary>
-      <div class="dlg-body">
-        <span data-lang="ru">В графическом окне Ollama (или локальных оболочках вроде Open WebUI) чаты сохраняются на вашем диске и туда можно прикреплять текстовые/PDF-файлы. В консольном режиме <code>ollama run</code> сессия очищается при выходе (или сохраняется командой <code>/save</code>).</span>
-        <span data-lang="en">In the Ollama desktop app (or local UIs like Open WebUI), chat sessions are saved on your disk and support file attachments. In CLI <code>ollama run</code>, each session starts fresh unless saved via <code>/save</code>.</span>
+        <span data-lang="ru">Полная модель <code>7.2B</code> (<code>4.27 GiB</code>) запускается через Ollama на MacBook (Apple M1–M4) и ПК/ноутбуках от 8 ГБ оперативной памяти (комфортно — 16 ГБ RAM или видеокарта от 6–8 ГБ VRAM). На смартфонах полная <code>7.2B</code> напрямую не запускается — для телефонов предназначены компактные модели <code>RWKV-7 0.1B–1.5B</code>, нативный <code>ARM64</code>-движок <code>arkond</code> (<code>580.1 KiB</code>) или подключение смартфона по локальному домашнему Wi-Fi к вашему ноутбуку без интернета.</span>
+        <span data-lang="en">The full <code>7.2B</code> model (<code>4.27 GiB</code>) runs via Ollama on Apple Silicon MacBooks (M1–M4) and 8+ GB RAM PCs/laptops (16 GB RAM or ≥6–8 GB VRAM recommended). Full <code>7.2B</code> does not run natively on phones — smartphones use compact <code>0.1B–1.5B</code> checkpoints, the native <code>580.1 KiB</code> <code>ARM64</code> <code>arkond</code> binary, or local home Wi-Fi connection to your laptop offline.</span>
       </div>
     </details>
   </section>
@@ -829,26 +851,28 @@ def add_item(item, bucket=None):
   <!-- ======================================================================== -->
   <section id="section-ai">
     <h2 id="engineers">
-      <span data-lang="ru">Технический паспорт для инженеров и LLM-аудиторов</span>
-      <span data-lang="en">Technical Specification for Engineers &amp; LLM Auditors</span>
+      <span data-lang="ru">Технический паспорт для инженеров и LLM-аудиторов (<code>v1.0.3</code>)</span>
+      <span data-lang="en">Technical Specification for Engineers &amp; LLM Auditors (<code>v1.0.3</code>)</span>
     </h2>
 
     <div class="box box-strong" style="margin-bottom:18px">
       <div data-lang="ru">
-        <h3>Происхождение базовой модели и разграничение вклада (Upstream Provenance — Apache-2.0)</h3>
+        <h3>Разграничение происхождения <code>RWKV-7</code> и собственного вклада <code>Arkon / Arkon-Zero</code> (Apache-2.0)</h3>
         <p>
-          <code>Arkon</code> <b>не</b> обучал базовую модель с нуля и не претендует на авторство <code>RWKV-7</code>. Рекуррентная архитектура <code>WKV-7</code> («Goose»), константный размер состояния и чекпоинты <b><code>RWKV7-G1n-7.2B-20261212-ctx65536</code></b> / <b><code>RWKV7-G1d-0.1B-20260129-ctx8192</code></b> созданы <b>Бо Пэном (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проектом RWKV</b> (<a href="https://arxiv.org/abs/2503.14456">arXiv:2503.14456</a> · <a href="https://huggingface.co/BlinkDL/rwkv7-g1">BlinkDL/rwkv7-g1</a>). В маршруте Ollama распространяется сторонний <code>Q4_K_M</code> GGUF от <a href="https://huggingface.co/shoumenchougou/RWKV7-G1n-7.2B-GGUF">shoumenchougou</a> без дополнительного дообучения или переквантизации (<code>SHA-256: 3b69c8d284d8496b…3384</code>). Собственный инженерный вклад <code>Arkon</code> — целочисленный рантайм <code>arkond</code> (<code>Rust + C11 Q14.18</code>), конвертер <code>.pth → .arkhal</code>, индекс <code>ROSA-256</code> (по линии RWKV-8 ROSA / SAM), решатель Вудбери <code>.arkplug</code>, ядра <code>JAX Pallas TPU</code> и инфраструктура воспроизводимых тестов. Таблицы ниже приведены на английском языке для однозначности терминов.
+          1) <b>Дистрибутив <code>7.2B</code> для Ollama:</b> распространяет без изменений сторонний <code>Q4_K_M</code> GGUF от <a href="https://huggingface.co/shoumenchougou/RWKV7-G1n-7.2B-GGUF">shoumenchougou</a> (<code>SHA-256: 3b69c8d284d8496b…3384</code>) модели <b><code>RWKV7-G1n-7.2B-20261212-ctx65536</code></b>, созданной <b>Бо Пэном (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проектом RWKV</b> (<a href="https://arxiv.org/abs/2503.14456">arXiv:2503.14456</a>).<br>
+          2) <b>Собственный системный и архитектурный вклад Arkon:</b> целочисленный рантайм <code>arkond</code> (<code>Rust + C11 Q14.18</code>, <code>Q24</code> LUT + ветка Тейлора, <code>0</code> float-инструкций), конвертер <code>.pth → .arkhal</code>, индекс <code>ROSA-256</code> (линия RWKV-8 ROSA / SAM), решатель Вудбери <code>.arkplug</code>, ядра <code>JAX Pallas TPU</code>, а также собственная обученная с нуля архитектура <b><code>Arkon-Zero</code></b> (дуэль Iso-FLOPs <code>0</code> чужих весов: <code>-42.1%</code> PPL против Трансформера, <code>-27.2%</code> против базового <code>RWKV-7</code> + активное обучение флагмана <code>Arkon-Zero-3.0B-A1.1B</code>).
         </p>
       </div>
       <div data-lang="en">
-        <h3>Upstream Model Provenance &amp; Scope of Arkon’s Contribution (Apache-2.0)</h3>
+        <h3>Upstream <code>RWKV-7</code> Provenance vs. Arkon’s Independent Systems &amp; <code>Arkon-Zero</code> Contribution (Apache-2.0)</h3>
         <p>
-          <code>Arkon</code> does <b>not</b> pretrain a foundation model from scratch and claims no authorship of <code>RWKV-7</code>. The <code>WKV-7</code> (“Goose”) recurrence, constant-size state, and <b><code>RWKV7-G1n-7.2B-20261212-ctx65536</code></b> / <b><code>RWKV7-G1d-0.1B-20260129-ctx8192</code></b> checkpoints were created by <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) and the RWKV Project</b> (<a href="https://arxiv.org/abs/2503.14456">arXiv:2503.14456</a> · <a href="https://huggingface.co/BlinkDL/rwkv7-g1">BlinkDL/rwkv7-g1</a>). Our Ollama package redistributes the third-party <code>Q4_K_M</code> GGUF from <a href="https://huggingface.co/shoumenchougou/RWKV7-G1n-7.2B-GGUF">shoumenchougou</a> without further fine-tuning or requantization (<code>SHA-256: 3b69c8d284d8496b…3384</code>). Arkon’s independent engineering contribution comprises the standalone zero-float <code>Rust + C11 Q14.18</code> runtime <code>arkond</code>, the <code>.pth → .arkhal</code> exporter, the <code>ROSA-256</code> byte suffix index (RWKV-8 ROSA / SAM lineage), dual Woodbury readout adapters, experimental <code>JAX Pallas TPU</code> kernels, and reproducible benchmark tooling.
+          1) <b><code>7.2B</code> Ollama Distribution:</b> Redistributes the unmodified third-party <code>Q4_K_M</code> GGUF from <a href="https://huggingface.co/shoumenchougou/RWKV7-G1n-7.2B-GGUF">shoumenchougou</a> (<code>SHA-256: 3b69c8d284d8496b…3384</code>) of <b><code>RWKV7-G1n-7.2B-20261212-ctx65536</code></b> created by <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) &amp; the RWKV Project</b> (<a href="https://arxiv.org/abs/2503.14456">arXiv:2503.14456</a>).<br>
+          2) <b>Arkon’s Independent Engineering &amp; Native Architecture:</b> Standalone zero-float <code>Rust + C11 Q14.18</code> runtime <code>arkond</code> (<code>Q24</code> linearly interpolated 50-digit LUTs + 2nd-order Taylor decay), <code>.pth → .arkhal</code> exporter, <code>ROSA-256</code> byte suffix index, dual Woodbury readout adapters, <code>JAX Pallas TPU</code> kernels, and our native from-scratch <b><code>Arkon-Zero</code></b> architecture (Iso-FLOPs 3-way knockout duel with <code>0</code> foreign weights: <code>-42.1%</code> PPL vs. Transformer, <code>-27.2%</code> vs. Vanilla <code>RWKV-7</code> + ongoing <code>Arkon-Zero-3.0B-A1.1B</code> pretraining).
         </p>
       </div>
     </div>
 
-    <h2>A. Three-Backend Support Matrix (Identical Contract Across Site &amp; README)</h2>
+    <h2>A. Three-Backend Support Matrix &amp; Exact 3-Way State Byte Accounting (<code>F7</code>)</h2>
     <div class="table-scroll">
       <table>
         <thead>
@@ -856,57 +880,52 @@ def add_item(item, bucket=None):
             <th>Capability / Contract</th>
             <th><code>GGUF / Ollama</code> (<code>llama.cpp</code>)</th>
             <th><code>arkond</code> (<code>Rust + C11 Q14.18</code>)</th>
-            <th><code>python/arkon</code> (<code>JAX Pallas TPU &amp; NumPy</code>)</th>
+            <th><code>python/arkon</code> (<code>JAX Pallas TPU, PyTorch &amp; NumPy</code>)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><b>Full <code>7.2B</code> LLM text generation</b></td>
             <td><span class="tag tag-solid">SUPPORTED</span> (<code>Q4_K_M .gguf</code>, <code>4.27 GiB / 4.58 GB</code>)</td>
-            <td><span class="tag">NOT BUNDLED IN v1.0.2</span> (loads <code>.arkhal</code> <code>ARKQ1418</code>, does <b>not</b> load <code>.gguf</code>; no <code>7.2B .arkhal</code> shipped)</td>
-            <td><span class="tag">EXPERIMENTAL</span> (<code>TPU v5e-1 / v5e-8</code> source included; TPU throughput reported separately)</td>
+            <td><span class="tag">NOT BUNDLED IN v1.0.3</span> (loads <code>.arkhal</code> <code>ARKQ1418</code>, does <b>not</b> load <code>.gguf</code>)</td>
+            <td><span class="tag">EXPERIMENTAL</span> (<code>TPU v5e-1 / v5e-8</code> &amp; native <code>Arkon-Zero-3.0B</code> engines included)</td>
           </tr>
           <tr>
             <td><b>End-to-end real <code>RWKV-7</code> checkpoint</b></td>
             <td><span class="tag tag-solid">VERIFIED</span> (<code>RWKV7-G1n-7.2B Q4_K_M</code> on <code>Tesla T4</code>)</td>
-            <td><span class="tag tag-solid">VERIFIED ON 12-LAYER 0.1B</span> (<code>RWKV7-G1d-0.1B</code> <code>105.1 MiB .arkhal</code>, <code>0</code> FP insns, cos <code>0.999565</code> vs FP32)</td>
+            <td><span class="tag tag-solid">VERIFIED OVER 1,024 TOKENS</span> (12-layer <code>RWKV7-G1d-0.1B</code>, <code>0</code> FP insns, Top-1 <code>98.83%</code> vs FP32)</td>
             <td><span class="tag tag-solid">VERIFIED</span> (NumPy <code>int64</code> reference HAL + PyTorch/JAX)</td>
           </tr>
           <tr>
-            <td><b>Arithmetic &amp; Dependencies</b></td>
+            <td><b>Arithmetic, LUTs &amp; Portable Build (<code>F2, F5, F6</code>)</b></td>
             <td>Floating-point (<code>Q4_K_M → FP16/FP32</code>)</td>
-            <td><b>Zero-float <code>int32 Q14.18</code></b> (<code>int64</code> accumulators, <code>0</code> external Cargo crates; <code>build.rs</code> invokes system C11 compiler directly)</td>
+            <td><b>Zero-float <code>int32 Q14.18</code></b> (<code>Q24</code> 256-entry interpolated LUTs + <code>1-λ+λ²/2</code> Taylor decay, C11 <code>_Static_assert</code>, portable <code>x86_64</code> default)</td>
             <td>Floating-point (<code>BF16 / FP32</code>) + exact <code>int64</code> NumPy simulator</td>
           </tr>
           <tr>
-            <td><b>Cross-ISA Bit-Exact <code>SHA-256</code></b></td>
+            <td><b>Cross-ISA Bit-Exact <code>SHA-256</code> &amp; Disassembly Gate</b></td>
             <td><b>No</b> (FP rounding drift across CPU/CUDA/Metal)</td>
-            <td><span class="tag tag-solid">CI VERIFIED</span> (<b><code>Linux x86_64 == Linux ARM64</code></b> on reference vectors &amp; 12-layer <code>ARKQ1418</code>)</td>
+            <td><span class="tag tag-solid">CI VERIFIED + OBJDUMP GATED</span> (<b><code>Linux x86_64 == Linux ARM64</code></b>, <code>0</code> FP opcodes enforced in CI)</td>
             <td><b>Yes</b> for NumPy <code>int64</code> HAL (<code>e152f7e001e3…</code>); <b>No</b> for XLA <code>BF16</code></td>
           </tr>
           <tr>
-            <td><b>Logical <code>7.2B</code> State (<code>8,650,752</code> scalars)</b></td>
-            <td><code>16.50 MiB</code> (<code>FP16</code>) or <code>33.00 MiB</code> (<code>FP32</code> buffer in <code>llama.cpp</code>)</td>
-            <td><b><code>33.00 MiB</code></b> (<code>int32 Q14.18</code>, 4 B/elem)</td>
-            <td><code>16.50 MiB</code> (<code>BF16</code>) / <code>33.00 MiB</code> (<code>FP32</code> accumulator)</td>
-          </tr>
-          <tr>
-            <td><b>Dual Woodbury Readout (<code>.arkplug</code>) &amp; <code>ROSA-256</code></b></td>
-            <td>Not built into stock <code>Ollama</code> (<code>ROSA-256</code> available as Python sidecar)</td>
-            <td><span class="tag tag-solid">SUPPORTED</span> (<code>ARKHAL01 mmap</code> + UTF-8 <code>ROSA-256</code>; binds <code>127.0.0.1</code>)</td>
-            <td><span class="tag tag-solid">SUPPORTED</span> (Python <code>3.10 / 3.11 / 3.12</code> CI verified)</td>
+            <td><b>Exact <code>7.2B</code> State (<code>8,650,752</code> scalars, <code>F7</code>)</b></td>
+            <td><code>16.50 MiB</code> logical <code>FP16</code>; <b><code>33.00 MiB</code></b> in <code>llama.cpp</code> (<code>S f32: 32 MiB + R f32: 1 MiB</code>)</td>
+            <td><b><code>34.00 MiB</code></b> in C11 <code>ArkonLayerRuntime</code> (<code>32.00 MiB int32 state_q18</code> + <code>2.00 MiB int64 prev_ln*_q16</code>)</td>
+            <td><b><code>16.50 MiB</code></b> (<code>BF16 .arkdb</code>) / <code>33.00 MiB</code> (<code>FP32</code> accumulator)</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2>A.1. End-to-End 12-Layer Real <code>RWKV7-G1d-0.1B</code> Proof on Zero-Float C11 <code>arkond</code></h2>
+    <h2>A.1. <code>1,024</code>-Token Real Multi-Domain Corpus Audit &amp; <code>relu2_cap250</code> Binding Rate on Zero-Float C11 <code>arkond</code> (<code>F3, F4, F5, F8</code>)</h2>
     <p class="note">
-      Executed on unmodified <code>BlinkDL/rwkv7-g1</code> (<code>rwkv7-g1d-0.1b-20260129-ctx8192.pth</code>, <code>L=12, D=768, H=12, D_head=64, FFN=3072</code>) exported via <a href="https://github.com/a-rk-on/arkon/blob/main/tools/export_rwkv7_to_arkhal.py"><code>tools/export_rwkv7_to_arkhal.py</code></a> (<code>105.1 MiB</code> <code>.arkhal</code>, <code>SHA-256: 9883af74a2360f21…</code>):
-      <b><code>0</code></b> FP instructions in <code>objdump -d hal_q14_18.o</code> ·
-      <b><code>0 / 18,874,368</code></b> differing state bits (C11 <code>skip_mode=0</code> vs <code>skip_mode=1</code> vs Python <code>int64</code>, <code>81.27%</code> FFN ReLU² sparsity) ·
-      12-layer hidden cosine vs PyTorch <code>FP32</code> = <b><code>0.999565</code></b> (Top-1 agreement <code>95.45%</code>, Top-5 <code>100.0%</code>) ·
-      Real <code>w0</code> base decay across <code>9,216</code> channels: <code>[0.5517996, 0.99993795]</code> (<b><code>0/9,216</code></b> channels snap to <code>1.0</code> in <code>Q14.18</code>).
+      Executed on official <code>BlinkDL/rwkv7-g1</code> (<code>rwkv7-g1d-0.1b-20260129-ctx8192.pth</code>, <code>L=12, D=768, H=12, D_head=64, FFN=3072</code>) via <a href="https://github.com/a-rk-on/arkon/blob/main/arkond/src/hal_q14_18.c"><code>arkond/src/hal_q14_18.c</code></a> &amp; self-verifying <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/demo_arkond_e2e_rwkv7_0b1.py"><code>benchmarks/demo_arkond_e2e_rwkv7_0b1.py</code></a>:<br>
+      • <b>Zero-Float Disassembly:</b> <b><code>0</code></b> FP opcodes in <code>objdump -d hal_q14_18.o</code> ·
+      <b><code>0 / 18,874,368</code></b> differing state bits across <code>1,024</code> real tokens (C11 <code>skip=0</code> == C11 <code>skip=1</code> == Python <code>int64</code>, <code>81.32%</code> FFN sparsity).<br>
+      • <b><code>1,024</code>-Token Parity vs. PyTorch <code>FP32</code> (<code>F3</code>):</b> Top-1 = <b><code>1012 / 1,024 (98.83%)</code></b> (Wilson 95% CI <code>[97.96%, 99.33%]</code>) · Top-5 = <b><code>1024 / 1,024 (100.0%)</code></b> (CI <code>[99.63%, 100.0%]</code>) · Hidden cos = <code>0.998909</code> · Logit cos = <code>0.999943</code> · Mean <code>KL = 0.000949</code>.<br>
+      • <b><code>relu2_cap250</code> Binding Rate (<code>F4</code>):</b> <b><code>0 / 37,748,736 (0.0%)</code></b> FFN activations exceeded <code>250.0</code> (global max <code>ReLU² = 104.6348</code>, layer mean <code>p99.9 = 5.165</code>).<br>
+      • <b>Stationary &amp; <code>Q24</code> Taylor Decay Bounds (<code>F5</code>):</b> <code>0.54523921 = exp(-exp(-0.5)) &lt; w_decay &lt; 1</code> (<code>0.511545 &lt;= w_decay &lt; 1</code> under <code>w_clamp &lt;= -26214/65536</code>, <code>d_q24 &gt;= 8,582,326</code>); empirical base decay <code>[0.5517996, 0.99993795]</code>; <b><code>0/9,216</code></b> channels snap to <code>1.0</code> under <code>Q24</code> 2nd-order Taylor (<code>1 - 2^-25</code> threshold, <code>τ_max ≈ 16.7M</code>).
     </p>
     <div class="table-scroll">
       <table>
@@ -933,46 +952,109 @@ print(square</code></td></tr>
       </table>
     </div>
 
-    <h2>B. Memory Accounting Equations &amp; Architecture Comparison</h2>
+    <h2>A.2. Controlled From-Scratch Iso-FLOPs 3-Way Knockout Duel &amp; Flagship <code>Arkon-Zero-3.0B-A1.1B</code> Pretraining (<code>0</code> Foreign Weights)</h2>
     <p class="note">
-      <b>Core Payload:</b> <code>M_core(n) = M_W + M_S + M_index(n)</code> ·
-      <b>Device Runtime VRAM:</b> <code>M_device = M_W,res + B·M_S + M_workspace(num_ctx) + M_runtime</code> (measured in <code>Ollama/llama.cpp</code> logs: <code>CUDA0 model = 4,156.06 MiB</code>, <code>llama_memory_recurrent = 33.00 MiB FP32</code> per slot [<code>R: 1.00 MiB, S: 32.00 MiB</code>], <code>132.00 MiB</code> @ 4 slots).
-      Holding <code>num_ctx = 32,768</code> fixed (<code>B = 1</code>) on <code>Tesla T4</code>, <code>RWKV7-G1n-7.2B Q4_K_M</code> VRAM stays flat at <code>4,683 MiB</code> from <code>8K</code> to <code>32K</code> (delta <code>512 → 32,768</code> = <b><code>+38 MiB</code></b>), whereas <code>Qwen2.5-7B-Instruct Q4_K_M</code> grows by <b><code>+1,768 MiB</code></b> between <code>4K</code> (<code>4,663 MiB</code>) and <code>32K</code> (<code>6,431 MiB</code>).
+      All three models trained from random initialization (<code>step = 0</code>, <code>0</code> foreign weights) on <b><code>5,529,600</code> identical clean tokens</b> across 4 corpora (<code>code_py</code>, <code>en_edu</code>, <code>math</code>, <code>ru_wiki</code>). Raw JSON: <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/results/arkon_zero_3way_iso_flops_knockout_duel_report.json"><code>arkon_zero_3way_iso_flops_knockout_duel_report.json</code></a> &amp; <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/results/arkon_zero_3b_session1_genesis_report.json"><code>arkon_zero_3b_session1_genesis_report.json</code></a>.
     </p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>From-Scratch Architecture (<code>0</code> Foreign Weights)</th>
+            <th>Active Non-Emb Params/Tok</th>
+            <th>Python PPL (<code>code_py</code>)</th>
+            <th>English PPL (<code>en_edu</code>)</th>
+            <th>Math PPL (<code>math</code>)</th>
+            <th>Russian PPL (<code>ru_wiki</code>)</th>
+            <th><b>Held-Out Mean PPL</b></th>
+            <th>State / KV @ <code>262K</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b><code>Vanilla Transformer</code></b> (<code>GQA + RoPE + SwiGLU</code>)</td>
+            <td><code>25,698,816</code></td>
+            <td><code>150.35</code></td>
+            <td><code>563.32</code></td>
+            <td><code>407.37</code></td>
+            <td><code>169.47</code></td>
+            <td><code>276.53</code></td>
+            <td><code>1,024.0 MiB</code> KV</td>
+          </tr>
+          <tr>
+            <td><b><code>Vanilla RWKV-7</code></b> (<code>Uniform 64² DPLR + Dense ReLU²</code>)</td>
+            <td><code>23,926,784</code></td>
+            <td><code>133.42</code></td>
+            <td><code>535.7</code></td>
+            <td><code>349.75</code></td>
+            <td><code>93.45</code></td>
+            <td><code>219.85</code></td>
+            <td><code>0.516 MiB</code></td>
+          </tr>
+          <tr>
+            <td><b><code>Arkon-Zero</code> (<code>ROSA OFF</code> — pure neural spine)</b></td>
+            <td><code>24,370,690</code></td>
+            <td><code>95.79</code></td>
+            <td><code>441.22</code></td>
+            <td><code>273.58</code></td>
+            <td><code>64.96</code></td>
+            <td><b><code>165.54</code></b></td>
+            <td><code>1.094 MiB</code></td>
+          </tr>
+          <tr>
+            <td><b><code>Arkon-Zero</code> (<code>Full Stack</code>: MRI-Pyramid + <code>SO(8)</code> Torus + Liquid <code>Δt</code> + Top-2 MoE + <code>Conv1D k=4</code> + <code>Q14.18</code> QAT + <code>ROSA-256</code>)</b></td>
+            <td><b><code>24,370,690</code></b> (<code>-5.2%</code> vs TF)</td>
+            <td><b><code>90.26</code></b> (<code>1.67×</code>)</td>
+            <td><b><code>436.45</code></b> (<code>1.29×</code>)</td>
+            <td><b><code>258.34</code></b> (<code>1.58×</code>)</td>
+            <td><b><code>64.66</code></b> (<code>2.62×</code>)</td>
+            <td><span class="tag tag-solid">160.16 (-42.1% vs TF / -27.2% vs RWKV-7)</span></td>
+            <td><b><code>1.094 MiB</code> (<code>0 B</code> KV)</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      <b>Compiled C11 <code>Q14.18</code> QAT Parity (<code>1,024</code> tokens):</b> <b><code>1021/1024 (99.71%)</code></b> Top-1 vs. <code>FP32</code> (CI <code>[99.14%, 99.9%]</code>, logit cos <code>0.999994</code>, <code>0.000%</code> <code>cap250</code> hits).
+      <b>Honest early-pretraining boundaries (<code>5.53M</code> tokens @ <code>seq_len=256</code>):</b> out-of-length <code>2,048</code>-token 6-digit exact passkey = <code>0/60</code> across all 3 arms; initial uncalibrated <code>origin_gate=+1.0</code> flood cosine = <code>0.2339</code> vs. <code>0.3270</code>.
+      <b>Live Flagship <code>Arkon-Zero-3.0B-A1.1B</code> Pretraining:</b> <code>3,000,608,260</code> total params (<code>1,087,999,492</code> active non-emb, <code>.arkdb = 10.0312 MiB BF16</code>, Step-0 Genesis <code>e31dc876886e49e705…</code>), Session-1 CE dropped <code>~16.22 → 7.8505</code> (<code>code_py</code>) / <code>7.9321</code> (<code>math</code>) at Step <code>159</code>; Marathon Session #2 actively training on <code>568.8M</code> open tokens.
+    </p>
+
+    <h2>B. Memory Accounting Equations &amp; Architecture Comparison</h2>
     <div class="table-scroll">
       <table>
         <thead>
           <tr>
             <th>Engineering Axis</th>
             <th>GQA Transformer (<code>Llama-3.1-8B</code> / <code>Qwen2.5-7B</code>)</th>
-            <th>Hybrid <code>SSM + Attention</code> (e.g. <code>Jamba</code> / <code>Zamba2</code>)</th>
-            <th><code>RWKV-7 (7.2B)</code> + <code>Arkon</code> Toolkit</th>
+            <th>Hybrid <code>SSM + Attention</code> (<code>Jamba</code> / <code>Zamba2</code>)</th>
+            <th><code>RWKV-7 (7.2B)</code> + <code>Arkon</code> Toolkit (<code>v1.0.3</code>)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><b>State / KV Payload <code>4K → 64K</code> (<code>BF16</code>, excl. weights)</b></td>
-            <td><code>Llama-3.1-8B</code> (<code>128 KiB/tok</code>): <code>512 MiB → 8.0 GiB</code><br><code>Qwen2.5-7B</code> (<code>56 KiB/tok</code>): <code>224 MiB → 3.5 GiB</code></td>
+            <td><code>Llama-3.1-8B</code>: <code>512 MiB → 8.0 GiB</code><br><code>Qwen2.5-7B</code>: <code>224 MiB → 3.5 GiB</code></td>
             <td><code>O(n)</code> KV growth on retained <code>Attention</code> layers + fixed SSM state</td>
-            <td><b><code>16.50 MiB → 16.50 MiB</code></b> (<code>FP16/BF16</code>, <code>0 B</code> KV)<br><code>33.00 MiB</code> constant in <code>FP32</code> / <code>int32 Q14.18</code></td>
+            <td><b><code>16.50 MiB → 16.50 MiB</code></b> (<code>FP16/BF16</code>, <code>0 B</code> KV)<br><code>33.00 MiB</code> (<code>llama.cpp FP32</code>) · <code>34.00 MiB</code> (<code>arkond C11</code>)</td>
           </tr>
           <tr>
             <td><b>External Index <code>M_index(n)</code></b></td>
-            <td>Per-token KV representations retained in active window (exact recall not guaranteed)</td>
+            <td>Per-token KV retained in active window (supports post-hoc queries)</td>
             <td>Handled by retained <code>Attention</code> KV layers</td>
-            <td><code>0 B</code> without index (<code>100%</code> <code>30/30</code> forward-primed @ 16K; <code>33.3%</code> <code>1/3</code> unprimed post-hoc); <b><code>0 B</code> VRAM + <code>O(n_bytes)</code> CPU RAM</b> with <code>ROSA-256</code> (<code>~2658.1 KiB</code> packed C @ 16K)</td>
+            <td><code>0 B</code> without index (<code>30/30</code> primed &amp; single-needle anchored post-hoc @ 16K; <code>1/3</code> unanchored free-form; finite <code>16.5 MiB</code> capacity on multi-key repos); <b><code>0 B</code> VRAM + <code>O(n_bytes)</code> CPU RAM</b> with <code>ROSA-256</code> (<code>100%</code> multi-key byte recall, <code>14.8×</code> E2E speedup @ <code>Q=1,000</code>)</td>
           </tr>
           <tr>
             <td><b>Asymptotic Complexity vs. History <code>n</code></b></td>
             <td>Decode step: <code>O(n)</code>; Prefill: <code>O(n²)</code></td>
             <td>Decode step: <code>O(n)</code> on Attention layers</td>
-            <td><b>Decode step: <code>O(1)</code></b> (<code>32.7–34.4 tok/s</code> @ <code>512..32K</code>); <b>Prefill &amp; SAM build: <code>O(n)</code></b></td>
+            <td><b>Decode step: <code>O(1)</code></b> (<code>30.0–35.5 tok/s</code>); <b>Cold prefill: <code>O(n)</code></b> (<code>758–848 tok/s</code> on <code>T4</code>)</td>
           </tr>
           <tr>
             <td><b>Adaptation Mechanism</b></td>
-            <td><code>LoRA</code> adapts selected projections across 1+ layers; linear probes applicable</td>
+            <td><code>LoRA</code> across 1+ layers; linear probes</td>
             <td><code>LoRA</code> / linear probes</td>
-            <td>Dual Woodbury ridge <code>W* = Xᵀ(XXᵀ+λI)⁻¹Y</code> (<code>58.85 ms</code> CPU solve, <b>linear readout only</b>) + experimental <code>5×r=32</code> <code>C2</code> adapters</td>
+            <td>Dual Woodbury ridge <code>W* = Xᵀ(XXᵀ+λI)⁻¹Y</code> (<code>58.85 ms</code> CPU solve, linear readout; cf. <code>CLoQ / LQER / Any-SSR</code>) + <code>5×r=32</code> <code>C2</code> adapters</td>
           </tr>
         </tbody>
       </table>
@@ -992,11 +1074,11 @@ print(square</code></td></tr>
         </thead>
         <tbody>
           <tr>
-            <td><b>Full <code>HumanEval-164</code> (<code>N = 164 / 164</code>, all tasks)</b></td>
+            <td><b>Full <code>HumanEval-164</code> (<code>N = 164 / 164</code>)</b></td>
             <td><code>a-rk-on/arkon</code> (<code>RWKV7-G1n-7.2B Q4_K_M</code>, <code>4.27 GiB</code>)</td>
             <td><b><code>107 / 164 (65.24%)</code></b></td>
             <td><code>[57.68%, 72.11%]</code></td>
-            <td>Measured by Arkon on <code>Tesla T4</code> (<code>17.44 tok/s</code> median @ 4 workers); upstream <code>RWKV7-G1n</code> capability</td>
+            <td>Measured on <code>Tesla T4</code> (<code>17.44 tok/s</code> @ 4 workers); upstream <code>RWKV7-G1n</code> capability</td>
           </tr>
           <tr>
             <td><b>Full <code>HumanEval-164</code> Paired Baseline (<code>N = 164 / 164</code>)</b></td>
@@ -1007,7 +1089,7 @@ print(square</code></td></tr>
           </tr>
           <tr>
             <td><b><code>GSM8K</code> Random Sample (<code>N = 150 / 1,319</code>)</b></td>
-            <td><code>a-rk-on/arkon</code> (<code>CoT &lt;think&gt;</code>, fixed <code>seed = 20261215</code>)</td>
+            <td><code>a-rk-on/arkon</code> (<code>CoT &lt;think&gt;</code>, <code>seed = 20261215</code>)</td>
             <td><b><code>115 / 150 (76.67%)</code></b></td>
             <td><code>[69.28%, 82.72%]</code></td>
             <td>Unbiased random sample across all 1,319 test problems</td>
@@ -1031,63 +1113,99 @@ print(square</code></td></tr>
             <td><code>d = 4096, N = 512, K = 32, λ = 16.0</code> (CPU linear solve)</td>
             <td><b><code>58.85 ms</code> vs. <code>2222.33 ms</code> (<code>37.76×</code>)</b></td>
             <td><code>max_abs(ΔW) = 1.47e-15</code></td>
-            <td>Algebraic solver check; synthetic Gaussian held-out top-1 = <b><code>6.64%</code></b> (<code>K=32</code> chance <code>3.125%</code>; preliminary, excludes <code>7.2B</code> forward pass)</td>
+            <td>Algebraic solver check; synthetic Gaussian top-1 = <code>6.64%</code> (excludes <code>7.2B</code> forward pass)</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3 style="margin-top:20px">C.1. Fixed-<code>num_ctx = 32,768</code> Single-Slot VRAM &amp; Throughput Scaling (<code>Tesla T4</code>, <code>B = 1</code>)</h3>
+    <h3 style="margin-top:20px">C.1. Uncached Cold Prefill, Wall-Clock <code>TTFT</code> &amp; Symmetric Fixed-<code>num_ctx = 32,768</code> Scaling (<code>F1</code> Fix, <code>Tesla T4</code>, <code>B = 1</code>)</h3>
+    <p class="note">
+      Fixes the <code>v1.0.2</code> <code>Ollama</code> single-slot prefix-cache hit artifact (<code>srv prompt_save</code>) by resetting slot 0 and injecting a unique byte-0 nonce before every trial (<code>prompt_eval_count &gt;= 80%</code> verified), paired symmetrically with <code>Qwen2.5-7B-Instruct Q4_K_M</code> at fixed <code>num_ctx = 32,768</code>.
+    </p>
     <div class="table-scroll">
       <table>
         <thead>
-          <tr><th>Context Tokens</th><th>Total GPU VRAM (<code>nvidia-smi</code>, fixed <code>num_ctx=32768</code>)</th><th>Median Prefill Speed</th><th>Median Decode Speed (<code>min–max</code>)</th></tr>
+          <tr><th>Target Tokens (<code>Actual Eval</code>)</th><th><code>RWKV-7</code> VRAM (<code>fixed 32K</code>)</th><th><b>Cold Uncached Prefill</b></th><th>Client <code>TTFT</code></th><th><b>Median Decode</b> (<code>min–max</code>)</th><th>Paired <code>Qwen2.5-7B</code> (<code>fixed 32K</code> VRAM / Decode)</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>512</code></td><td><code>4,645 MiB</code></td><td><code>9331.2 tok/s</code></td><td><b><code>33.69 tok/s</code></b> (<code>33.7–33.7</code>)</td></tr>
-<tr><td><code>2,048</code></td><td><code>4,655 MiB</code></td><td><code>30863.3 tok/s</code></td><td><b><code>32.99 tok/s</code></b> (<code>33.0–33.5</code>)</td></tr>
-<tr><td><code>8,192</code></td><td><code>4,683 MiB</code></td><td><code>124508.6 tok/s</code></td><td><b><code>32.73 tok/s</code></b> (<code>32.5–33.1</code>)</td></tr>
-<tr><td><code>16,384</code></td><td><code>4,683 MiB</code></td><td><code>238990.4 tok/s</code></td><td><b><code>34.17 tok/s</code></b> (<code>34.0–34.2</code>)</td></tr>
-<tr><td><code>32,768</code></td><td><code>4,683 MiB</code></td><td><code>128201.4 tok/s</code></td><td><b><code>34.40 tok/s</code></b> (<code>34.3–34.5</code>)</td></tr>
+          <tr><td><code>512</code> (<code>495</code> eval)</td><td><code>4,647 MiB</code></td><td><b><code>757.5 tok/s</code></b></td><td><code>684 ms</code></td><td><b><code>35.50 tok/s</code></b> (<code>35.3–35.7</code>)</td><td><code>6,439 MiB</code> / <code>32.3 tok/s</code></td></tr>
+<tr><td><code>2,048</code> (<code>1,926</code> eval)</td><td><code>4,653 MiB</code></td><td><b><code>816.4 tok/s</code></b></td><td><code>2382 ms</code></td><td><b><code>34.68 tok/s</code></b> (<code>34.5–34.8</code>)</td><td><code>6,455 MiB</code> / <code>31.0 tok/s</code></td></tr>
+<tr><td><code>4,096</code> (<code>3,846</code> eval)</td><td><code>4,655 MiB</code></td><td><b><code>848.4 tok/s</code></b></td><td><code>4559 ms</code></td><td><b><code>33.17 tok/s</code></b> (<code>32.8–33.8</code>)</td><td><code>6,455 MiB</code> / <code>29.2 tok/s</code></td></tr>
+<tr><td><code>8,192</code> (<code>7,649</code> eval)</td><td><code>4,683 MiB</code></td><td><b><code>825.6 tok/s</code></b></td><td><code>9294 ms</code></td><td><b><code>29.97 tok/s</code></b> (<code>28.6–31.8</code>)</td><td><code>6,457 MiB</code> / <code>25.9 tok/s</code></td></tr>
+<tr><td><code>16,384</code> (<code>15,314</code> eval)</td><td><code>4,683 MiB</code></td><td><b><code>839.3 tok/s</code></b></td><td><code>18284 ms</code></td><td><b><code>32.36 tok/s</code></b> (<code>31.1–32.5</code>)</td><td><code>6,457 MiB</code> / <code>27.9 tok/s</code></td></tr>
+<tr><td><code>32,000</code> (<code>29,892</code> eval)</td><td><code>4,683 MiB</code></td><td><b><code>839.9 tok/s</code></b></td><td><code>35643 ms</code></td><td><b><code>31.42 tok/s</code></b> (<code>31.2–31.6</code>)</td><td><code>6,457 MiB</code> / <code>26.0 tok/s</code></td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3 style="margin-top:20px">C.2. Controlled 4-Arm <code>Passkey NIAH</code> Ablation at <code>16,384</code> Tokens (<code>N = 30</code> Independent Trials, 5 Depths)</h3>
+    <h3 style="margin-top:20px">C.1b. Symmetric Varying-<code>num_ctx</code> Single-Slot VRAM Pre-Allocation (<code>2,048 → 32,768</code>, <code>Tesla T4</code>)</h3>
     <div class="table-scroll">
       <table>
         <thead>
-          <tr><th>Arm (<code>16,384</code> tokens, <code>N = 30</code>)</th><th>Protocol</th><th>Recall</th><th>Wilson 95% CI</th><th>Lookup Latency &amp; CPU Memory</th></tr>
+          <tr><th>Configured <code>Ollama num_ctx</code></th><th><code>RWKV7-G1n-7.2B Q4_K_M</code> Total VRAM</th><th><code>Qwen2.5-7B-Instruct Q4_K_M</code> Total VRAM</th><th><code>Qwen2.5</code> Minus <code>RWKV-7</code> VRAM Delta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>num_ctx = 2,048</code></td><td><b><code>4,503 MiB</code></b></td><td><code>4,551 MiB</code></td><td><b><code>+48 MiB</code></b></td></tr>
+<tr><td><code>num_ctx = 4,096</code></td><td><b><code>4,503 MiB</code></b></td><td><code>4,665 MiB</code></td><td><b><code>+162 MiB</code></b></td></tr>
+<tr><td><code>num_ctx = 8,192</code></td><td><b><code>4,647 MiB</code></b></td><td><code>5,041 MiB</code></td><td><b><code>+394 MiB</code></b></td></tr>
+<tr><td><code>num_ctx = 16,384</code></td><td><b><code>4,647 MiB</code></b></td><td><code>5,505 MiB</code></td><td><b><code>+858 MiB</code></b></td></tr>
+<tr><td><code>num_ctx = 32,768</code></td><td><b><code>4,647 MiB</code></b></td><td><code>6,433 MiB</code></td><td><b><code>+1,786 MiB</code></b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:20px">C.2. Full <code>N = 30</code> Post-Hoc Unprimed (<code>16K Doc → Question</code>) &amp; Forward-Primed (<code>Question → 16K Doc</code>) <code>Passkey NIAH</code></h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Regime &amp; Arm (<code>16,384</code> tokens, <code>N = 30</code>)</th><th>Protocol</th><th>Recall</th><th>Wilson 95% CI</th><th>Build / Lookup Latency &amp; Statistics</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><b>1. Plain <code>RWKV-7</code> (Forward-Primed State)</b></td>
-            <td>Recurrent state only (<code>Question → 16K Doc</code>, <code>0 B</code> external index)</td>
+            <td><b>Post-Hoc Unprimed A: Plain <code>RWKV-7</code></b></td>
+            <td><b><code>16K Doc → Question at End</code></b> (zero prior hint, <code>0 B</code> index)</td>
             <td><b><code>30 / 30 (100.0%)</code></b></td>
             <td><code>[88.65%, 100.0%]</code></td>
-            <td><code>0 B</code> index (<code>30/30</code> forward-primed; drops to <code>1/3 = 33.3%</code> on unprimed post-hoc <code>Doc → Question</code>)</td>
+            <td><code>0 B</code> index (<code>30/30</code> on single salient 16K entry with anchored prefix vs. <code>1/3</code> unanchored free-form <code>v1.0.1</code> probe; finite <code>16.5 MiB</code> capacity on multi-key logs)</td>
           </tr>
           <tr>
-            <td><b>2. System RAG (<code>ROSA-256 + RWKV-7</code>)</b></td>
-            <td><code>ROSA-256</code> <code>O(|query|)</code> longest-anchor span (works post-hoc regardless of order) → <code>RWKV-7</code> generates answer</td>
+            <td><b>Post-Hoc Unprimed B: <code>ROSA-256 + RWKV-7</code></b></td>
+            <td><b><code>16K Doc → Question at End</code></b> + <code>ROSA-256</code> <code>O(|query|)</code> span → <code>RWKV-7</code></td>
             <td><b><code>30 / 30 (100.0%)</code></b></td>
             <td><code>[88.65%, 100.0%]</code></td>
-            <td><b><code>56.69 µs</code></b> · <code>~2658.1 KiB</code> packed C (<code>159,602</code> states, <code>0 B</code> VRAM)</td>
+            <td>Paired McNemar <b><code>p = 1.00e+00</code></b> · <code>158.55 ms</code> 1-time build · <b><code>100.5 µs</code></b> walk</td>
           </tr>
           <tr>
-            <td><b>3. Substring Scan Control</b></td>
-            <td>Direct <code>O(n)</code> byte scan for known prefix</td>
+            <td><b>Forward-Primed 1: Plain <code>RWKV-7</code></b></td>
+            <td><b><code>Question → 16K Doc</code></b> (target key named ahead of stream)</td>
             <td><b><code>30 / 30 (100.0%)</code></b></td>
             <td><code>[88.65%, 100.0%]</code></td>
-            <td><code>19.67 µs</code> linear scan (matches structured-prefix accuracy)</td>
+            <td><code>0 B</code> index (<code>8 / 10</code> even when forward question is paraphrased)</td>
           </tr>
           <tr>
-            <td><b>4. Paraphrased Query Boundary</b></td>
+            <td><b>Paraphrased Zero-Overlap Boundary</b></td>
             <td>Question without literal <code>RECORD_PASSKEY_ALPHA=</code></td>
             <td><b><code>0 / 30 (0.0%)</code></b> (<code>ROSA</code> span)</td>
             <td>—</td>
-            <td>Honest lexical boundary: byte suffix lookup requires lexical overlap (<code>0/30</code> vs. <code>8/10</code> semantic forward-primed <code>RWKV-7</code>)</td>
+            <td>Honest lexical boundary: byte suffix automata require lexical overlap near target</td>
           </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin-top:20px">C.3. <code>ROSA-256</code> Multi-Query Amortization vs. Unindexed Sliding LCS (<code>16K</code> Doc / <code>105,596 B</code>)</h3>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Query Batch</th><th>1-Time Python Build</th><th><code>ROSA-256</code> Walk (<code>Q</code> queries)</th><th><code>ROSA-256</code> Total</th><th>Unindexed Sliding LCS</th><th>Walk Speedup</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Q = 1</code></td><td><code>136.1 ms</code></td><td><b><code>0.08 ms</code></b></td><td><code>136.2 ms</code></td><td><code>2.0 ms</code></td><td><b><code>24.4×</code></b></td></tr>
+<tr><td><code>Q = 10</code></td><td><code>136.1 ms</code></td><td><b><code>0.19 ms</code></b></td><td><code>136.3 ms</code></td><td><code>21.3 ms</code></td><td><b><code>112.8×</code></b></td></tr>
+<tr><td><code>Q = 100</code></td><td><code>136.1 ms</code></td><td><b><code>1.76 ms</code></b></td><td><code>137.8 ms</code></td><td><code>224.2 ms</code></td><td><b><code>127.0×</code></b></td></tr>
+<tr><td><code>Q = 500</code></td><td><code>136.1 ms</code></td><td><b><code>8.28 ms</code></b></td><td><code>144.4 ms</code></td><td><code>1114.7 ms</code></td><td><b><code>134.6×</code></b></td></tr>
+<tr><td><code>Q = 1,000</code></td><td><code>136.1 ms</code></td><td><b><code>17.09 ms</code></b></td><td><code>153.2 ms</code></td><td><code>2267.6 ms</code></td><td><b><code>132.7×</code></b></td></tr>
         </tbody>
       </table>
     </div>
@@ -1096,21 +1214,21 @@ print(square</code></td></tr>
     <div class="table-scroll">
       <table>
         <thead>
-          <tr><th>Tested Mechanism</th><th>Observed Empirical Outcome (Unadjusted Exploratory Pilots + <code>N=50</code> Verification)</th><th>Status</th></tr>
+          <tr><th>Tested Mechanism</th><th>Observed Empirical Outcome</th><th>Status</th></tr>
         </thead>
         <tbody>
-          <tr><td><b>1. Orthogonal Procrustes Alignment (<code>L13..L24</code>)</b></td><td>Held-out token accuracy dropped <code>86.86% → 86.38%</code> (<code>-0.48 pp</code>, <code>n=80</code>); cross-layer drift is a plausible explanation.</td><td><span class="tag">EXCLUDED</span></td></tr>
+          <tr><td><b>1. Orthogonal Procrustes Alignment (<code>L13..L24</code>)</b></td><td>Held-out token accuracy dropped <code>86.86% → 86.38%</code> (<code>-0.48 pp</code>, <code>n=80</code>).</td><td><span class="tag">EXCLUDED</span></td></tr>
           <tr><td><b>2. Early-Layer Adapter Routing (<code>L6</code> &amp; Layer-0)</b></td><td>Zero-overlap paraphrases yielded <code>33.33%</code> routing accuracy at <code>L6</code> (<code>n=48</code>) and <code>14.58%</code> agreement at Layer-0 vs. late-layer pooling.</td><td><span class="tag">EXCLUDED</span></td></tr>
-          <tr><td><b>3a. Uncalibrated 1.58-bit Ternary PTQ (<code>C1</code>)</b></td><td>Direct post-training ternary quantization without QAT degraded multi-step synthesis fidelity.</td><td><span class="tag">EXCLUDED</span></td></tr>
+          <tr><td><b>3a. Uncalibrated 1.58-bit Ternary PTQ (<code>C1</code>)</b></td><td>Direct post-training ternary quantization without QAT degraded multi-step synthesis (resolved in <code>Arkon-Zero</code> via native <code>INT8 + Q14.18</code> QAT from <code>step = 0</code>).</td><td><span class="tag">EXCLUDED (PTQ)</span></td></tr>
           <tr><td><b>3b. Hard Top-4 FFN Pruning without Fine-Tuning</b></td><td>Lost <code>5.41%</code> per-layer FFN activation energy across 32 layers, degrading code generation.</td><td><span class="tag">EXCLUDED</span></td></tr>
           <tr><td><b>4. Untrained Cross-Layer Skip &amp; Heuristic State Gain</b></td><td>Perturbed frozen LayerNorm statistics and underperformed native <code>WKV-7</code> DPLR decay.</td><td><span class="tag">EXCLUDED</span></td></tr>
-          <tr><td><b>5. Multi-Step Inverse State-Transition Division</b></td><td>Amplified rounding noise exponentially as decay eigenvalues approached zero; rollback uses <code>.arkdb</code> snapshots instead.</td><td><span class="tag">BOUNDED</span></td></tr>
-          <tr><td><b>6. Long Philosophical <code>System✿</code> Passport (<code>v1.0.0 → Fixed in v1.0.1</code>)</b></td><td>Long <code>v1.0.0</code> passport degraded initial <code>N=10</code> probe (<code>70% → 40%</code>); on <code>N = 50</code> MMLU tasks, clean <code>SYSTEM ""</code> scored <b><code>48.0%</code></b> (<code>24/50</code>) vs. <b><code>50.0%</code></b> (<code>25/50</code>) for a short <code>System✿</code> line (overlapping 95% CIs); <code>SYSTEM ""</code> kept for clean upstream parity.</td><td><span class="tag tag-solid">FIXED</span></td></tr>
+          <tr><td><b>5. Multi-Step Inverse State-Transition Division</b></td><td>Amplified rounding noise over multiple steps; single-slot <code>Q14.18</code> Sherman-Morrison un-read is bounded via <code>w_clamp &lt;= -0.4</code> (<code>d_q24 &gt;= 8,582,326</code>), while multi-step rollback uses <code>.arkdb</code> snapshots.</td><td><span class="tag">BOUNDED</span></td></tr>
+          <tr><td><b>6. Long Philosophical <code>System✿</code> Passport (<code>v1.0.0 → Fixed in v1.0.1</code>)</b></td><td>On <code>N = 50</code> MMLU tasks, clean <code>SYSTEM ""</code> scored <code>48.0%</code> vs. <code>50.0%</code>; <code>SYSTEM ""</code> kept.</td><td><span class="tag tag-solid">FIXED</span></td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2>E. Release Artifacts (<a href="https://github.com/a-rk-on/arkon/blob/main/release-manifest.json"><code>release-manifest.json</code></a>) &amp; Full 64-Hex <code>SHA-256</code></h2>
+    <h2>E. Release Artifacts (<a href="https://github.com/a-rk-on/arkon/blob/main/release-manifest.json"><code>release-manifest.json</code></a>) &amp; Full 64-Hex <code>SHA-256</code> (<code>v1.0.3</code>)</h2>
     <div class="table-scroll">
       <table>
         <thead>
@@ -1131,9 +1249,9 @@ print(square</code></td></tr>
           </tr>
           <tr>
             <td><code>arkond-linux-x86_64</code></td>
-            <td>Standalone zero-crate <code>Rust + Portable C11 Q14.18</code> binary (<code>0</code> FP instructions, <code>x86_64 == ARM64</code> CI verified)</td>
-            <td><code>633.3 KiB</code></td>
-            <td><code>8de1f48a4fbed78f49e998462a11394c131657d7eae59d375951ef2e76baa360</code></td>
+            <td>Standalone zero-crate portable <code>Rust + C11 Q14.18</code> binary (<code>0</code> FP instructions in <code>objdump -d</code>, <code>x86_64 == ARM64</code> CI verified)</td>
+            <td><code>580.1 KiB</code></td>
+            <td><code>fbb2e4cec03531cb730f19046f1c0c6cffd62e24de07413f0116747d43f079cc</code></td>
           </tr>
           <tr>
             <td><code>arkon_aux_modules_v1_0_1.tar.gz</code></td>
@@ -1145,13 +1263,13 @@ print(square</code></td></tr>
       </table>
     </div>
 
-    <pre># 1. Pinned CPU-only verification (&lt; 10 s, Python 3.10 / 3.11 / 3.12)
-cargo install arkond --version '=1.0.2' &amp;&amp; arkond --self-test
-git clone --branch v1.0.2 --depth 1 https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
-python -m pip install "arkond==1.0.2"
+    <pre># 1. Pinned CPU-only verification (&lt; 10 s, portable x86_64 &amp; ARM64, Python 3.10–3.12)
+cargo install arkond --version '=1.0.3' &amp;&amp; arkond --self-test
+git clone --branch v1.0.3 --depth 1 https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
+python -m pip install "arkond==1.0.3"
 python benchmarks/run_all.py
 
-# 2. End-to-End 12-Layer Real RWKV7-G1d-0.1B on Zero-Float C11 arkond
+# 2. Self-Verifying 12-Layer Real RWKV7-G1d-0.1B on Zero-Float C11 arkond (0-bit diff + FP32 parity)
 cargo build --release --manifest-path arkond/Cargo.toml
 python -m pip install torch numpy &amp;&amp; python benchmarks/demo_arkond_e2e_rwkv7_0b1.py --download</pre>
   </section>
@@ -1170,28 +1288,28 @@ python -m pip install torch numpy &amp;&amp; python benchmarks/demo_arkond_e2e_r
           <div data-lang="ru">
             <ul style="padding-left:20px;margin:0;font-size:14.8px;line-height:1.7">
               <li><b>Идея, постановка задач и принцип <code>Science(Honesty) = Result</code>:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
-              <li><b>Инженерная реализация кода (<code>Rust + C11 + Python + JAX Pallas</code>) и стендов:</b> <b><code>Gemini 4 Carbon</code></b> (в среде Google Antigravity) + двухэтапный критический аудит Консилиума из 10 моделей. Фундамент базовой архитектуры и предобученных весов <code>RWKV-7</code> — <b>Бо Пэн (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проект RWKV</b> (<code>Apache-2.0</code>).</li>
-              <li><b>Сроки от нуля до релиза:</b> первое сообщение — <b><code>23.11.2026</code> (<code>15:39</code>)</b>, первый публичный релиз — <b><code>15.12.2026</code></b>. Итог: ровно <b><code>22 дня</code> (<code>528 часов</code>)</b>.</li>
+              <li><b>Инженерная реализация кода (<code>Rust + C11 + Python + JAX Pallas</code>) и стендов:</b> <b><code>Gemini 4 Carbon</code></b> (в среде Google Antigravity) + трёхэтапный внешний аудит Консилиума моделей. Фундамент базовой открытой архитектуры и предобученных весов <code>RWKV-7</code> — <b>Бо Пэн (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проект RWKV</b> (<code>Apache-2.0</code>).</li>
+              <li><b>Сроки от нуля до первого релиза:</b> первое сообщение — <b><code>23.11.2026</code> (<code>15:39</code>)</b>, первый публичный релиз <code>v1.0.0</code> — <b><code>15.12.2026</code></b> (<b><code>22 календарных дня</code> / <code>~528 часов</code></b>; релиз <code>v1.0.3</code> — <code>16.12.2026</code>).</li>
             </ul>
           </div>
           <div data-lang="en">
             <ul style="padding-left:20px;margin:0;font-size:14.8px;line-height:1.7">
               <li><b>Vision, Research Direction &amp; <code>Science(Honesty) = Result</code> Principle:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
-              <li><b>Systems Code Implementation (<code>Rust + C11 + Python + JAX Pallas</code>) &amp; Testbeds:</b> <b><code>Gemini 4 Carbon</code></b> (via Google Antigravity) + two-round adversarial audit by a 10-model LLM panel. Base <code>RWKV-7</code> architecture &amp; pretrained weights by <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) &amp; the RWKV Project</b> (<code>Apache-2.0</code>).</li>
-              <li><b>Exact Timeline:</b> first project message on <b><code>2026-11-23</code> (<code>15:39</code>)</b> → first public release on <b><code>2026-12-15</code></b>. Total elapsed time: <b><code>22 days</code> (<code>528 hours</code>)</b>.</li>
+              <li><b>Systems Code Implementation (<code>Rust + C11 + Python + JAX Pallas</code>) &amp; Testbeds:</b> <b><code>Gemini 4 Carbon</code></b> (via Google Antigravity) + three-round external adversarial LLM audit. Base <code>RWKV-7</code> architecture &amp; pretrained weights by <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) &amp; the RWKV Project</b> (<code>Apache-2.0</code>).</li>
+              <li><b>Exact Timeline:</b> first project message on <b><code>2026-11-23</code> (<code>15:39</code>)</b> → initial public release <code>v1.0.0</code> on <b><code>2026-12-15</code></b> (<b><code>22 calendar days</code> / <code>~528 hours</code></b>; <code>v1.0.3</code> published <code>2026-12-16</code>).</li>
             </ul>
           </div>
         </div>
         <div>
           <div data-lang="ru">
             <ul style="padding-left:20px;margin:0;font-size:14.8px;line-height:1.7">
-              <li><b>На каком железе сделано:</b> бюджетный ноутбук <b><code>TCL B220G</code> (<code>ARM 7C / 4 GB RAM / 128 GB SSD</code></b>, меньше 4 ГБ свободного места на диске — без единого гигабайтного файла весов локально!) + облачные вычислительные среды <b><code>Google Colab</code></b> и <b><code>Kaggle</code></b> (<code>CPU</code>, <code>Tesla T4 GPU</code>, <code>TPU v5e</code>).</li>
+              <li><b>На каком железе сделано:</b> бюджетный ноутбук <b><code>TCL B220G</code> (<code>Qualcomm Snapdragon 7c</code>, 8-ядерный Kryo 468 <code>ARM64</code> [линейка <code>7c</code>] / <code>4 GB RAM</code> / <code>128 GB SSD</code></b>, меньше 4 ГБ свободного места на диске <code>C:</code> — без единого гигабайтного файла весов локально!) + облачные вычислительные среды <b><code>Google Colab</code></b> и <b><code>Kaggle</code></b> (<code>CPU</code>, <code>Tesla T4 GPU</code>, <code>TPU v5e</code>).</li>
               <li><b>Сколько это стоило (все затраты):</b> <b><code>$350</code></b> за всё время — <b>100% суммы ушло исключительно на подписки <code>AI Pro</code> и <code>AI Ultra</code></b> (<code>$0</code> на аренду выделенных серверов, <code>$0</code> на платный хостинг или рекламу, <code>$0</code> внешних инвестиций).</li>
             </ul>
           </div>
           <div data-lang="en">
             <ul style="padding-left:20px;margin:0;font-size:14.8px;line-height:1.7">
-              <li><b>Hardware &amp; Cloud Used:</b> built from an entry-level <b><code>TCL B220G</code> ARM laptop (<code>7-core ARM / 4 GB RAM / 128 GB SSD</code></b> with &lt; 4 GB free disk space — storing zero multi-GB weights locally) paired with <b><code>Google Colab</code></b> and <b><code>Kaggle</code></b> cloud runtimes (<code>CPU</code>, <code>Tesla T4 GPU</code>, <code>TPU v5e</code>).</li>
+              <li><b>Hardware &amp; Cloud Used:</b> built from an entry-level <b><code>TCL B220G</code> ARM laptop (<code>Qualcomm Snapdragon 7c</code> 8-core Kryo 468 <code>ARM64</code> / <code>4 GB RAM</code> / <code>128 GB SSD</code></b> with &lt; 4 GB free disk space — storing zero multi-GB weights locally) paired with <b><code>Google Colab</code></b> and <b><code>Kaggle</code></b> cloud runtimes (<code>CPU</code>, <code>Tesla T4 GPU</code>, <code>TPU v5e</code>).</li>
               <li><b>Total Project Cost:</b> <b><code>$350</code></b> total — <b>100% spent on <code>AI Pro</code> and <code>AI Ultra</code> subscriptions</b> (<code>$0</code> dedicated GPU server rental, <code>$0</code> paid hosting or marketing, <code>$0</code> outside funding).</li>
             </ul>
           </div>
@@ -1201,7 +1319,7 @@ python -m pip install torch numpy &amp;&amp; python benchmarks/demo_arkond_e2e_r
   </section>
 
   <footer>
-    <div>Arkon (<code>Ark-On</code> · <code>a-rk-on</code>) v1.0.2 · <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">Changelog</a> · Apache-2.0 · Upstream RWKV-7 © Bo Peng (BlinkDL) &amp; RWKV Project</div>
+    <div>Arkon (<code>Ark-On</code> · <code>a-rk-on</code>) v1.0.3 · <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">Changelog</a> · Apache-2.0 · Upstream RWKV-7 © Bo Peng (BlinkDL) &amp; RWKV Project</div>
     <div>Zenodo Archive DOI: <a href="https://doi.org/10.5281/zenodo.25256777">10.5281/zenodo.25256777</a> (self-deposited software snapshot) · <a href="#both" onclick="setView('both');return false;">Show Both Views</a></div>
   </footer>
 </main>
