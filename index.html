@@ -9,7 +9,7 @@
 <meta name="description" content="Arkon = Ark-On + a-rk-on — не AI, не SI и не AGI, а честная локальная статистическая рекуррентная система с фиксированной памятью (RWKV-7 7.2B для Ollama + целочисленный движок arkond Rust+C11 Q14.18 + собственная обучаемая с нуля архитектура Arkon-Zero).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://a-rk-on.github.io/">
-<meta property="og:title" content="Arkon = Ark-On + a-rk-on — Not AI, SI, or AGI: Honest Local Fixed-Memory Statistical Recurrent System">
+<meta property="og:title" content="Arkon (Ark-On) &amp; OMRI (Open LLM MRI) v1.0.5 — We Welcome, Love &amp; Grow Through Criticism">
 <meta property="og:description" content="Run RWKV-7 7.2B locally (`ollama run a-rk-on/arkon`). Constant 16.50 MiB FP16 state, zero-float C11 Q14.18 daemon `arkond` verified over 1,024 real tokens, N=30 post-hoc NIAH, and from-scratch Arkon-Zero Iso-FLOPs Knockout Duel (-42.1% PPL vs Transformer).">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='900' font-size='34'%3EA%3C/text%3E%3C/svg%3E">
@@ -35,7 +35,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "Arkon (Ark-On / a-rk-on)",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "codeRepository": "https://github.com/a-rk-on/arkon",
   "url": "https://a-rk-on.github.io",
@@ -375,15 +375,55 @@
     .cmd-box { flex-direction: column; align-items: stretch; }
     .copy-btn { width: 100%; }
   }
+
+  .product-nav {
+    max-width: 1120px;
+    margin: 16px auto 0;
+    padding: 0 18px;
+  }
+  .product-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 7px;
+    background: var(--bg-alt);
+    border: 2px solid var(--border-strong);
+    border-radius: 14px;
+  }
+  .prod-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    padding: 12px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .prod-btn.active {
+    background: var(--pill-bg);
+    color: var(--pill-fg);
+  }
+  .prod-btn .p-title { display: block; font-size: 16px; font-weight: 900; letter-spacing: -0.2px; }
+  .prod-btn .p-sub { display: block; font-size: 12.5px; opacity: 0.86; margin-top: 2px; }
+  body[data-product="arkon"] #product-omri { display: none; }
+  body[data-product="omri"] #product-arkon { display: none; }
+  body[data-product="all"] #product-arkon, body[data-product="all"] #product-omri { display: block; }
+  @media (max-width: 680px) {
+    .product-bar { grid-template-columns: 1fr; }
+    .product-nav { padding: 0 14px; }
+  }
 </style>
 <noscript>
   <style>
+    body[data-product="arkon"] #product-omri { display: block !important; }
+    #omri-view-sci { display: block !important; }
     body[data-view="human"] #section-ai { display: block !important; }
     .mode-bar { display: none !important; }
   </style>
 </noscript>
 </head>
-<body data-view="human">
+<body data-view="human" data-product="arkon">
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -395,10 +435,7 @@
         <span class="brand-op">+</span>
         <span class="logo">a-rk-on</span>
       </div>
-      <div class="brand-honest">
-        <span data-lang="ru"><b>ARKON</b> — не <code>AI</code>, не <code>SI</code> и не <code>AGI</code>, а честная локальная статистическая рекуррентная система с фиксированной памятью</span>
-        <span data-lang="en"><b>ARKON</b> is not <code>AI</code>, not <code>SI</code>, and not <code>AGI</code> — it is an honest local fixed-memory statistical recurrent system</span>
-      </div>
+      <div class="brand-honest"><span data-lang="ru"><b>Мы принимаем критику · Мы любим критику · Мы растём на критике</b> (<code>Science(Honesty) = Result</code>)</span><span data-lang="en"><b>We welcome criticism · We love criticism · We grow through criticism</b> (<code>Science(Honesty) = Result</code>)</span></div>
     </div>
     <div class="controls">
       <button class="btn-toggle" id="btn-theme" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme">
@@ -414,7 +451,22 @@
   </div>
 </header>
 
+
+<nav class="product-nav" aria-label="Product Section Switcher">
+  <div class="product-bar" role="tablist">
+    <button class="prod-btn active" id="prod-btn-arkon" onclick="setProduct('arkon')">
+      <span class="p-title"><span data-lang="ru">1. Arkon (<code>Ark-On</code> · Ковчег &amp; <code>Arkon-Zero</code>)</span><span data-lang="en">1. Arkon (<code>Ark-On</code> · Local Vault &amp; <code>Arkon-Zero</code>)</span></span>
+      <span class="p-sub"><span data-lang="ru">Локальный запуск без интернета, <code>arkond</code> (<code>x86_64</code> + <code>ARM64</code>) и дуэль <code>Arkon-Zero</code> (архив CERN)</span><span data-lang="en">Offline local runner, zero-float <code>arkond</code> (<code>x86_64</code> + <code>ARM64</code>) &amp; CERN-archived <code>Arkon-Zero</code></span></span>
+    </button>
+    <button class="prod-btn" id="prod-btn-omri" onclick="setProduct('omri')">
+      <span class="p-title"><span data-lang="ru">2. OMRI (<code>Open LLM MRI</code> · МРТ-сканер LLM)</span><span data-lang="en">2. OMRI (<code>Open LLM MRI</code> · Layer &amp; KV-Cache Scanner)</span></span>
+      <span class="p-sub"><span data-lang="ru">Открытый сканер весов и <code>KV</code>-кэша (<code>pip install omri</code>) + 2 научные статьи в CERN</span><span data-lang="en">Vendor-neutral Layer &amp; Live KV-Cache MRI (<code>pip install omri</code>) + 2 CERN-registered papers</span></span>
+    </button>
+  </div>
+</nav>
+
 <main class="wrap">
+  <div id="product-arkon">
   <!-- ======================== FIRST-SCREEN HERO ======================== -->
   <section class="hero">
     <div class="eyebrow">
@@ -505,7 +557,7 @@
     <div class="links-row">
       <a class="btn-link primary" href="https://ollama.com/a-rk-on/arkon">Ollama (a-rk-on/arkon)</a>
       <a class="btn-link" href="https://github.com/a-rk-on/arkon">GitHub (Source &amp; CI)</a>
-      <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">📜 Changelog (v1.0.4)</a>
+      <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">📜 Changelog (v1.0.5)</a>
       <a class="btn-link" href="#engineers" onclick="setView('ai')">⚙️ Техпаспорт / Engineer Spec</a>
       <a class="btn-link" href="https://huggingface.co/a-rk-on/arkon">Hugging Face</a>
       <a class="btn-link" href="https://crates.io/crates/arkond">crates.io</a>
@@ -813,8 +865,8 @@ def add_item(item, bucket=None):
       </div>
       <div class="box">
         <div class="benefit-num">6</div>
-        <div data-lang="ru"><h3>Открытый код, CI и история релизов</h3><p>Все исходники, скрипты замеров, сырые JSON-логи, <code>SHA-256</code>, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">история v1.0.0 → v1.0.4</a> и отрицательные результаты открыты.</p></div>
-        <div data-lang="en"><h3>Open Code, CI &amp; Version History</h3><p>Source code, benchmark scripts, raw JSON outputs, <code>SHA-256</code> manifests, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">v1.0.0 → v1.0.4 changelog</a>, and negative experiments are public.</p></div>
+        <div data-lang="ru"><h3>Открытый код, CI и история релизов</h3><p>Все исходники, скрипты замеров, сырые JSON-логи, <code>SHA-256</code>, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">история v1.0.0 → v1.0.5</a> и отрицательные результаты открыты.</p></div>
+        <div data-lang="en"><h3>Open Code, CI &amp; Version History</h3><p>Source code, benchmark scripts, raw JSON outputs, <code>SHA-256</code> manifests, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">v1.0.0 → v1.0.5 changelog</a>, and negative experiments are public.</p></div>
       </div>
     </div>
 
@@ -851,8 +903,8 @@ def add_item(item, bucket=None):
   <!-- ======================================================================== -->
   <section id="section-ai">
     <h2 id="engineers">
-      <span data-lang="ru">Технический паспорт для инженеров и LLM-аудиторов (<code>v1.0.4</code>)</span>
-      <span data-lang="en">Technical Specification for Engineers &amp; LLM Auditors (<code>v1.0.4</code>)</span>
+      <span data-lang="ru">Технический паспорт для инженеров и LLM-аудиторов (<code>v1.0.5</code>)</span>
+      <span data-lang="en">Technical Specification for Engineers &amp; LLM Auditors (<code>v1.0.5</code>)</span>
     </h2>
 
     <div class="box box-strong" style="margin-bottom:18px">
@@ -918,7 +970,7 @@ def add_item(item, bucket=None):
       </table>
     </div>
 
-    <h2>A.0. End-to-End Full 32-Layer <code>RWKV7-G1n-7.2B</code> (<code>7,199,932,416</code> Params) on Compiled Zero-Float C11 <code>arkond</code> (<code>v1.0.4</code>)</h2>
+    <h2>A.0. End-to-End Full 32-Layer <code>RWKV7-G1n-7.2B</code> (<code>7,199,932,416</code> Params) on Compiled Zero-Float C11 <code>arkond</code> (<code>v1.0.5</code>)</h2>
     <p class="note">
       Executed across <b>all 32 layers</b> of official <code>BlinkDL/rwkv7-g1</code> (<code>rwkv7-g1n-7.2b-20261212-ctx65536.pth</code>, <code>L=32, D=4096, H=64, D_head=64, FFN=16384</code>) using layer-major 16-token tiling + 128B cache-line-aligned POSIX <code>pthread</code> column-striping (<code>&lt; 75 MiB</code> heap + state RAM; hosted checkpoint: <a href="https://huggingface.co/a-rk-on/arkon/blob/main/rwkv7_g1n_7b2_q1418.arkhal"><code>rwkv7_g1n_7b2_q1418.arkhal</code></a>, <code>6.6 GiB</code>, <code>SHA-256: eb1b3c3602f7a9be1c…</code>; CLI runner: <a href="https://github.com/a-rk-on/arkon/blob/main/tools/run_arkond_chat.py"><code>tools/run_arkond_chat.py</code></a>):<br>
       • <b>32-Layer <code>268,435,456</code>-Bit State &amp; Output Determinism (Odd Length <code>T = 33</code>):</b> <b><code>0</code> differing state bits</b> and <b><code>0</code> differing output bits</b> across <code>ARKON_THREADS=1 skip=0</code>, <code>ARKON_THREADS=1 skip=1</code>, and multi-thread <code>pthread</code> execution (<code>SHA-256: 21ad496381789009d8d9…</code>; <code>0</code> FP opcodes in <code>objdump -d hal_q14_18.o</code>).<br>
@@ -1059,7 +1111,7 @@ print(square</code></td></tr>
     <p class="note">
       <b>Compiled C11 <code>Q14.18</code> QAT Parity (<code>1,024</code> tokens):</b> <b><code>1021/1024 (99.71%)</code></b> Top-1 vs. <code>FP32</code> (CI <code>[99.14%, 99.9%]</code>, logit cos <code>0.999994</code>, <code>0.000%</code> <code>cap250</code> hits).
       <b>Honest early-pretraining boundaries (<code>5.53M</code> tokens @ <code>seq_len=256</code>):</b> out-of-length <code>2,048</code>-token 6-digit exact passkey = <code>0/60</code> across all 3 arms; initial uncalibrated <code>origin_gate=+1.0</code> flood cosine = <code>0.2339</code> vs. <code>0.3270</code>.
-      <b>Live Flagship <code>Arkon-Zero-3.0B-A1.1B</code> Pretraining:</b> <code>3,000,608,260</code> total params (<code>1,087,999,492</code> active non-emb, <code>.arkdb = 10.0312 MiB BF16</code>, Step-0 Genesis <code>e31dc876886e49e705…</code>), Session-1 CE dropped <code>~16.22 → 7.8505</code> (<code>code_py</code>) / <code>7.9321</code> (<code>math</code>) at Step <code>159</code>; staged open corpus pool = <code>568,818,656</code> tokens (<code>325,632</code> tokens trained in Session-1 Genesis; unclamped Step-0 PPL <code>10.44M–12.32M</code>; Marathon Session #2 actively running).<br><b>Full Public Reproducibility Package (<code>v1.0.4</code>):</b> <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/verify_arkon_zero_duel_checkpoint.py"><code>benchmarks/verify_arkon_zero_duel_checkpoint.py</code></a> (<code>&lt; 20 s</code> checkpoint verifier), <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/reproduce_arkon_zero_3way_duel.py"><code>benchmarks/reproduce_arkon_zero_3way_duel.py</code></a> (standalone 3-way training, symmetric <code>AdamW lr=6e-4, wd=0.1, seed=20261215</code>), trained weights <a href="https://huggingface.co/a-rk-on/arkon/blob/main/arkon_zero_duel_native_weights.pt"><code>arkon_zero_duel_native_weights.pt</code></a> (<code>285.06 MiB</code>, <code>SHA-256: 6c226f53d59b3f5c…</code>), 568.8M-token open shards <a href="https://huggingface.co/a-rk-on/arkon/tree/main/duel_shards_v1"><code>duel_shards_v1/</code></a>, and plain-math module glossary <a href="https://github.com/a-rk-on/arkon/blob/main/docs/module_map.md"><code>docs/module_map.md</code></a>. <i>(Pilot-scale scope: <code>5.53M</code> tokens = <code>0.227</code> tok/active-non-emb-param | <code>0.134</code> tok/total-sparse-MoE-non-emb-param; <code>Mean PPL = exp(mean(CE_i))</code>; classic Wilson 95% CI.)</i>
+      <b>Live Flagship <code>Arkon-Zero-3.0B-A1.1B</code> Pretraining:</b> <code>3,000,608,260</code> total params (<code>1,087,999,492</code> active non-emb, <code>.arkdb = 10.0312 MiB BF16</code>, Step-0 Genesis <code>e31dc876886e49e705…</code>), Session-1 CE dropped <code>~16.22 → 7.8505</code> (<code>code_py</code>) / <code>7.9321</code> (<code>math</code>) at Step <code>159</code>; staged open corpus pool = <code>568,818,656</code> tokens (<code>325,632</code> tokens trained in Session-1 Genesis; unclamped Step-0 PPL <code>10.44M–12.32M</code>; Marathon Session #2 actively running).<br><b>Full Public Reproducibility Package (<code>v1.0.5</code>):</b> <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/verify_arkon_zero_duel_checkpoint.py"><code>benchmarks/verify_arkon_zero_duel_checkpoint.py</code></a> (<code>&lt; 20 s</code> checkpoint verifier), <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/reproduce_arkon_zero_3way_duel.py"><code>benchmarks/reproduce_arkon_zero_3way_duel.py</code></a> (standalone 3-way training, symmetric <code>AdamW lr=6e-4, wd=0.1, seed=20261215</code>), trained weights <a href="https://huggingface.co/a-rk-on/arkon/blob/main/arkon_zero_duel_native_weights.pt"><code>arkon_zero_duel_native_weights.pt</code></a> (<code>285.06 MiB</code>, <code>SHA-256: 6c226f53d59b3f5c…</code>), 568.8M-token open shards <a href="https://huggingface.co/a-rk-on/arkon/tree/main/duel_shards_v1"><code>duel_shards_v1/</code></a>, and plain-math module glossary <a href="https://github.com/a-rk-on/arkon/blob/main/docs/module_map.md"><code>docs/module_map.md</code></a>. <i>(Pilot-scale scope: <code>5.53M</code> tokens = <code>0.227</code> tok/active-non-emb-param | <code>0.134</code> tok/total-sparse-MoE-non-emb-param; <code>Mean PPL = exp(mean(CE_i))</code>; classic Wilson 95% CI.)</i>
     </p>
 
     <h2>B. Memory Accounting Equations &amp; Architecture Comparison</h2>
@@ -1070,7 +1122,7 @@ print(square</code></td></tr>
             <th>Engineering Axis</th>
             <th>GQA Transformer (<code>Llama-3.1-8B</code> / <code>Qwen2.5-7B</code>)</th>
             <th>Hybrid <code>SSM + Attention</code> (<code>Jamba</code> / <code>Zamba2</code>)</th>
-            <th><code>RWKV-7 (7.2B)</code> + <code>Arkon</code> Toolkit (<code>v1.0.4</code>)</th>
+            <th><code>RWKV-7 (7.2B)</code> + <code>Arkon</code> Toolkit (<code>v1.0.5</code>)</th>
           </tr>
         </thead>
         <tbody>
@@ -1270,7 +1322,7 @@ print(square</code></td></tr>
       </table>
     </div>
 
-    <h2>E. Release Artifacts (<a href="https://github.com/a-rk-on/arkon/blob/main/release-manifest.json"><code>release-manifest.json</code></a>) &amp; Full 64-Hex <code>SHA-256</code> (<code>v1.0.4</code>)</h2>
+    <h2>E. Release Artifacts (<a href="https://github.com/a-rk-on/arkon/blob/main/release-manifest.json"><code>release-manifest.json</code></a>) &amp; Full 64-Hex <code>SHA-256</code> (<code>v1.0.5</code>)</h2>
     <div class="table-scroll">
       <table>
         <thead>
@@ -1293,7 +1345,7 @@ print(square</code></td></tr>
             <td><code>arkond-linux-x86_64</code></td>
             <td>Standalone zero-crate portable <code>Rust + C11 Q14.18</code> binary (<code>0</code> FP instructions in <code>objdump -d</code>, <code>x86_64 == ARM64</code> CI verified)</td>
             <td><code>613.3 KiB</code></td>
-            <td><code>e947b2fd93f03c1148c9ceb316174ed210d2cb6abc49ebd8ed5ca5d52815af25</code></td>
+            <td><code>2ebdc801cdc36eb6e3c3725bca28be241f517dc59ac61a97c762bdeb55f43668</code></td>
           </tr>
           <tr>
             <td><code>arkon_aux_modules_v1_0_1.tar.gz</code></td>
@@ -1310,9 +1362,9 @@ print(square</code></td></tr>
     </div>
 
     <pre># 1. Pinned CPU-only verification (&lt; 10 s, portable x86_64 &amp; ARM64, Python 3.10–3.12)
-cargo install arkond --version '=1.0.4' &amp;&amp; arkond --self-test
-git clone --branch v1.0.4 --depth 1 https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
-python -m pip install "arkond==1.0.4"
+cargo install arkond --version '=1.0.5' &amp;&amp; arkond --self-test
+git clone --branch v1.0.5 --depth 1 https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
+python -m pip install "arkond==1.0.5"
 python benchmarks/run_all.py
 
 # 2. Self-Verifying 12-Layer Real RWKV7-G1d-0.1B on Zero-Float C11 arkond (0-bit diff + FP32 parity)
@@ -1327,6 +1379,199 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
   <!-- ======================================================================== -->
   <!-- SHARED RADICAL TRANSPARENCY SECTION: WHO BUILT IT, ON WHAT & TOTAL COST  -->
   <!-- ======================================================================== -->
+  </div>
+
+  <!-- ======================================================================== -->
+  <!-- PRODUCT SECTION 2: OMRI (OPEN LLM MRI) & OMRI-KV DIAGNOSTIC SUITE        -->
+  <!-- ======================================================================== -->
+  <div id="product-omri">
+    <section class="hero">
+      <div class="eyebrow">
+        <span data-lang="ru">OMRI (Open LLM MRI) v1.0.5 · Открытый МРТ-сканер нейросетей и KV-кэша · 2 рецензированные статьи · Apache-2.0</span>
+        <span data-lang="en">OMRI (Open LLM MRI) v1.0.5 · Open-Source Layer &amp; Live KV-Cache MRI Scanner · 2 Peer-Reviewed Papers · Apache-2.0</span>
+      </div>
+
+      <div data-lang="ru">
+        <h1><code>OMRI</code> (<code>Open LLM MRI</code>) — открытый послойный МРТ-сканер весов, горизонта памяти и живого <code>KV</code>-кэша любых языковых моделей</h1>
+        <p class="hero-lead">
+          Отдельный научно-измерительный прибор экосистемы (<code>pip install omri</code> · <code>cargo install omri</code>), проверяющий открытые модели любых производителей (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba / Mamba-2</code> и <code>RWKV-7</code>) по байтам, спектральным рангам и каузальным вмешательствам — без маркетинговых лозунгов, с публикацией всех отрицательных результатов и 40-символьных хэшей ревизий.
+        </p>
+      </div>
+      <div data-lang="en">
+        <h1><code>OMRI</code> (<code>Open LLM MRI</code>) — Vendor-Neutral Byte-Level, Causal Layer &amp; Live <code>KV-Cache</code> Tomography for Open-Weight Language Models</h1>
+        <p class="hero-lead">
+          Standalone open-source mechanistic diagnostic instrument (<code>pip install omri</code> · <code>cargo install omri</code>) auditing <code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba / Mamba-2</code>, and <code>RWKV-7</code> checkpoints via counterfactual interventions, exact continuation-state ablations, and live <code>past_key_values</code> surgery — publishing every negative finding and 40-character commit SHA.
+        </p>
+      </div>
+
+      <div class="box box-strong" style="margin:14px 0 16px">
+        <div data-lang="ru"><strong>Установка и запуск 2-в-1 сканера (<code>OMRI + OMRI-KV</code>) одной командой:</strong></div>
+        <div data-lang="en"><strong>Install &amp; Run the Unified 2-in-1 Scanner (<code>OMRI + OMRI-KV</code>) in One Command:</strong></div>
+        <div class="cmd-box">
+          <code id="omri-cmd">pip install omri==1.0.5 &amp;&amp; omri --arch hf --model Qwen/Qwen2.5-3B --out mri.json</code>
+          <button class="copy-btn" onclick="copyTextById('omri-cmd', this)">
+            <span data-lang="ru">Скопировать</span>
+            <span data-lang="en">Copy</span>
+          </button>
+        </div>
+        <div class="links-row" style="margin-top:10px">
+          <a class="btn-link primary" href="https://github.com/a-rk-on/arkon/blob/main/paper/OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf">📄 Paper #1 PDF: OMRI (9.61/10)</a>
+          <a class="btn-link primary" href="https://github.com/a-rk-on/arkon/blob/main/paper/OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf">📄 Paper #2 PDF: OMRI-KV (9.69/10)</a>
+          <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/docs/16_Arkon_v1_0_6_Universal_Neural_MRI_Paper.md">Paper #1 (Markdown)</a>
+          <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/docs/18_OMRI_KV_Live_Cache_Tomography_Paper.md">Paper #2 (Markdown)</a>
+          <a class="btn-link" href="https://github.com/a-rk-on/omri">GitHub (a-rk-on/omri)</a>
+          <a class="btn-link" href="https://pypi.org/project/omri/">PyPI (omri)</a>
+          <a class="btn-link" href="https://crates.io/crates/omri">crates.io (omri)</a>
+          <a class="btn-link" href="https://huggingface.co/a-rk-on/omri">Hugging Face (a-rk-on/omri)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- OMRI HUMAN vs SCIENTIST VIEW SWITCHER -->
+    <div class="mode-bar" role="tablist" aria-label="OMRI Audience View">
+      <button class="mode-btn active" id="tab-omri-human" onclick="setOmriView('human')">
+        <span class="m-title"><span data-lang="ru">1. Для людей — что показал МРТ-сканер простыми словами</span><span data-lang="en">1. Human View — What the MRI Scanner Found in Plain Words</span></span>
+        <span class="m-sub"><span data-lang="ru">Без формул: 6 главных открытий внутри современных моделей</span><span data-lang="en">Zero jargon: 6 key discoveries inside modern LLMs</span></span>
+      </button>
+      <button class="mode-btn" id="tab-omri-sci" onclick="setOmriView('sci')">
+        <span class="m-title"><span data-lang="ru">2. Для учёных и инженеров (<code>#omri-papers</code>)</span><span data-lang="en">2. Scientist &amp; Engineer Spec (<code>#omri-papers</code>)</span></span>
+        <span class="m-sub"><span data-lang="ru">Таблицы по 12+ моделям, 3 840 тестов McNemar, SHA-256 и LaTeX-статьи</span><span data-lang="en">Multi-vendor tables, 3,840 McNemar trials, frozen SHAs &amp; LaTeX preprints</span></span>
+      </button>
+    </div>
+
+    <!-- OMRI HUMAN VIEW -->
+    <div id="omri-view-human">
+      <h2><span data-lang="ru">Шесть главных открытий <code>OMRI</code> и <code>OMRI-KV</code> простыми словами</span><span data-lang="en">Six Core Discoveries of <code>OMRI</code> &amp; <code>OMRI-KV</code> in Plain Language</span></h2>
+      <div class="grid-2">
+        <div class="box box-strong">
+          <div class="benefit-num">1</div>
+          <div data-lang="ru">
+            <h3>Честный размер памяти <code>RWKV-7</code> — ровно <code>16.50 MiB</code> (а не только матрицы <code>16.00 MiB</code>)</h3>
+            <p>У модели есть 32 матрицы-тетради (<code>16.00 MiB</code>) и 64 маленькие «закладки» последнего слова в каждом блоке (<code>0.50 MiB Token-Shift</code>). Мы стёрли только закладки, оставив тетради целыми — и модель мгновенно сбилась (<code>KL = 6.08</code> нат), плюс от первого этажа наверх идёт прямой «лифт» <code>v_first</code>. Сканер измеряет реальную достаточную память экспериментом, а не рекламным буклетом.</p>
+          </div>
+          <div data-lang="en">
+            <h3>Sufficient <code>RWKV-7</code> Memory Is Exactly <code>16.50 MiB</code> (Not Just <code>16.00 MiB</code> Matrices)</h3>
+            <p>Alongside 32 WKV matrices (<code>16.00 MiB</code>), RWKV-7 relies on 64 one-step Token-Shift vectors (<code>0.50 MiB</code>) plus an intra-step Layer-0 <code>v_first</code> residual bus. Erasing only the <code>0.50 MiB</code> bookmarks while keeping all 32 WKV matrices intact breaks predictions (<code>KL = 6.08</code> nats) — proving memory cost by direct intervention.</p>
+          </div>
+        </div>
+
+        <div class="box box-strong">
+          <div class="benefit-num">2</div>
+          <div data-lang="ru">
+            <h3>Самочинящиеся конвейеры (<code>Hydra</code>) и дешёвый секрет <code>Arkon-Zero</code> (<code>Conv1D</code> = <code>81.8%</code> пользы)</h3>
+            <p>Современные модели работают как конвейер с подстраховкой: если аккуратно отключить один средний этаж, соседние этажи частично компенсируют потерю. А честная разборка нашей архитектуры <code>Arkon-Zero</code> на 72 независимых обучениях показала: <b><code>81.8%</code> выигрыша слоя даёт простая локальная свёртка <code>Conv1D(k=4)</code></b>, а не сложные экзотические блоки.</p>
+          </div>
+          <div data-lang="en">
+            <h3><code>Hydra</code> Self-Repair &amp; Why Simple <code>Conv1D(k=4)</code> Drives <code>81.8%</code> of the Gain</h3>
+            <p>Across 10 models, knocking out a single middle layer triggers downstream <code>Hydra</code> compensation. Even more sobering: our 72-run factorial decomposition of <code>Arkon-Zero</code> revealed that <b><code>81.8%</code> (<code>-0.2318</code> nats) of the <code>A4 → A5</code> improvement comes from cheap local <code>Causal Conv1D(k=4)</code></b> rather than heavy MoE routing.</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="benefit-num">3</div>
+          <div data-lang="ru">
+            <h3>Вращение <code>RoPE</code> искусственно раздувает «папку Ключей» <code>KV</code>-кэша вдвое</h3>
+            <p>Казалось, что Ключи (<code>Keys</code>) в кэше Трансформеров сжимать намного опаснее, чем Значения (<code>Values</code>). Сканер <code>OMRI-KV</code> снял позиционное вращение <code>RoPE</code> перед сжатием и вернул его обратно (<code>0</code> бит потери в <code>FP16</code>): реальный ранг Ключей упал вдвое, а ошибка сжатия снизилась в <b><code>2.17×–5.81×</code></b> (до <code>18.58×</code> с сохранением среднего вектора) и стала ниже, чем у Значений.</p>
+          </div>
+          <div data-lang="en">
+            <h3><code>RoPE</code> Phase Rotation Artificially Inflates Cached Key Rank <code>2×</code></h3>
+            <p>Post-position <code>Key</code> low-rank SVD looks <code>1.35×–4.20×</code> more destructive than <code>Value</code> SVD. Applying exact inverse rotation <code>R(-θ,t)</code> before rank-16 SVD halves standardized Key rank and drops <code>KL</code> by <b><code>2.17×–5.81×</code></b> (<code>18.58×</code> uncentered), landing <code>1.38×–1.65×</code> milder than same-probe <code>Value</code> SVD.</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="benefit-num">4</div>
+          <div data-lang="ru">
+            <h3>Две разные поломки <code>4-битного</code> кэша — и обе чинятся математикой</h3>
+            <p>Наивное пер-токенное сжатие <code>K-INT4</code> ломает <code>Qwen2.5</code> и <code>Qwen3</code> по двум совершенно разным причинам: у <code>Qwen2.5</code> это сдвиг <code>k_proj.bias</code> (вычитание одной формулы <code>−R(θ,t)·b_K</code> без данных снижает ошибку в <b><code>587.0×</code></b>), а у <code>Qwen3</code> — множитель <code>k_norm</code> (вынесение <code>γ</code> до <code>RoPE</code> снижает ошибку в <b><code>68.2×</code></b>). А блочный потоковый <code>True KIVI</code> экономит <code>65.53%</code> кэша без потери точности (<code>93.75%–100.00%</code>).</p>
+          </div>
+          <div data-lang="en">
+            <h3>Two Distinct Per-Token <code>K-INT4</code> Failure Modes — Closed-Loop Verified</h3>
+            <p>Subtracting only deterministic rotated weight bias <code>R(θ,t)·b_K</code> (<code>0</code> activation stats) drops <code>Qwen2.5-3B</code> <code>K-INT4</code> <code>KL</code> by <b><code>587.0×</code></b> (<code>3.3064 → 0.0056</code> nats); pre-<code>RoPE</code> folding of <code>k_norm</code> <code>γ</code> drops <code>Qwen3-1.7B</code> <code>KL</code> by <b><code>68.2×</code></b> (forward <code>γ := 1</code>: <b><code>502.3×</code></b>). Group-32 <code>True Streaming KIVI</code> saves <code>65.53%</code> net bytes with <code>p_H8 = 1.000</code> vs Full KV on <code>8/8</code> models.</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="benefit-num">5</div>
+          <div data-lang="ru">
+            <h3>Опровержение мифа про токен <code>&lt;bos&gt;</code> («стояночный тормоз» <code>Pos-0</code>)</h3>
+            <p>Первое слово диалога перетягивает на себя до <code>57%</code> внимания модели. Считалось, что дело в спец-символе начала строки <code>&lt;bos&gt;</code>. Проверка на 8 моделях опровергла это: на <b><code>7 из 8</code> моделей</b> (включая <code>Llama-3.2</code> и <code>Mistral-7B</code> с <code>&lt;bos&gt;</code>) модель сама занижает громкость <code>V_0</code> в <code>2.4×–8.1×</code>, поэтому раздувание <code>V_0</code> в <b><code>10.3×–80.8×</code> вреднее</b>, чем его полное зануление.</p>
+          </div>
+          <div data-lang="en">
+            <h3>Self-Refutation of the <code>&lt;bos&gt;</code> Sink Myth Across 8 Models</h3>
+            <p>Testing <code>V_0</code> interventions across all 8 models + <code>&lt;bos&gt;</code>-stripped <code>SmolLM2</code> refutes attributing sink semantics to <code>&lt;bos&gt;</code>: on <b><code>7 / 8</code> models</b> (including <code>&lt;bos&gt;</code>-trained <code>Llama-3.2</code> and <code>Mistral-7B</code>), norm-inflating <code>V_0</code> is <b><code>10.3×–80.8×</code> more destructive</b> than zeroing <code>V_0 := 0</code>, whereas <code>SmolLM2</code> keeps a positional <code>t = 0</code> bias anchor even without <code>&lt;bos&gt;</code>.</p>
+          </div>
+        </div>
+
+        <div class="box">
+          <div class="benefit-num">6</div>
+          <div data-lang="ru">
+            <h3>Слепое удаление кэша теряет ответы (<code>3 840</code> тестов): нужен взгляд на вопрос</h3>
+            <p>Когда в памяти оставляют всего <code>132</code> слота, слепой отбор до чтения вопроса (<code>Pre-Query H2O-132</code>) даёт лишь <code>18.75%–43.75%</code> точности и не лучше простого окна последних слов. А <code>SnapKV-132</code>, смотрящий на последние 16 токенов вопроса, выбивает <b><code>87.50%–100.00%</code></b> и побеждает на <b>всех <code>8 из 8</code> моделях</b> (<code>p_H8 ≤ 1.19e-7</code>).</p>
+          </div>
+          <div data-lang="en">
+            <h3>Query-Window Observation Drives 132-Slot Eviction (<code>3,840</code> Zero-Leakage Trials)</h3>
+            <p>Across all <code>8 / 8</code> checkpoints (<code>n = 48</code> paired trials/model), prefix-only <code>Pre-Query H2O-132</code> (<code>18.75%–43.75%</code>) never significantly beats <code>StreamingLLM-132</code>, whereas <code>Query-Window SnapKV-132</code> reaches <b><code>87.50%–100.00%</code></b> (<code>p_H8 ≤ 1.19e-7</code> on <code>8/8</code> models), and <code>Phi-4-mini</code> vs <code>Mistral-7B</code> double-dissociates static prose pillar cutoffs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- OMRI SCIENTIST & ENGINEER VIEW -->
+    <div id="omri-view-sci" style="display:none">
+      <h2>OMRI Paper #1 (<code>Levels 1–5</code> Layer &amp; Continuation-State MRI — <code>9.61 / 10 Freeze Ready</code>, 4 Consilium Rounds)</h2>
+      <p class="note">
+        Full paper: <a href="https://github.com/a-rk-on/arkon/blob/main/docs/16_Arkon_v1_0_6_Universal_Neural_MRI_Paper.md"><code>docs/16_Arkon_v1_0_6_Universal_Neural_MRI_Paper.md</code></a> ·
+        PDF: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf"><code>OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf</code></a> ·
+        LaTeX: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/arkon_v1_0_6_universal_neural_mri.tex"><code>paper/arkon_v1_0_6_universal_neural_mri.tex</code></a> ·
+        Frozen scanner: <a href="https://github.com/a-rk-on/arkon/blob/main/tools/universal_layer_mri.py"><code>tools/universal_layer_mri.py</code></a> (<code>SHA-256: 65735ca95d5be4e20a78cc6fafd206ce9446144f5f2d0bd9f9f0cd52c71a4daa</code>).
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Pinned Checkpoint (<code>10-char SHA</code>)</th><th>Architecture Paradigm</th><th>Mean Stable Rank</th><th>Memory Kernel <code>KL(Δ=64)</code></th><th>Knockout / Hydra Metric</th></tr>
+          </thead>
+          <tbody><tr><td><b><code>a-rk-on/Arkon-Zero-75M</code></b> (<code>b7e71ee871</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>a-rk-on/Arkon-Zero-75M-RandomInit</code></b> (<code>b7e71ee871</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>Qwen/Qwen2.5-3B</code></b> (<code>3aab1f1954</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>unsloth/Llama-3.2-3B</code></b> (<code>d4446454d8</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>unsloth/gemma-3-1b-pt</code></b> (<code>34a98bf3ea</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>mistralai/Mistral-7B-v0.1</code></b> (<code>27d67f1b5f</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>deepseek-ai/DeepSeek-V2-Lite</code></b> (<code>604d5664dd</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>microsoft/Phi-4-mini-instruct</code></b> (<code>cfbefacb99</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>ibm-granite/granite-4.0-h-tiny</code></b> (<code>791e0d3d28</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>tiiuae/falcon-mamba-7b</code></b> (<code>080ad94b36</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>BlinkDL/rwkv7-g1n-7.2b</code></b> (<code>297897094a</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
+<tr><td><b><code>BlinkDL/rwkv7-g1d-0.1b</code></b> (<code>297897094a</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr></tbody>
+        </table>
+      </div>
+
+      <h2>OMRI-KV Paper #2 (<code>Levels KV-0..KV-3</code> Live <code>past_key_values</code> Tomography — <code>9.69 / 10 Freeze Ready</code>, 4 Consilium Rounds)</h2>
+      <p class="note">
+        Full paper: <a href="https://github.com/a-rk-on/arkon/blob/main/docs/18_OMRI_KV_Live_Cache_Tomography_Paper.md"><code>docs/18_OMRI_KV_Live_Cache_Tomography_Paper.md</code></a> ·
+        PDF: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf"><code>OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf</code></a> ·
+        LaTeX: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/omri_kv_live_cache_tomography.tex"><code>paper/omri_kv_live_cache_tomography.tex</code></a> ·
+        Frozen KV scanner: <a href="https://github.com/a-rk-on/arkon/blob/main/tools/omri_kv_cache_scanner.py"><code>tools/omri_kv_cache_scanner.py</code></a> (<code>SHA-256: a1dc66c90919f6d79be90c6b0a226c122c56f2e15866e7ef41d4125740695736</code>) ·
+        Unified 2-in-1 CLI: <a href="https://github.com/a-rk-on/arkon/blob/main/tools/omri_unified_scanner.py"><code>tools/omri_unified_scanner.py</code></a> (<code>SHA-256: cb74da1b205863b6e395ca4d0a4e62307712dc2e5029a7f7ea5811e0cefab4f4</code>).
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>ID &amp; Checkpoint (<code>SHA</code>)</th><th>KV Paradigm</th><th>Slope <code>β_KV</code></th><th>Key DC <code>η_DC</code> / Std Rank</th><th>Pos-0 <code>α_0</code> (<code>1/ρ_v0</code>)</th><th><code>K-INT4</code> Tok → Chan <code>KL</code></th><th>Zero-Leakage <code>n=48</code> SnapKV vs Pre-Q H2O · True KIVI</th></tr>
+          </thead>
+          <tbody><tr><td><code>M1</code> <b>SmolLM2-1.7B</b> (<code>effd688a12</code>)</td><td>Dense MHA + RoPE</td><td><b><code>192.0</code></b> KiB/tok</td><td><code>60.3%</code> / <code>12.80</code></td><td><code>32.18%</code> (<code>3.35×</code>)</td><td><code>0.0110</code> → <b><code>0.0052</code></b></td><td><b><code>93.75%</code></b> vs <code>31.25%</code> · KIVI <b><code>100.00%</code></b></td></tr>
+<tr><td><code>M2</code> <b>Qwen2.5-3B</b> (<code>3aab1f1954</code>)</td><td>GQA 8:1 + RoPE + k_bias</td><td><b><code>36.0</code></b> KiB/tok</td><td><code>53.8%</code> / <code>13.21</code></td><td><code>47.71%</code> (<code>3.38×</code>)</td><td><code>3.7424</code> → <b><code>0.0066</code></b></td><td><b><code>93.75%</code></b> vs <code>31.25%</code> · KIVI <b><code>100.00%</code></b></td></tr>
+<tr><td><code>M3</code> <b>Qwen3-1.7B-Base</b> (<code>ea980cb0a6</code>)</td><td>GQA 2:1 + RoPE + QK-Norm</td><td><b><code>112.0</code></b> KiB/tok</td><td><code>64.5%</code> / <code>14.00</code></td><td><code>52.96%</code> (<code>3.62×</code>)</td><td><code>2.1507</code> → <b><code>0.0066</code></b></td><td><b><code>93.75%</code></b> vs <code>31.25%</code> · KIVI <b><code>100.00%</code></b></td></tr>
+<tr><td><code>M4</code> <b>Granite-4.0-H-Micro</b> (<code>d5f01a3ea7</code>)</td><td>36 Mamba-2 + 4 NoPE GQA</td><td><b><code>8.0</code></b> KiB/tok</td><td><code>93.7%</code> / <code>7.10</code></td><td><code>8.70%</code> (<code>5.19×</code>)</td><td><code>0.0376</code> → <b><code>0.0060</code></b></td><td><b><code>100.00%</code></b> vs <code>20.83%</code> · KIVI <b><code>100.00%</code></b></td></tr>
+<tr><td><code>M5</code> <b>Llama-3.2-3B</b> (<code>d4446454d8</code>)</td><td>GQA 3:1 + RoPE 500K</td><td><b><code>112.0</code></b> KiB/tok</td><td><code>53.8%</code> / <code>12.98</code></td><td><code>57.20%</code> (<code>6.76×</code>)</td><td><code>0.0138</code> → <b><code>0.0069</code></b></td><td><b><code>87.50%</code></b> vs <code>27.08%</code> · KIVI <b><code>93.75%</code></b></td></tr>
+<tr><td><code>M6</code> <b>Mistral-7B-v0.1</b> (<code>27d67f1b5f</code>)</td><td>7.24B GQA 4:1 + SWA 4096</td><td><b><code>128.0</code></b> KiB/tok</td><td><code>49.1%</code> / <code>14.52</code></td><td><code>34.67%</code> (<code>8.05×</code>)</td><td><code>0.0026</code> → <b><code>0.0017</code></b></td><td><b><code>91.67%</code></b> vs <code>27.08%</code> · KIVI <b><code>100.00%</code></b></td></tr>
+<tr><td><code>M7</code> <b>Phi-4-mini-instruct</b> (<code>cfbefacb99</code>)</td><td>GQA 3:1 + LongRoPE 128K</td><td><b><code>128.0</code></b> KiB/tok</td><td><code>44.0%</code> / <code>14.50</code></td><td><code>38.82%</code> (<code>3.67×</code>)</td><td><code>0.0201</code> → <b><code>0.0161</code></b></td><td><b><code>100.00%</code></b> vs <code>20.83%</code> · KIVI <b><code>100.00%</code></b></td></tr>
+<tr><td><code>M8</code> <b>Granite-4.0-H-Tiny</b> (<code>791e0d3d28</code>)</td><td>6.94B 36 Mamba-2 + 4 NoPE + 64-MoE</td><td><b><code>8.0</code></b> KiB/tok</td><td><code>46.7%</code> / <code>6.75</code></td><td><code>8.99%</code> (<code>2.43×</code>)</td><td><code>0.0062</code> → <b><code>0.0038</code></b></td><td><b><code>95.83%</code></b> vs <code>43.75%</code> · KIVI <b><code>95.83%</code></b></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
   <section id="section-credits" style="margin-top:36px">
     <h2>
       <span data-lang="ru">Кто это сделал, на чём и сколько стоило</span>
@@ -1337,30 +1582,32 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
         <div>
           <div data-lang="ru">
             <ul style="padding-left:20px;margin:0;font-size:14.8px;line-height:1.7">
-              <li><b>Идея, постановка задач и принцип <code>Science(Honesty) = Result</code>:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
-              <li><b>Инженерная реализация кода (<code>Rust + C11 + Python + JAX Pallas</code>) и стендов:</b> <b><code>Gemini 4 Carbon</code></b> (в среде Google Antigravity) + трёхэтапный внешний аудит Консилиума моделей. Фундамент базовой открытой архитектуры и предобученных весов <code>RWKV-7</code> — <b>Бо Пэн (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проект RWKV</b> (<code>Apache-2.0</code>).</li>
-              <li><b>Сроки от нуля до первого релиза:</b> первое сообщение — <b><code>23.11.2026</code> (<code>15:39</code>)</b>, первый публичный релиз <code>v1.0.0</code> — <b><code>15.12.2026</code></b> (<b><code>22 календарных дня</code> / <code>~528 часов</code></b>; релиз <code>v1.0.4</code> — <code>16.12.2026 UTC</code>).</li>
+              <li><b>Идеи, постановка задач, направление проекта:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
+              <li><b>Инженерная реализация кода (<code>Mojo + Rust + C11 + Python + JAX Pallas</code>) и стендов:</b> <b><code>Gemini 4 Carbon</code></b> (в среде Google Antigravity) + многоэтапный внешний аудит Консилиума моделей (<code>Qwen</code>, <code>DeepSeek</code>, <code>Meta AI (Muse Spark 1.3)</code>, <code>Claude Opus 5.5</code>, <code>Claude Sonnet 5</code>, <code>GPT-6.3 Astra</code>, <code>GPT-OSS-120B</code>, <code>GPT-5.4-Nano</code>, <code>Grok 4.7</code>, <code>Gemini 3.1 Flash-Lite</code>, <code>IBM Granite 4.0-H-Small</code>).</li>
+              <li><b>Базовая открытая архитектура и предобученные веса для проверки гипотез <code>RWKV-7</code>:</b> <b>Бо Пэн (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проект RWKV</b> (<code>Apache-2.0</code>) — до перехода на собственную обучаемую с нуля архитектуру <b><code>Arkon-Zero</code></b> (<code>0</code> чужих весов).</li>
+              <li><b>Сроки от нуля до первого релиза:</b> первое сообщение — <b><code>23.11.2026</code> (<code>15:39</code>)</b>, первый публичный релиз <code>v1.0.0</code> — <b><code>15.12.2026</code></b> (<b><code>22 календарных дня</code> / <code>~528 часов</code></b>; релиз <code>v1.0.5</code> — <code>2026-12-17 UTC</code>).</li>
             </ul>
           </div>
           <div data-lang="en">
             <ul style="padding-left:20px;margin:0;font-size:14.8px;line-height:1.7">
-              <li><b>Vision, Research Direction &amp; <code>Science(Honesty) = Result</code> Principle:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
-              <li><b>Systems Code Implementation (<code>Rust + C11 + Python + JAX Pallas</code>) &amp; Testbeds:</b> <b><code>Gemini 4 Carbon</code></b> (via Google Antigravity) + three-round external adversarial LLM audit. Base <code>RWKV-7</code> architecture &amp; pretrained weights by <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) &amp; the RWKV Project</b> (<code>Apache-2.0</code>).</li>
-              <li><b>Exact Timeline:</b> first project message on <b><code>2026-11-23</code> (<code>15:39</code>)</b> → initial public release <code>v1.0.0</code> on <b><code>2026-12-15</code></b> (<b><code>22 calendar days</code> / <code>~528 hours</code></b>; <code>v1.0.4</code> published <code>2026-12-16 UTC</code>).</li>
+              <li><b>Ideas, Problem Formulation &amp; Project Direction:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
+              <li><b>Engineering Implementation (<code>Mojo + Rust + C11 + Python + JAX Pallas</code>) &amp; Testbeds:</b> <b><code>Gemini 4 Carbon</code></b> (in Google Antigravity) + multi-stage external adversarial Consilium audit (<code>Qwen</code>, <code>DeepSeek</code>, <code>Meta AI (Muse Spark 1.3)</code>, <code>Claude Opus 5.5</code>, <code>Claude Sonnet 5</code>, <code>GPT-6.3 Astra</code>, <code>GPT-OSS-120B</code>, <code>GPT-5.4-Nano</code>, <code>Grok 4.7</code>, <code>Gemini 3.1 Flash-Lite</code>, <code>IBM Granite 4.0-H-Small</code>).</li>
+              <li><b>Open Base Architecture &amp; Pretrained Weights for Hypothesis Testing (<code>RWKV-7</code>):</b> <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) &amp; the RWKV Project</b> (<code>Apache-2.0</code>) — prior to transitioning to our own native from-scratch <b><code>Arkon-Zero</code></b> architecture (<code>0</code> foreign weights).</li>
+              <li><b>Timeline from Zero to Release:</b> first message on <b><code>2026-11-23</code> (<code>15:39</code>)</b> → initial public release <code>v1.0.0</code> on <b><code>2026-12-15</code></b> (<b><code>22 calendar days</code> / <code>~528 hours</code></b>; release <code>v1.0.5</code> — <code>2026-12-17 UTC</code>).</li>
             </ul>
           </div>
         </div>
         <div>
           <div data-lang="ru">
             <ul style="padding-left:20px;margin:0;font-size:14.8px;line-height:1.7">
-              <li><b>На каком железе сделано:</b> бюджетный ноутбук <b><code>TCL B220G</code> (<code>Qualcomm Snapdragon 7c</code>, 8-ядерный Kryo 468 <code>ARM64</code> [линейка <code>7c</code>] / <code>4 GB RAM</code> / <code>128 GB SSD</code></b>, меньше 4 ГБ свободного места на диске <code>C:</code> — без единого гигабайтного файла весов локально!) + облачные вычислительные среды <b><code>Google Colab</code></b> и <b><code>Kaggle</code></b> (<code>CPU</code>, <code>Tesla T4 GPU</code>, <code>TPU v5e</code>).</li>
-              <li><b>Сколько это стоило (все затраты):</b> <b><code>$350</code></b> за всё время — <b>100% суммы ушло исключительно на подписки <code>AI Pro</code> и <code>AI Ultra</code></b> (<code>$0</code> на аренду выделенных серверов, <code>$0</code> на платный хостинг или рекламу, <code>$0</code> внешних инвестиций).</li>
+              <li><b>На каком железе сделано:</b> бюджетный ноутбук <b><code>TCL B220G</code> (<code>Qualcomm Snapdragon 7c</code>, 8-ядерный <code>Kryo 468 ARM64</code> [линейка <code>7c</code>] / <code>4 GB RAM</code> / <code>128 GB SSD</code>)</b> + бесплатные облачные вычислительные среды <b><code>Google Colab</code></b> и <b><code>Kaggle</code></b> (<code>CPU</code>, <code>Tesla T4 GPU</code>, <code>TPU v5e</code>).</li>
+              <li><b>Сколько это стоило (все затраты):</b> <b><code>$350</code> за всё время</b> — <b><code>100%</code> суммы ушло исключительно на подписки <code>AI Pro</code> и <code>AI Ultra</code></b>, которые покупались для ускорения доработки проекта и его релиза <i>(всё можно было бы сделать и на бесплатных моделях, но это заняло бы больше времени)</i>. Полная экономия на всём: <b><code>$0</code></b> на аренду выделенных серверов, <b><code>$0</code></b> на платный хостинг или рекламу, <b><code>$0</code></b> внешних инвестиций — только собственные средства.</li>
             </ul>
           </div>
           <div data-lang="en">
             <ul style="padding-left:20px;margin:0;font-size:14.8px;line-height:1.7">
-              <li><b>Hardware &amp; Cloud Used:</b> built from an entry-level <b><code>TCL B220G</code> ARM laptop (<code>Qualcomm Snapdragon 7c</code> 8-core Kryo 468 <code>ARM64</code> / <code>4 GB RAM</code> / <code>128 GB SSD</code></b> with &lt; 4 GB free disk space — storing zero multi-GB weights locally) paired with <b><code>Google Colab</code></b> and <b><code>Kaggle</code></b> cloud runtimes (<code>CPU</code>, <code>Tesla T4 GPU</code>, <code>TPU v5e</code>).</li>
-              <li><b>Total Project Cost:</b> <b><code>$350</code></b> total — <b>100% spent on <code>AI Pro</code> and <code>AI Ultra</code> subscriptions</b> (<code>$0</code> dedicated GPU server rental, <code>$0</code> paid hosting or marketing, <code>$0</code> outside funding).</li>
+              <li><b>Hardware &amp; Free Cloud Used:</b> entry-level <b><code>TCL B220G</code> laptop (<code>Qualcomm Snapdragon 7c</code>, 8-core <code>Kryo 468 ARM64</code> [<code>7c</code> series] / <code>4 GB RAM</code> / <code>128 GB SSD</code>)</b> + free cloud compute tiers on <b><code>Google Colab</code></b> and <b><code>Kaggle</code></b> (<code>CPU</code>, <code>Tesla T4 GPU</code>, <code>TPU v5e</code>).</li>
+              <li><b>Total Project Cost (All Expenses):</b> <b><code>$350</code> all-in</b> — <b><code>100%</code> spent solely on <code>AI Pro</code> and <code>AI Ultra</code> subscriptions</b> purchased to accelerate iteration and release speed <i>(everything could also be built using free-tier models, taking longer)</i>. Zero-waste discipline: <b><code>$0</code></b> dedicated server rental, <b><code>$0</code></b> paid hosting or advertising, <b><code>$0</code></b> external venture funding — 100% self-funded.</li>
             </ul>
           </div>
         </div>
@@ -1369,7 +1616,7 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
   </section>
 
   <footer>
-    <div>Arkon (<code>Ark-On</code> · <code>a-rk-on</code>) v1.0.4 · <a href="https://a-rk-0n.github.io">Mirror (a-rk-0n.github.io)</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">Changelog</a> · Apache-2.0 · Upstream RWKV-7 © Bo Peng (BlinkDL) &amp; RWKV Project</div>
+    <div>Arkon (<code>Ark-On</code> · <code>a-rk-on</code>) v1.0.5 · <a href="https://a-rk-0n.github.io">Mirror (a-rk-0n.github.io)</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">Changelog</a> · Apache-2.0 · Upstream RWKV-7 © Bo Peng (BlinkDL) &amp; RWKV Project</div>
     <div>Zenodo Archive DOI: <a href="https://doi.org/10.5281/zenodo.25278207">10.5281/zenodo.25278207</a> (self-deposited software snapshot) · <a href="#both" onclick="setView('both');return false;">Show Both Views</a></div>
   </footer>
 </main>
@@ -1399,6 +1646,45 @@ function toggleTheme() {
   var nxt = (cur === 'dark') ? 'light' : 'dark';
   applyTheme(nxt);
   try { localStorage.setItem('arkon_theme', nxt); } catch(e) {}
+}
+
+
+function setProduct(p, updateHash) {
+  document.body.setAttribute('data-product', p);
+  var isArkon = (p === 'arkon' || p === 'all');
+  var isOmri = (p === 'omri' || p === 'all');
+  var ba = document.getElementById('prod-btn-arkon');
+  var bo = document.getElementById('prod-btn-omri');
+  if (ba) ba.classList.toggle('active', p === 'arkon' || p === 'all');
+  if (bo) bo.classList.toggle('active', p === 'omri' || p === 'all');
+  if (updateHash !== false && history.replaceState) {
+    history.replaceState(null, '', p === 'omri' ? '#omri' : (p === 'all' ? '#both' : '#arkon'));
+  }
+}
+
+function setOmriView(v, updateHash) {
+  var hEl = document.getElementById('omri-view-human');
+  var sEl = document.getElementById('omri-view-sci');
+  var bh = document.getElementById('tab-omri-human');
+  var bs = document.getElementById('tab-omri-sci');
+  if (hEl) hEl.style.display = (v === 'sci') ? 'none' : 'block';
+  if (sEl) sEl.style.display = (v === 'sci' || v === 'both') ? 'block' : 'none';
+  if (bh) bh.classList.toggle('active', v !== 'sci');
+  if (bs) bs.classList.toggle('active', v === 'sci' || v === 'both');
+  if (updateHash !== false && history.replaceState) {
+    history.replaceState(null, '', v === 'sci' ? '#omri-papers' : '#omri');
+  }
+}
+
+async function copyTextById(elId, btn) {
+  var el = document.getElementById(elId);
+  if (!el) return;
+  try {
+    await navigator.clipboard.writeText(el.textContent.trim());
+    var old = btn.innerHTML;
+    btn.textContent = '✓';
+    setTimeout(function() { btn.innerHTML = old; }, 1800);
+  } catch (e) {}
 }
 
 function setView(v, updateHash) {
@@ -1446,9 +1732,11 @@ async function copyCmd() {
   setLang(document.documentElement.lang === 'en' ? 'en' : 'ru', false);
   function syncHash() {
     var h = (location.hash || '').toLowerCase();
-    if (h === '#engineers' || h === '#ai' || h === '#spec') setView('ai', false);
-    else if (h === '#both') setView('both', false);
-    else if (h === '#humans' || h === '#human') setView('human', false);
+    if (h === '#omri-papers' || h === '#omri-spec' || h === '#omri-kv') { setProduct('omri', false); setOmriView('sci', false); }
+    else if (h === '#omri' || h === '#open-llm-mri') { setProduct('omri', false); setOmriView('human', false); }
+    else if (h === '#engineers' || h === '#ai' || h === '#spec') { setProduct('arkon', false); setView('ai', false); }
+    else if (h === '#both') { setProduct('all', false); setView('both', false); setOmriView('both', false); }
+    else if (h === '#arkon' || h === '#humans' || h === '#human') { setProduct('arkon', false); setView('human', false); }
   }
   syncHash();
   window.addEventListener('hashchange', syncHash);
