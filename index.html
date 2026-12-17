@@ -9,7 +9,7 @@
 <meta name="description" content="Arkon = Ark-On + a-rk-on — не AI, не SI и не AGI, а честная локальная статистическая рекуррентная система с фиксированной памятью (RWKV-7 7.2B для Ollama + целочисленный движок arkond Rust+C11 Q14.18 + собственная обучаемая с нуля архитектура Arkon-Zero).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://a-rk-on.github.io/">
-<meta property="og:title" content="Arkon (Ark-On) &amp; OMRI (Open LLM MRI) v1.0.5 — We Welcome, Love &amp; Grow Through Criticism">
+<meta property="og:title" content="Arkon (Ark-On) &amp; OMRI (Open LLM MRI) v1.0.6 — We Welcome, Love &amp; Grow Through Criticism">
 <meta property="og:description" content="Run RWKV-7 7.2B locally (`ollama run a-rk-on/arkon`). Constant 16.50 MiB FP16 state, zero-float C11 Q14.18 daemon `arkond` verified over 1,024 real tokens, N=30 post-hoc NIAH, and from-scratch Arkon-Zero Iso-FLOPs Knockout Duel (-42.1% PPL vs Transformer).">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='900' font-size='34'%3EA%3C/text%3E%3C/svg%3E">
@@ -35,7 +35,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "Arkon (Ark-On / a-rk-on)",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "codeRepository": "https://github.com/a-rk-on/arkon",
   "url": "https://a-rk-on.github.io",
@@ -466,6 +466,65 @@
 </nav>
 
 <main class="wrap">
+
+  <section class="box" id="zenodo-doi-ledger" style="margin:14px 0 18px">
+    <div data-lang="ru">
+      <h2 style="margin-top:0">Реестр постоянных <code>CERN Zenodo DOI</code> (<code>Concept DOI</code> vs <code>Version DOI</code>) и что есть что в <code>v1.0.6</code></h2>
+      <p class="note" style="margin:6px 0 10px">
+        <b>Статус научных работ:</b> обе статьи проекта (<code>OMRI</code> и <code>OMRI-KV</code>) — это <b>самодепонированные научные препринты в CERN Zenodo</b>, прошедшие 4 раунда автоматизированного LLM-аудита (Консилиум из 11 моделей) и проверку воспроизводимыми бинарными CI-гейтами (не проходили формальное рецензирование академического журнала или конференции; эмпирические таблицы препринтов зафиксированы кодом <code>v1.0.5</code> в <code>tools/repro_v1_0_5/</code>). <b><code>Concept DOI</code></b> никогда не меняется и всегда перенаправляет на самую свежую версию, а <b><code>Version / Preprint DOI</code></b> навсегда фиксирует конкретный архивный слепок.
+      </p>
+    </div>
+    <div data-lang="en">
+      <h2 style="margin-top:0">Official <code>CERN Zenodo DOI</code> Registry (<code>Concept DOI</code> vs <code>Pinned Version DOI</code>) &amp; What Is What in <code>v1.0.6</code></h2>
+      <p class="note" style="margin:6px 0 10px">
+        <b>Publication Status Disclosure:</b> Both papers (<code>OMRI</code> &amp; <code>OMRI-KV</code>) are <b>self-deposited scientific preprints on CERN Zenodo</b> that underwent 4 rounds of automated cross-LLM Consilium audit plus reproducible binary CI gate verification; they have <b>not</b> undergone academic journal or conference peer review (empirical tables in both preprints were generated with frozen <code>v1.0.5</code> scripts archived byte-for-byte in <code>tools/repro_v1_0_5/</code>). A <b><code>Concept DOI</code></b> always resolves to the latest release, whereas each <b><code>Version / Preprint DOI</code></b> pins an immutable archival snapshot.
+      </p>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th><span data-lang="ru">Компонент экосистемы</span><span data-lang="en">Ecosystem Artifact</span></th>
+            <th><span data-lang="ru">Что это такое (1 строкой)</span><span data-lang="en">What It Is (1-Line Summary)</span></th>
+            <th><code>Concept DOI</code> <span data-lang="ru">(всегда свежий)</span><span data-lang="en">(latest)</span></th>
+            <th><code>Version / Preprint DOI</code> <span data-lang="ru">(точный слепок)</span><span data-lang="en">(immutable)</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>1. <code>Arkon</code> (<code>Ark-On</code>)</b></td>
+            <td><span data-lang="ru">Локальный рекуррентный мотор без облака (<code>arkond</code> <code>x86_64 + ARM64</code>, <code>0</code> float) + модели с нуля <code>Arkon-Zero</code></span><span data-lang="en">Offline local recurrent engine (<code>arkond</code> <code>x86_64 + ARM64</code>, <code>0</code> float) + from-scratch <code>Arkon-Zero</code></span></td>
+            <td><a href="https://doi.org/10.5281/zenodo.25245857"><code>10.5281/zenodo.25245857</code></a></td>
+            <td><a href="https://doi.org/10.5281/zenodo.25320869"><code>10.5281/zenodo.25320869</code></a> (<code>v1.0.6</code>)</td>
+          </tr>
+          <tr>
+            <td><b>2. <code>OMRI</code> (<code>Open LLM MRI</code>)</b></td>
+            <td><span data-lang="ru">Модульный 2-в-1 МРТ-сканер слоёв и живого <code>KV</code>-кэша (<code>pip install omri==1.0.6</code>): <code>ModelSession</code>, патчи <code>b_K/γ</code>, Парето, <code>Split-Conformal</code>, <code>HTML/SVG</code> атлас</span><span data-lang="en">Modular 2-in-1 Layer &amp; Live KV-Cache MRI package (<code>pip install omri==1.0.6</code>): single-load <code>ModelSession</code>, <code>b_K/γ</code> patches, Pareto, <code>Split-Conformal</code>, offline <code>HTML/SVG</code> Atlas</span></td>
+            <td><a href="https://doi.org/10.5281/zenodo.25320884"><code>10.5281/zenodo.25320884</code></a></td>
+            <td><a href="https://doi.org/10.5281/zenodo.25320885"><code>10.5281/zenodo.25320885</code></a> (<code>v1.0.6</code>)</td>
+          </tr>
+          <tr>
+            <td><b>3. Preprint #1 (<code>OMRI</code>)</b></td>
+            <td><span data-lang="ru">Уровни <code>1–5</code>: послойная анатомия 10 моделей + 72-прогонная факторизация (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_Paper1_Layer_MRI.md"><code>OMRI_Paper1_Layer_MRI.md</code></a> · PDF · LaTeX)</span><span data-lang="en">Levels <code>1–5</code>: 10-vendor layer anatomy + 72-run factorization (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_Paper1_Layer_MRI.md"><code>OMRI_Paper1_Layer_MRI.md</code></a> · PDF · LaTeX)</span></td>
+            <td>—</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25321036"><code>10.5281/zenodo.25321036</code></a></td>
+          </tr>
+          <tr>
+            <td><b>4. Preprint #2 (<code>OMRI-KV</code>)</b></td>
+            <td><span data-lang="ru">Уровни <code>KV-0..KV-3</code>: живая томография <code>past_key_values</code> на 8 моделях + 3 840 тестов McNemar (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md"><code>OMRI_KV_Paper2_Live_Cache_MRI.md</code></a> · PDF · LaTeX)</span><span data-lang="en">Levels <code>KV-0..KV-3</code>: 8-vendor live <code>past_key_values</code> tomography + 3,840 paired McNemar trials (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md"><code>OMRI_KV_Paper2_Live_Cache_MRI.md</code></a> · PDF · LaTeX)</span></td>
+            <td>—</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25321394"><code>10.5281/zenodo.25321394</code></a></td>
+          </tr>
+          <tr>
+            <td><b>5. <code>v1.0.6</code> CI Gates</b></td>
+            <td><span data-lang="ru">Закрыты все 43 замечания Консилиума к коду <code>OMRI</code>; все 5 бинарных гейтов воспроизводимости (<code>0</code> drift, <code>0</code> leakage, <code>!DEGENERATE</code>, <code>B=32==B=1</code>, <code>RFC-8259</code>) пройдены на <code>Tesla T4</code></span><span data-lang="en">Closed all 43 Consilium code findings in <code>OMRI</code>; all 5 binary reproducibility CI gates (<code>0</code> drift, <code>0</code> leakage, <code>!DEGENERATE</code>, <code>B=32==B=1</code>, <code>RFC-8259</code>) verified on <code>Tesla T4</code></span></td>
+            <td colspan="2"><code>5/5 Architectures PASS on Tesla T4</code> (<a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/results/omri_v1_0_6_t4_verification_report.json"><code>omri_v1_0_6_t4_verification_report.json</code></a>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <div id="product-arkon">
   <!-- ======================== FIRST-SCREEN HERO ======================== -->
   <section class="hero">
@@ -557,7 +616,7 @@
     <div class="links-row">
       <a class="btn-link primary" href="https://ollama.com/a-rk-on/arkon">Ollama (a-rk-on/arkon)</a>
       <a class="btn-link" href="https://github.com/a-rk-on/arkon">GitHub (Source &amp; CI)</a>
-      <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">📜 Changelog (v1.0.5)</a>
+      <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">📜 Changelog (v1.0.6)</a>
       <a class="btn-link" href="#engineers" onclick="setView('ai')">⚙️ Техпаспорт / Engineer Spec</a>
       <a class="btn-link" href="https://huggingface.co/a-rk-on/arkon">Hugging Face</a>
       <a class="btn-link" href="https://crates.io/crates/arkond">crates.io</a>
@@ -865,8 +924,8 @@ def add_item(item, bucket=None):
       </div>
       <div class="box">
         <div class="benefit-num">6</div>
-        <div data-lang="ru"><h3>Открытый код, CI и история релизов</h3><p>Все исходники, скрипты замеров, сырые JSON-логи, <code>SHA-256</code>, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">история v1.0.0 → v1.0.5</a> и отрицательные результаты открыты.</p></div>
-        <div data-lang="en"><h3>Open Code, CI &amp; Version History</h3><p>Source code, benchmark scripts, raw JSON outputs, <code>SHA-256</code> manifests, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">v1.0.0 → v1.0.5 changelog</a>, and negative experiments are public.</p></div>
+        <div data-lang="ru"><h3>Открытый код, CI и история релизов</h3><p>Все исходники, скрипты замеров, сырые JSON-логи, <code>SHA-256</code>, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">история v1.0.0 → v1.0.6</a> и отрицательные результаты открыты.</p></div>
+        <div data-lang="en"><h3>Open Code, CI &amp; Version History</h3><p>Source code, benchmark scripts, raw JSON outputs, <code>SHA-256</code> manifests, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">v1.0.0 → v1.0.6 changelog</a>, and negative experiments are public.</p></div>
       </div>
     </div>
 
@@ -903,8 +962,8 @@ def add_item(item, bucket=None):
   <!-- ======================================================================== -->
   <section id="section-ai">
     <h2 id="engineers">
-      <span data-lang="ru">Технический паспорт для инженеров и LLM-аудиторов (<code>v1.0.5</code>)</span>
-      <span data-lang="en">Technical Specification for Engineers &amp; LLM Auditors (<code>v1.0.5</code>)</span>
+      <span data-lang="ru">Технический паспорт для инженеров и LLM-аудиторов (<code>v1.0.6</code>)</span>
+      <span data-lang="en">Technical Specification for Engineers &amp; LLM Auditors (<code>v1.0.6</code>)</span>
     </h2>
 
     <div class="box box-strong" style="margin-bottom:18px">
@@ -970,7 +1029,7 @@ def add_item(item, bucket=None):
       </table>
     </div>
 
-    <h2>A.0. End-to-End Full 32-Layer <code>RWKV7-G1n-7.2B</code> (<code>7,199,932,416</code> Params) on Compiled Zero-Float C11 <code>arkond</code> (<code>v1.0.5</code>)</h2>
+    <h2>A.0. End-to-End Full 32-Layer <code>RWKV7-G1n-7.2B</code> (<code>7,199,932,416</code> Params) on Compiled Zero-Float C11 <code>arkond</code> (<code>v1.0.6</code>)</h2>
     <p class="note">
       Executed across <b>all 32 layers</b> of official <code>BlinkDL/rwkv7-g1</code> (<code>rwkv7-g1n-7.2b-20261212-ctx65536.pth</code>, <code>L=32, D=4096, H=64, D_head=64, FFN=16384</code>) using layer-major 16-token tiling + 128B cache-line-aligned POSIX <code>pthread</code> column-striping (<code>&lt; 75 MiB</code> heap + state RAM; hosted checkpoint: <a href="https://huggingface.co/a-rk-on/arkon/blob/main/rwkv7_g1n_7b2_q1418.arkhal"><code>rwkv7_g1n_7b2_q1418.arkhal</code></a>, <code>6.6 GiB</code>, <code>SHA-256: eb1b3c3602f7a9be1c…</code>; CLI runner: <a href="https://github.com/a-rk-on/arkon/blob/main/tools/run_arkond_chat.py"><code>tools/run_arkond_chat.py</code></a>):<br>
       • <b>32-Layer <code>268,435,456</code>-Bit State &amp; Output Determinism (Odd Length <code>T = 33</code>):</b> <b><code>0</code> differing state bits</b> and <b><code>0</code> differing output bits</b> across <code>ARKON_THREADS=1 skip=0</code>, <code>ARKON_THREADS=1 skip=1</code>, and multi-thread <code>pthread</code> execution (<code>SHA-256: 21ad496381789009d8d9…</code>; <code>0</code> FP opcodes in <code>objdump -d hal_q14_18.o</code>).<br>
@@ -1111,7 +1170,7 @@ print(square</code></td></tr>
     <p class="note">
       <b>Compiled C11 <code>Q14.18</code> QAT Parity (<code>1,024</code> tokens):</b> <b><code>1021/1024 (99.71%)</code></b> Top-1 vs. <code>FP32</code> (CI <code>[99.14%, 99.9%]</code>, logit cos <code>0.999994</code>, <code>0.000%</code> <code>cap250</code> hits).
       <b>Honest early-pretraining boundaries (<code>5.53M</code> tokens @ <code>seq_len=256</code>):</b> out-of-length <code>2,048</code>-token 6-digit exact passkey = <code>0/60</code> across all 3 arms; initial uncalibrated <code>origin_gate=+1.0</code> flood cosine = <code>0.2339</code> vs. <code>0.3270</code>.
-      <b>Live Flagship <code>Arkon-Zero-3.0B-A1.1B</code> Pretraining:</b> <code>3,000,608,260</code> total params (<code>1,087,999,492</code> active non-emb, <code>.arkdb = 10.0312 MiB BF16</code>, Step-0 Genesis <code>e31dc876886e49e705…</code>), Session-1 CE dropped <code>~16.22 → 7.8505</code> (<code>code_py</code>) / <code>7.9321</code> (<code>math</code>) at Step <code>159</code>; staged open corpus pool = <code>568,818,656</code> tokens (<code>325,632</code> tokens trained in Session-1 Genesis; unclamped Step-0 PPL <code>10.44M–12.32M</code>; Marathon Session #2 actively running).<br><b>Full Public Reproducibility Package (<code>v1.0.5</code>):</b> <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/verify_arkon_zero_duel_checkpoint.py"><code>benchmarks/verify_arkon_zero_duel_checkpoint.py</code></a> (<code>&lt; 20 s</code> checkpoint verifier), <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/reproduce_arkon_zero_3way_duel.py"><code>benchmarks/reproduce_arkon_zero_3way_duel.py</code></a> (standalone 3-way training, symmetric <code>AdamW lr=6e-4, wd=0.1, seed=20261215</code>), trained weights <a href="https://huggingface.co/a-rk-on/arkon/blob/main/arkon_zero_duel_native_weights.pt"><code>arkon_zero_duel_native_weights.pt</code></a> (<code>285.06 MiB</code>, <code>SHA-256: 6c226f53d59b3f5c…</code>), 568.8M-token open shards <a href="https://huggingface.co/a-rk-on/arkon/tree/main/duel_shards_v1"><code>duel_shards_v1/</code></a>, and plain-math module glossary <a href="https://github.com/a-rk-on/arkon/blob/main/docs/module_map.md"><code>docs/module_map.md</code></a>. <i>(Pilot-scale scope: <code>5.53M</code> tokens = <code>0.227</code> tok/active-non-emb-param | <code>0.134</code> tok/total-sparse-MoE-non-emb-param; <code>Mean PPL = exp(mean(CE_i))</code>; classic Wilson 95% CI.)</i>
+      <b>Live Flagship <code>Arkon-Zero-3.0B-A1.1B</code> Pretraining:</b> <code>3,000,608,260</code> total params (<code>1,087,999,492</code> active non-emb, <code>.arkdb = 10.0312 MiB BF16</code>, Step-0 Genesis <code>e31dc876886e49e705…</code>), Session-1 CE dropped <code>~16.22 → 7.8505</code> (<code>code_py</code>) / <code>7.9321</code> (<code>math</code>) at Step <code>159</code>; staged open corpus pool = <code>568,818,656</code> tokens (<code>325,632</code> tokens trained in Session-1 Genesis; unclamped Step-0 PPL <code>10.44M–12.32M</code>; Marathon Session #2 actively running).<br><b>Full Public Reproducibility Package (<code>v1.0.6</code>):</b> <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/verify_arkon_zero_duel_checkpoint.py"><code>benchmarks/verify_arkon_zero_duel_checkpoint.py</code></a> (<code>&lt; 20 s</code> checkpoint verifier), <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/reproduce_arkon_zero_3way_duel.py"><code>benchmarks/reproduce_arkon_zero_3way_duel.py</code></a> (standalone 3-way training, symmetric <code>AdamW lr=6e-4, wd=0.1, seed=20261215</code>), trained weights <a href="https://huggingface.co/a-rk-on/arkon/blob/main/arkon_zero_duel_native_weights.pt"><code>arkon_zero_duel_native_weights.pt</code></a> (<code>285.06 MiB</code>, <code>SHA-256: 6c226f53d59b3f5c…</code>), 568.8M-token open shards <a href="https://huggingface.co/a-rk-on/arkon/tree/main/duel_shards_v1"><code>duel_shards_v1/</code></a>, and plain-math module glossary <a href="https://github.com/a-rk-on/arkon/blob/main/docs/module_map.md"><code>docs/module_map.md</code></a>. <i>(Pilot-scale scope: <code>5.53M</code> tokens = <code>0.227</code> tok/active-non-emb-param | <code>0.134</code> tok/total-sparse-MoE-non-emb-param; <code>Mean PPL = exp(mean(CE_i))</code>; classic Wilson 95% CI.)</i>
     </p>
 
     <h2>B. Memory Accounting Equations &amp; Architecture Comparison</h2>
@@ -1122,7 +1181,7 @@ print(square</code></td></tr>
             <th>Engineering Axis</th>
             <th>GQA Transformer (<code>Llama-3.1-8B</code> / <code>Qwen2.5-7B</code>)</th>
             <th>Hybrid <code>SSM + Attention</code> (<code>Jamba</code> / <code>Zamba2</code>)</th>
-            <th><code>RWKV-7 (7.2B)</code> + <code>Arkon</code> Toolkit (<code>v1.0.5</code>)</th>
+            <th><code>RWKV-7 (7.2B)</code> + <code>Arkon</code> Toolkit (<code>v1.0.6</code>)</th>
           </tr>
         </thead>
         <tbody>
@@ -1322,7 +1381,7 @@ print(square</code></td></tr>
       </table>
     </div>
 
-    <h2>E. Release Artifacts (<a href="https://github.com/a-rk-on/arkon/blob/main/release-manifest.json"><code>release-manifest.json</code></a>) &amp; Full 64-Hex <code>SHA-256</code> (<code>v1.0.5</code>)</h2>
+    <h2>E. Release Artifacts (<a href="https://github.com/a-rk-on/arkon/blob/main/release-manifest.json"><code>release-manifest.json</code></a>) &amp; Full 64-Hex <code>SHA-256</code> (<code>v1.0.6</code>)</h2>
     <div class="table-scroll">
       <table>
         <thead>
@@ -1345,7 +1404,7 @@ print(square</code></td></tr>
             <td><code>arkond-linux-x86_64</code></td>
             <td>Standalone zero-crate portable <code>Rust + C11 Q14.18</code> binary (<code>0</code> FP instructions in <code>objdump -d</code>, <code>x86_64 == ARM64</code> CI verified)</td>
             <td><code>613.3 KiB</code></td>
-            <td><code>2ebdc801cdc36eb6e3c3725bca28be241f517dc59ac61a97c762bdeb55f43668</code></td>
+            <td><code>9f787ef6e62f5e3c79ecba3341412d1c3109743ca62962b1d85c8f7cdd241b23</code></td>
           </tr>
           <tr>
             <td><code>arkon_aux_modules_v1_0_1.tar.gz</code></td>
@@ -1362,9 +1421,9 @@ print(square</code></td></tr>
     </div>
 
     <pre># 1. Pinned CPU-only verification (&lt; 10 s, portable x86_64 &amp; ARM64, Python 3.10–3.12)
-cargo install arkond --version '=1.0.5' &amp;&amp; arkond --self-test
-git clone --branch v1.0.5 --depth 1 https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
-python -m pip install "arkond==1.0.5"
+cargo install arkond --version '=1.0.6' &amp;&amp; arkond --self-test
+git clone --branch v1.0.6 --depth 1 https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
+python -m pip install "arkond==1.0.6"
 python benchmarks/run_all.py
 
 # 2. Self-Verifying 12-Layer Real RWKV7-G1d-0.1B on Zero-Float C11 arkond (0-bit diff + FP32 parity)
@@ -1387,8 +1446,8 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
   <div id="product-omri">
     <section class="hero">
       <div class="eyebrow">
-        <span data-lang="ru">OMRI (Open LLM MRI) v1.0.5 · Открытый МРТ-сканер нейросетей и KV-кэша · 2 рецензированные статьи · Apache-2.0</span>
-        <span data-lang="en">OMRI (Open LLM MRI) v1.0.5 · Open-Source Layer &amp; Live KV-Cache MRI Scanner · 2 Peer-Reviewed Papers · Apache-2.0</span>
+        <span data-lang="ru">OMRI (Open LLM MRI) v1.0.6 · Открытый МРТ-сканер нейросетей и KV-кэша · 2 препринта в CERN Zenodo (аудит Консилиума 11 LLM) · Apache-2.0</span>
+        <span data-lang="en">OMRI (Open LLM MRI) v1.0.6 · Open-Source Layer &amp; Live KV-Cache MRI Scanner · 2 CERN Zenodo Preprints (11-LLM Consilium Audited) · Apache-2.0</span>
       </div>
 
       <div data-lang="ru">
@@ -1408,7 +1467,7 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
         <div data-lang="ru"><strong>Установка и запуск 2-в-1 сканера (<code>OMRI + OMRI-KV</code>) одной командой:</strong></div>
         <div data-lang="en"><strong>Install &amp; Run the Unified 2-in-1 Scanner (<code>OMRI + OMRI-KV</code>) in One Command:</strong></div>
         <div class="cmd-box">
-          <code id="omri-cmd">pip install omri==1.0.5 &amp;&amp; omri --arch hf --model Qwen/Qwen2.5-3B --out mri.json</code>
+          <code id="omri-cmd">pip install omri==1.0.6 &amp;&amp; omri --model Qwen/Qwen2.5-3B --rate-distortion --verify-slim-recipe --out mri.json --out-html atlas.html</code>
           <button class="copy-btn" onclick="copyTextById('omri-cmd', this)">
             <span data-lang="ru">Скопировать</span>
             <span data-lang="en">Copy</span>
@@ -1441,6 +1500,42 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
 
     <!-- OMRI HUMAN VIEW -->
     <div id="omri-view-human">
+
+      <div class="box box-strong" style="margin:0 0 18px">
+        <div data-lang="ru">
+          <h2 style="margin-top:0">🔬 Что такое <code>OMRI</code> простыми словами («Мотор» vs «МРТ-сканер»)</h2>
+          <p>
+            <b><code>OMRI</code> (<code>Open LLM MRI</code> — Открытый МРТ для больших языковых моделей)</b> — это не отдельная программа для общения в чате, а <b>диагностический «сканер» или «рентген» для нейросетей</b>.
+            Если <b><code>Arkon</code></b> — это <b>«мотор»</b>, который запускает модель локально на вашем устройстве, то <b><code>OMRI</code></b> — это <b>медицинский томограф и микроскоп</b>, который позволяет заглянуть внутрь любого чужого или своего мотора (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba-2</code>, <code>RWKV-7</code>) и по байтам увидеть, как именно он работает.
+          </p>
+          <p><b>Что именно видит <code>OMRI v1.0.6</code> «под капотом» нейросети:</b></p>
+          <ul>
+            <li><b>Как модель хранит информацию:</b> честный побайтовый учёт весов и «спектральные ранги» матриц на каждом этаже.</li>
+            <li><b>Насколько далеко в прошлое она реально помнит:</b> измерение истинного горизонта памяти (<code>K_KL(Δ)</code> и целевого ядра <code>K_task(Δ | q)</code>) на разных расстояниях между словами.</li>
+            <li><b>Как созревает ответ этаж за этажом:</b> отслеживание траектории предсказаний и точки переключения смысла между языками (<code>RU / ZH / DE / EN</code>).</li>
+            <li><b>Какие части модели действительно важны, а какие — балласт:</b> причинностные «нокауты» слоёв и проверка эффекта самовосстановления конвейера (<code>Hydra</code>).</li>
+            <li><b>Живая томография <code>KV</code>-кэша и ремонт сжатия:</b> сколько гигабайт видеопамяти тратится на «стояночный тормоз» первого токена и «зомби-память», плюс автоматический выпуск бесплатных математических патчей сжатия (<code>--emit-kivi-config</code>), Парето-оптимального расписания памяти (<code>--rate-distortion</code>) со строгой гарантией точности (<code>Split-Conformal</code>) и автономного визуального <code>HTML/SVG</code> атласа (<code>--out-html</code>).</li>
+          </ul>
+          <p style="margin-bottom:0"><b>Зачем это нужно на практике:</b> <b>(1)</b> превращает «чёрные ящики» в проверяемую физику без веры рекламным лозунгам; <b>(2)</b> позволяет безопасно сжимать и ускорять модели под обычные видеокарты и ноутбуки без тихой потери памяти (детектор «тихой лоботомии» <code>--mode diff</code>); <b>(3)</b> полностью открыт (<code>Apache-2.0</code>) для каждого исследователя одной командой: <code>pip install omri==1.0.6</code> и <code>cargo install omri</code>.</p>
+        </div>
+        <div data-lang="en">
+          <h2 style="margin-top:0">🔬 What Is <code>OMRI</code> in Plain Words (“The Engine” vs “The MRI Scanner”)</h2>
+          <p>
+            <b><code>OMRI</code> (<code>Open LLM MRI</code>)</b> is not a chatbot — it is an <b>open-source diagnostic MRI scanner and microscope for neural networks</b>.
+            If <b><code>Arkon</code></b> is the <b>engine</b> that runs a model locally on your machine, <b><code>OMRI</code></b> is the <b>diagnostic tomograph</b> that looks inside any open-weight engine (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba-2</code>, <code>RWKV-7</code>) to measure byte-by-byte how it actually works.
+          </p>
+          <p><b>What <code>OMRI v1.0.6</code> Sees Under the Hood:</b></p>
+          <ul>
+            <li><b>How knowledge is stored:</b> exact byte ledgers and 3-stage <code>FP64</code> spectral ranks across every layer.</li>
+            <li><b>How far back the model truly remembers:</b> causal memory horizon <code>K_KL(Δ)</code> and non-ceiling task-conditioned retrieval kernel <code>K_task(Δ | q)</code> above measured noise floor.</li>
+            <li><b>How answers form floor by floor:</b> cross-validated Tuned Lens trajectories and 4-language concept pivot gaps.</li>
+            <li><b>Which layers truly matter:</b> counterfactual layer knockouts, <code>Hydra</code> self-repair ratios, and Sparse MoE router specialization.</li>
+            <li><b>Live <code>KV-Cache</code> tomography &amp; deployable repairs:</b> attention-sink tax, 32-step zombie VRAM, zero-cost <code>b_K / γ</code> quantization patches (<code>--emit-kivi-config</code>), Lagrangian Pareto memory allocation (<code>--rate-distortion</code>) certified via distribution-free <code>Split-Conformal</code> bounds (<code>--verify-slim-recipe</code>), silent long-context lobotomy detection (<code>--mode diff</code>), and zero-CDN offline <code>HTML5/SVG</code> atlases (<code>--out-html</code>).</li>
+          </ul>
+          <p style="margin-bottom:0"><b>Why It Matters:</b> <b>(1)</b> turns opaque black boxes into auditable mechanics; <b>(2)</b> compresses models onto consumer hardware with mathematical safety certificates; <b>(3)</b> 100% open-source (<code>Apache-2.0</code>): <code>pip install omri==1.0.6</code> &amp; <code>cargo install omri</code>.</p>
+        </div>
+      </div>
+
       <h2><span data-lang="ru">Шесть главных открытий <code>OMRI</code> и <code>OMRI-KV</code> простыми словами</span><span data-lang="en">Six Core Discoveries of <code>OMRI</code> &amp; <code>OMRI-KV</code> in Plain Language</span></h2>
       <div class="grid-2">
         <div class="box box-strong">
@@ -1585,7 +1680,7 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
               <li><b>Идеи, постановка задач, направление проекта:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
               <li><b>Инженерная реализация кода (<code>Mojo + Rust + C11 + Python + JAX Pallas</code>) и стендов:</b> <b><code>Gemini 4 Carbon</code></b> (в среде Google Antigravity) + многоэтапный внешний аудит Консилиума моделей (<code>Qwen</code>, <code>DeepSeek</code>, <code>Meta AI (Muse Spark 1.3)</code>, <code>Claude Opus 5.5</code>, <code>Claude Sonnet 5</code>, <code>GPT-6.3 Astra</code>, <code>GPT-OSS-120B</code>, <code>GPT-5.4-Nano</code>, <code>Grok 4.7</code>, <code>Gemini 3.1 Flash-Lite</code>, <code>IBM Granite 4.0-H-Small</code>).</li>
               <li><b>Базовая открытая архитектура и предобученные веса для проверки гипотез <code>RWKV-7</code>:</b> <b>Бо Пэн (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проект RWKV</b> (<code>Apache-2.0</code>) — до перехода на собственную обучаемую с нуля архитектуру <b><code>Arkon-Zero</code></b> (<code>0</code> чужих весов).</li>
-              <li><b>Сроки от нуля до первого релиза:</b> первое сообщение — <b><code>23.11.2026</code> (<code>15:39</code>)</b>, первый публичный релиз <code>v1.0.0</code> — <b><code>15.12.2026</code></b> (<b><code>22 календарных дня</code> / <code>~528 часов</code></b>; релиз <code>v1.0.5</code> — <code>2026-12-17 UTC</code>).</li>
+              <li><b>Сроки от нуля до первого релиза:</b> первое сообщение — <b><code>23.11.2026</code> (<code>15:39</code>)</b>, первый публичный релиз <code>v1.0.0</code> — <b><code>15.12.2026</code></b> (<b><code>22 календарных дня</code> / <code>~528 часов</code></b>; релиз <code>v1.0.5</code> — <code>17.12.2026 UTC</code>).</li>
             </ul>
           </div>
           <div data-lang="en">
@@ -1601,13 +1696,13 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
           <div data-lang="ru">
             <ul style="padding-left:20px;margin:0;font-size:14.8px;line-height:1.7">
               <li><b>На каком железе сделано:</b> бюджетный ноутбук <b><code>TCL B220G</code> (<code>Qualcomm Snapdragon 7c</code>, 8-ядерный <code>Kryo 468 ARM64</code> [линейка <code>7c</code>] / <code>4 GB RAM</code> / <code>128 GB SSD</code>)</b> + бесплатные облачные вычислительные среды <b><code>Google Colab</code></b> и <b><code>Kaggle</code></b> (<code>CPU</code>, <code>Tesla T4 GPU</code>, <code>TPU v5e</code>).</li>
-              <li><b>Сколько это стоило (все затраты):</b> <b><code>$350</code> за всё время</b> — <b><code>100%</code> суммы ушло исключительно на подписки <code>AI Pro</code> и <code>AI Ultra</code></b>, которые покупались для ускорения доработки проекта и его релиза <i>(всё можно было бы сделать и на бесплатных моделях, но это заняло бы больше времени)</i>. Полная экономия на всём: <b><code>$0</code></b> на аренду выделенных серверов, <b><code>$0</code></b> на платный хостинг или рекламу, <b><code>$0</code></b> внешних инвестиций — только собственные средства.</li>
+              <li><b>Сколько это стоило (все затраты):</b> <b><code>$350</code> за всё время</b> — <b><code>100%</code> суммы ушло исключительно на подписки <code>AI Pro</code> и <code>AI Ultra</code></b>, которые покупались на финальной стадии проекта для ускорения доработки проекта и его релиза <i>(всё можно было бы сделать и на бесплатных моделях, но это заняло бы больше времени)</i>. Полная экономия на всём: <b><code>$0</code></b> на аренду выделенных серверов, <b><code>$0</code></b> на платный хостинг или рекламу, <b><code>$0</code></b> внешних инвестиций — только собственные средства.</li>
             </ul>
           </div>
           <div data-lang="en">
             <ul style="padding-left:20px;margin:0;font-size:14.8px;line-height:1.7">
               <li><b>Hardware &amp; Free Cloud Used:</b> entry-level <b><code>TCL B220G</code> laptop (<code>Qualcomm Snapdragon 7c</code>, 8-core <code>Kryo 468 ARM64</code> [<code>7c</code> series] / <code>4 GB RAM</code> / <code>128 GB SSD</code>)</b> + free cloud compute tiers on <b><code>Google Colab</code></b> and <b><code>Kaggle</code></b> (<code>CPU</code>, <code>Tesla T4 GPU</code>, <code>TPU v5e</code>).</li>
-              <li><b>Total Project Cost (All Expenses):</b> <b><code>$350</code> all-in</b> — <b><code>100%</code> spent solely on <code>AI Pro</code> and <code>AI Ultra</code> subscriptions</b> purchased to accelerate iteration and release speed <i>(everything could also be built using free-tier models, taking longer)</i>. Zero-waste discipline: <b><code>$0</code></b> dedicated server rental, <b><code>$0</code></b> paid hosting or advertising, <b><code>$0</code></b> external venture funding — 100% self-funded.</li>
+              <li><b>Total Project Cost (All Expenses):</b> <b><code>$350</code> all-in</b> — <b><code>100%</code> spent solely on <code>AI Pro</code> and <code>AI Ultra</code> subscriptions</b> purchased during the final stage of the project to accelerate final polishing and release <i>(everything could also be built using free-tier models, taking longer)</i>. Zero-waste discipline: <b><code>$0</code></b> dedicated server rental, <b><code>$0</code></b> paid hosting or advertising, <b><code>$0</code></b> external venture funding — 100% self-funded.</li>
             </ul>
           </div>
         </div>
@@ -1616,7 +1711,7 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
   </section>
 
   <footer>
-    <div>Arkon (<code>Ark-On</code> · <code>a-rk-on</code>) v1.0.5 · <a href="https://a-rk-0n.github.io">Mirror (a-rk-0n.github.io)</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">Changelog</a> · Apache-2.0 · Upstream RWKV-7 © Bo Peng (BlinkDL) &amp; RWKV Project</div>
+    <div>Arkon (<code>Ark-On</code> · <code>a-rk-on</code>) v1.0.6 · <a href="https://a-rk-0n.github.io">Mirror (a-rk-0n.github.io)</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">Changelog</a> · Apache-2.0 · Upstream RWKV-7 © Bo Peng (BlinkDL) &amp; RWKV Project</div>
     <div>Zenodo Archive DOI: <a href="https://doi.org/10.5281/zenodo.25320869">10.5281/zenodo.25320869</a> (self-deposited software snapshot) · <a href="#both" onclick="setView('both');return false;">Show Both Views</a></div>
   </footer>
 </main>
