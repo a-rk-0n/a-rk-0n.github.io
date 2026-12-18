@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" id="meta-theme-color">
-<title>Arkon = Ark-On + a-rk-on — Не AI, не SI и не AGI, а честная локальная статистическая рекуррентная система</title>
+<title>Arkon = Ark-On + a-rk-on (v1.0.7) — Science ≈ Result(Criticism) | Honesty, Reproducibility, Openness</title>
 <meta name="description" content="Arkon = Ark-On + a-rk-on — не AI, не SI и не AGI, а честная локальная статистическая рекуррентная система с фиксированной памятью (RWKV-7 7.2B для Ollama + целочисленный движок arkond Rust+C11 Q14.18 + собственная обучаемая с нуля архитектура Arkon-Zero).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://a-rk-on.github.io/">
-<meta property="og:title" content="Arkon (Ark-On) &amp; OMRI (Open LLM MRI) v1.0.6 — We Welcome, Love &amp; Grow Through Criticism">
+<meta property="og:title" content="Arkon v1.0.7 &amp; OMRI (Open LLM MRI) — Science ≈ Result(Criticism) | Honesty, Reproducibility, Openness">
 <meta property="og:description" content="Run RWKV-7 7.2B locally (`ollama run a-rk-on/arkon`). Constant 16.50 MiB FP16 state, zero-float C11 Q14.18 daemon `arkond` verified over 1,024 real tokens, N=30 post-hoc NIAH, and from-scratch Arkon-Zero Iso-FLOPs Knockout Duel (-42.1% PPL vs Transformer).">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='900' font-size='34'%3EA%3C/text%3E%3C/svg%3E">
@@ -35,7 +35,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "Arkon (Ark-On / a-rk-on)",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "codeRepository": "https://github.com/a-rk-on/arkon",
   "url": "https://a-rk-on.github.io",
@@ -52,7 +52,7 @@
     "codeRepository": "https://github.com/BlinkDL/RWKV-LM",
     "url": "https://arxiv.org/abs/2503.14456"
   },
-  "description": "Open-source local distribution of RWKV-7 7.2B (`4.27 GiB` Q4_K_M GGUF for Ollama, 16.50 MiB FP16 logical state), zero-float Rust+C11 Q14.18 daemon `arkond` (`613.3 KiB`) verified across 1,024 real tokens, ROSA-256 suffix automaton, JAX Pallas TPU kernels, and native from-scratch `Arkon-Zero` architecture (`-42.1%` held-out PPL vs Transformer under Iso-FLOPs)."
+  "description": "Open-source local distribution of RWKV-7 7.2B (`4.27 GiB` Q4_K_M GGUF for Ollama, 16.50 MiB FP16 logical state), zero-float Rust+C11 Q14.18 daemon `arkond` (`635.87 KiB`) verified across 1,024 real tokens, ROSA-256 suffix automaton, JAX Pallas TPU kernels, and native from-scratch `Arkon-Zero` architecture (`-42.1%` held-out PPL vs Transformer under Iso-FLOPs)."
 }
 </script>
 <style>
@@ -435,7 +435,7 @@
         <span class="brand-op">+</span>
         <span class="logo">a-rk-on</span>
       </div>
-      <div class="brand-honest"><span data-lang="ru"><b>Мы принимаем критику · Мы любим критику · Мы растём на критике</b> (<code>Science(Honesty) = Result</code>)</span><span data-lang="en"><b>We welcome criticism · We love criticism · We grow through criticism</b> (<code>Science(Honesty) = Result</code>)</span></div>
+      <div class="brand-honest"><code><b>Science ≈ Result(Criticism) | Honesty, Reproducibility, Openness</b></code></div>
     </div>
     <div class="controls">
       <button class="btn-toggle" id="btn-theme" onclick="toggleTheme()" aria-label="Toggle Light/Dark Theme">
@@ -456,7 +456,7 @@
   <div class="product-bar" role="tablist">
     <button class="prod-btn active" id="prod-btn-arkon" onclick="setProduct('arkon')">
       <span class="p-title"><span data-lang="ru">1. Arkon (<code>Ark-On</code> · Ковчег &amp; <code>Arkon-Zero</code>)</span><span data-lang="en">1. Arkon (<code>Ark-On</code> · Local Vault &amp; <code>Arkon-Zero</code>)</span></span>
-      <span class="p-sub"><span data-lang="ru">Локальный запуск без интернета, <code>arkond</code> (<code>x86_64</code> + <code>ARM64</code>) и дуэль <code>Arkon-Zero</code> (архив CERN)</span><span data-lang="en">Offline local runner, zero-float <code>arkond</code> (<code>x86_64</code> + <code>ARM64</code>) &amp; CERN-archived <code>Arkon-Zero</code></span></span>
+      <span class="p-sub"><span data-lang="ru"><code>v1.0.7</code> Tri-Engine: <code>arkond Q14.18</code> (<code>x86_64+ARM64</code>) · <code>Mojo 1.2</code> GPU/CPU · <code>Pallas TPU v5e</code> + Статья №3</span><span data-lang="en"><code>v1.0.7</code> Tri-Engine: <code>arkond Q14.18</code> (<code>x86_64+ARM64</code>) · <code>Mojo 1.2</code> GPU/CPU · <code>Pallas TPU v5e</code> + Paper #3</span></span>
     </button>
     <button class="prod-btn" id="prod-btn-omri" onclick="setProduct('omri')">
       <span class="p-title"><span data-lang="ru">2. OMRI (<code>Open LLM MRI</code> · МРТ-сканер LLM)</span><span data-lang="en">2. OMRI (<code>Open LLM MRI</code> · Layer &amp; KV-Cache Scanner)</span></span>
@@ -469,15 +469,15 @@
 
   <section class="box" id="zenodo-doi-ledger" style="margin:14px 0 18px">
     <div data-lang="ru">
-      <h2 style="margin-top:0">Реестр постоянных <code>CERN Zenodo DOI</code> (<code>Concept DOI</code> vs <code>Version DOI</code>) и что есть что в <code>v1.0.6</code></h2>
+      <h2 style="margin-top:0">Реестр постоянных <code>CERN Zenodo DOI</code> (<code>Concept DOI</code> vs <code>Version DOI</code>) и что есть что (<code>Arkon v1.0.7</code> &amp; <code>OMRI v1.0.6</code>)</h2>
       <p class="note" style="margin:6px 0 10px">
-        <b>Статус научных работ:</b> обе статьи проекта (<code>OMRI</code> и <code>OMRI-KV</code>) — это <b>самодепонированные научные препринты в CERN Zenodo</b>, прошедшие 4 раунда автоматизированного LLM-аудита (Консилиум из 11 моделей) и проверку воспроизводимыми бинарными CI-гейтами (не проходили формальное рецензирование академического журнала или конференции; эмпирические таблицы препринтов зафиксированы кодом <code>v1.0.5</code> в <code>tools/repro_v1_0_5/</code>). <b><code>Concept DOI</code></b> никогда не меняется и всегда перенаправляет на самую свежую версию, а <b><code>Version / Preprint DOI</code></b> навсегда фиксирует конкретный архивный слепок.
+        <b>Статус научных работ:</b> все три статьи проекта (<code>OMRI</code>, <code>OMRI-KV</code> и системная статья <code>Arkon Tri-Engine Paper #3</code>) — это <b>самодепонированные научные препринты в CERN Zenodo</b>, прошедшие многораундовый перекрёстный LLM-аудит Консилиума моделей и проверку воспроизводимыми облачными стендами (не проходили формальное рецензирование академического журнала или конференции). <b><code>Concept DOI</code></b> всегда перенаправляет на самую свежую версию, а <b><code>Version / Preprint DOI</code></b> навсегда фиксирует конкретный неизменяемый архивный слепок.
       </p>
     </div>
     <div data-lang="en">
-      <h2 style="margin-top:0">Official <code>CERN Zenodo DOI</code> Registry (<code>Concept DOI</code> vs <code>Pinned Version DOI</code>) &amp; What Is What in <code>v1.0.6</code></h2>
+      <h2 style="margin-top:0">Official <code>CERN Zenodo DOI</code> Registry (<code>Concept DOI</code> vs <code>Pinned Version DOI</code>) — <code>Arkon v1.0.7</code> &amp; <code>OMRI v1.0.6</code></h2>
       <p class="note" style="margin:6px 0 10px">
-        <b>Publication Status Disclosure:</b> Both papers (<code>OMRI</code> &amp; <code>OMRI-KV</code>) are <b>self-deposited scientific preprints on CERN Zenodo</b> that underwent 4 rounds of automated cross-LLM Consilium audit plus reproducible binary CI gate verification; they have <b>not</b> undergone academic journal or conference peer review (empirical tables in both preprints were generated with frozen <code>v1.0.5</code> scripts archived byte-for-byte in <code>tools/repro_v1_0_5/</code>). A <b><code>Concept DOI</code></b> always resolves to the latest release, whereas each <b><code>Version / Preprint DOI</code></b> pins an immutable archival snapshot.
+        <b>Publication Status Disclosure:</b> All three papers (<code>OMRI</code>, <code>OMRI-KV</code>, and <code>Arkon Tri-Engine Paper #3</code>) are <b>self-deposited scientific preprints on CERN Zenodo</b> audited across multiple rounds by a multi-LLM Consilium and verified by clean-room hardware benchmarks; they have <b>not</b> undergone academic journal or conference peer review. A <b><code>Concept DOI</code></b> always resolves to the latest release, whereas each <b><code>Version / Preprint DOI</code></b> pins an immutable archival snapshot.
       </p>
     </div>
     <div class="table-scroll">
@@ -492,33 +492,34 @@
         </thead>
         <tbody>
           <tr>
-            <td><b>1. <code>Arkon</code> (<code>Ark-On</code>)</b></td>
-            <td><span data-lang="ru">Локальный рекуррентный мотор без облака (<code>arkond</code> <code>x86_64 + ARM64</code>, <code>0</code> float) + модели с нуля <code>Arkon-Zero</code></span><span data-lang="en">Offline local recurrent engine (<code>arkond</code> <code>x86_64 + ARM64</code>, <code>0</code> float) + from-scratch <code>Arkon-Zero</code></span></td>
+            <td><b>1. <code>Arkon v1.0.7</code> (<code>Ark-On</code>)</b></td>
+            <td><span data-lang="ru">Три физических движка (<code>arkond v1.0.7</code> <code>x86_64+ARM64</code> <code>0</code> float · <code>mojo_wkv7 v2.0</code> GPU/CPU · <code>tpu_pallas_wkv7 v2.0</code> Cloud TPU) + модели с нуля <code>Arkon-Zero</code></span><span data-lang="en">Tri-Engine suite (<code>arkond v1.0.7</code> <code>x86_64+ARM64</code> <code>0</code> float · <code>mojo_wkv7 v2.0</code> GPU/CPU · <code>tpu_pallas_wkv7 v2.0</code> Cloud TPU) + from-scratch <code>Arkon-Zero</code></span></td>
             <td><a href="https://doi.org/10.5281/zenodo.25245857"><code>10.5281/zenodo.25245857</code></a></td>
-            <td><a href="https://doi.org/10.5281/zenodo.25320869"><code>10.5281/zenodo.25320869</code></a> (<code>v1.0.5 pinned; v1.0.6 queued</code>)</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25320869"><code>10.5281/zenodo.25320869</code></a> (<code>v1.0.5 pinned; v1.0.7 queued</code>)</td>
           </tr>
           <tr>
-            <td><b>2. <code>OMRI</code> (<code>Open LLM MRI</code>)</b></td>
-            <td><span data-lang="ru">Модульный 2-в-1 МРТ-сканер слоёв и живого <code>KV</code>-кэша (<code>pip install omri==1.0.6</code>): <code>ModelSession</code>, патчи <code>b_K/γ</code>, Парето, <code>Split-Conformal</code>, <code>HTML/SVG</code> атлас</span><span data-lang="en">Modular 2-in-1 Layer &amp; Live KV-Cache MRI package (<code>pip install omri==1.0.6</code>): single-load <code>ModelSession</code>, <code>b_K/γ</code> patches, Pareto, <code>Split-Conformal</code>, offline <code>HTML/SVG</code> Atlas</span></td>
+            <td><b>2. <code>Arkon Paper #3</code> (<code>Tri-Engine</code>)</b></td>
+            <td><span data-lang="ru">Системный препринт №3: почему линейным матрично-рекуррентным моделям (<code>D ∈ {64, 128}</code>) нужны <code>C11 Q14.18</code>, <code>Mojo 1.2</code> и <code>JAX Mosaic TPU Pallas</code> (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf">PDF</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">MD</a> · LaTeX)</span><span data-lang="en">Systems Preprint #3: why linear matrix-recurrent models (<code>D ∈ {64, 128}</code>) require <code>C11 Q14.18</code>, <code>Mojo 1.2</code>, and <code>JAX Mosaic TPU Pallas</code> (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf">PDF</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">MD</a> · LaTeX)</span></td>
+            <td>—</td>
+            <td><code>v1.0.7 preprint</code></td>
+          </tr>
+          <tr>
+            <td><b>3. <code>OMRI</code> (<code>Open LLM MRI</code>)</b></td>
+            <td><span data-lang="ru">Модульный 2-в-1 МРТ-сканер слоёв и живого <code>KV</code>-кэша (<code>pip install omri</code>): <code>ModelSession</code>, патчи <code>b_K/γ</code>, Парето, <code>Split-Conformal</code>, <code>HTML/SVG</code> атлас</span><span data-lang="en">Modular 2-in-1 Layer &amp; Live KV-Cache MRI package (<code>pip install omri</code>): single-load <code>ModelSession</code>, <code>b_K/γ</code> patches, Pareto, <code>Split-Conformal</code>, offline <code>HTML/SVG</code> Atlas</span></td>
             <td><a href="https://doi.org/10.5281/zenodo.25320884"><code>10.5281/zenodo.25320884</code></a></td>
-            <td><a href="https://doi.org/10.5281/zenodo.25320885"><code>10.5281/zenodo.25320885</code></a> (<code>v1.0.5 pinned; v1.0.6 queued</code>)</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25330409"><code>10.5281/zenodo.25330409</code></a></td>
           </tr>
           <tr>
-            <td><b>3. Preprint #1 (<code>OMRI</code>)</b></td>
+            <td><b>4. Preprint #1 (<code>OMRI</code>)</b></td>
             <td><span data-lang="ru">Уровни <code>1–5</code>: послойная анатомия 10 моделей + 72-прогонная факторизация (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_Paper1_Layer_MRI.md"><code>OMRI_Paper1_Layer_MRI.md</code></a> · PDF · LaTeX)</span><span data-lang="en">Levels <code>1–5</code>: 10-vendor layer anatomy + 72-run factorization (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_Paper1_Layer_MRI.md"><code>OMRI_Paper1_Layer_MRI.md</code></a> · PDF · LaTeX)</span></td>
             <td>—</td>
             <td><a href="https://doi.org/10.5281/zenodo.25321036"><code>10.5281/zenodo.25321036</code></a></td>
           </tr>
           <tr>
-            <td><b>4. Preprint #2 (<code>OMRI-KV</code>)</b></td>
+            <td><b>5. Preprint #2 (<code>OMRI-KV</code>)</b></td>
             <td><span data-lang="ru">Уровни <code>KV-0..KV-3</code>: живая томография <code>past_key_values</code> на 8 моделях + 3 840 тестов McNemar (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md"><code>OMRI_KV_Paper2_Live_Cache_MRI.md</code></a> · PDF · LaTeX)</span><span data-lang="en">Levels <code>KV-0..KV-3</code>: 8-vendor live <code>past_key_values</code> tomography + 3,840 paired McNemar trials (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md"><code>OMRI_KV_Paper2_Live_Cache_MRI.md</code></a> · PDF · LaTeX)</span></td>
             <td>—</td>
             <td><a href="https://doi.org/10.5281/zenodo.25321394"><code>10.5281/zenodo.25321394</code></a></td>
-          </tr>
-          <tr>
-            <td><b>5. <code>v1.0.6</code> CI Gates</b></td>
-            <td><span data-lang="ru">Закрыты все 43 замечания Консилиума к коду <code>OMRI</code>; все 5 бинарных гейтов воспроизводимости (<code>0</code> drift, <code>0</code> leakage, <code>!DEGENERATE</code>, <code>B=32==B=1</code>, <code>RFC-8259</code>) пройдены на <code>Tesla T4</code></span><span data-lang="en">Closed all 43 Consilium code findings in <code>OMRI</code>; all 5 binary reproducibility CI gates (<code>0</code> drift, <code>0</code> leakage, <code>!DEGENERATE</code>, <code>B=32==B=1</code>, <code>RFC-8259</code>) verified on <code>Tesla T4</code></span></td>
-            <td colspan="2"><code>5/5 Architectures PASS on Tesla T4</code> (<a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/results/omri_v1_0_6_t4_verification_report.json"><code>omri_v1_0_6_t4_verification_report.json</code></a>)</td>
           </tr>
         </tbody>
       </table>
@@ -529,8 +530,8 @@
   <!-- ======================== FIRST-SCREEN HERO ======================== -->
   <section class="hero">
     <div class="eyebrow">
-      <span data-lang="ru">Science(Honesty) = Result · Наука(Честность) = Результат · Локально и без облака · Apache-2.0</span>
-      <span data-lang="en">Science(Honesty) = Result · Honest Mathematics Down to the Last Bit · Local &amp; Offline · Apache-2.0</span>
+      <span data-lang="ru">Science ≈ Result(Criticism) | Honesty, Reproducibility, Openness · Локально и без облака · Apache-2.0</span>
+      <span data-lang="en">Science ≈ Result(Criticism) | Honesty, Reproducibility, Openness · Honest Mathematics Down to the Last Bit · Local &amp; Offline · Apache-2.0</span>
     </div>
 
     <div data-lang="ru">
@@ -565,11 +566,11 @@
       <p class="note" style="margin:6px 0 0">
         <span data-lang="ru">
           <b>ПК и ноутбуки (<code>Windows / macOS / Linux</code>):</b> полная модель <code>7.2B</code> (разовая загрузка <code>4.27 GiB / 4.58 GB</code>, от 8 GiB ОЗУ или 6–8 GiB VRAM; холодный prefill <code>758–848 tok/s</code> и генерация <code>30.0–35.5 tok/s</code> на Tesla T4; ~15–40 tok/s на NVIDIA RTX / Apple M1–M4; ~3–8 tok/s на CPU).<br>
-          <b>Смартфоны и <code>ARM64</code>-устройства (честно):</b> полная <code>7.2B</code> требует ПК или ноутбука; на смартфонах работают компактные модели <code>0.1B–1.5B</code>, нативный <code>ARM64</code>-движок <code>arkond</code> (<code>613.3 KiB</code>) или подключение телефона к вашему домашнему ноутбуку по локальному Wi-Fi без выхода в интернет.
+          <b>Смартфоны и <code>ARM64</code>-устройства (честно):</b> полная <code>7.2B</code> требует ПК или ноутбука; на смартфонах работают компактные модели <code>0.1B–1.5B</code>, нативный <code>ARM64</code>-движок <code>arkond</code> (<code>635.87 KiB</code>) или подключение телефона к вашему домашнему ноутбуку по локальному Wi-Fi без выхода в интернет.
         </span>
         <span data-lang="en">
           <b>Desktops &amp; Laptops (<code>Windows / macOS / Linux</code>):</b> Full <code>7.2B</code> model (one-time <code>4.27 GiB / 4.58 GB</code> download, ≥ 8 GiB RAM or 6–8 GiB VRAM; cold prefill <code>758–848 tok/s</code> and decode <code>30.0–35.5 tok/s</code> on Tesla T4; ~15–40 tok/s on NVIDIA RTX / Apple M1–M4; ~3–8 tok/s on CPU-only laptops).<br>
-          <b>Smartphones &amp; <code>ARM64</code> Edge (Explicit Scope):</b> Full <code>7.2B</code> requires a PC/laptop; smartphones run compact <code>0.1B–1.5B</code> checkpoints, the native <code>613.3 KiB</code> <code>ARM64</code> <code>arkond</code> binary, or connect over local home Wi-Fi to your laptop offline.
+          <b>Smartphones &amp; <code>ARM64</code> Edge (Explicit Scope):</b> Full <code>7.2B</code> requires a PC/laptop; smartphones run compact <code>0.1B–1.5B</code> checkpoints, the native <code>635.87 KiB</code> <code>ARM64</code> <code>arkond</code> binary, or connect over local home Wi-Fi to your laptop offline.
         </span>
       </p>
     </div>
@@ -616,7 +617,7 @@
     <div class="links-row">
       <a class="btn-link primary" href="https://ollama.com/a-rk-on/arkon">Ollama (a-rk-on/arkon)</a>
       <a class="btn-link" href="https://github.com/a-rk-on/arkon">GitHub (Source &amp; CI)</a>
-      <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">📜 Changelog (v1.0.6)</a>
+      <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">📜 Changelog (v1.0.7)</a>
       <a class="btn-link" href="#engineers" onclick="setView('ai')">⚙️ Техпаспорт / Engineer Spec</a>
       <a class="btn-link" href="https://huggingface.co/a-rk-on/arkon">Hugging Face</a>
       <a class="btn-link" href="https://crates.io/crates/arkond">crates.io</a>
@@ -914,8 +915,8 @@ def add_item(item, bucket=None):
       </div>
       <div class="box">
         <div class="benefit-num">4</div>
-        <div data-lang="ru"><h3>Целочисленный движок <code>arkond</code> (<code>613.3 KiB</code>)</h3><p>Ноль сторонних крейтов Cargo и <code>0</code> float-инструкций в <code>objdump -d</code>: теперь гоняет <b>все 32 слоя полной <code>RWKV7-G1n-7.2B</code></b> (<code>0</code> бит расхождения из <code>268.4M</code> бит состояния, Top-1 <b><code>96.88%</code></b> / Top-5 <b><code>100.0%</code></b> к <code>FP32</code>; и <code>98.83%</code> на <code>0.1B</code>).</p></div>
-        <div data-lang="en"><h3>Zero-Float <code>arkond</code> Engine (<code>613.3 KiB</code>)</h3><p>Zero Cargo crates and <code>0</code> FP instructions in <code>objdump -d</code>: now executes <b>all 32 layers of full <code>RWKV7-G1n-7.2B</code></b> (<code>0 / 268.4M</code> differing state bits, Top-1 <b><code>96.88%</code></b> / Top-5 <b><code>100.0%</code></b> vs. <code>FP32</code>; <code>98.83%</code> on <code>0.1B</code>).</p></div>
+        <div data-lang="ru"><h3>Целочисленный движок <code>arkond</code> (<code>635.87 KiB</code>)</h3><p>Ноль сторонних крейтов Cargo и <code>0</code> float-инструкций в <code>objdump -d</code>: теперь гоняет <b>все 32 слоя полной <code>RWKV7-G1n-7.2B</code></b> (<code>0</code> бит расхождения из <code>268.4M</code> бит состояния, Top-1 <b><code>96.88%</code></b> / Top-5 <b><code>100.0%</code></b> к <code>FP32</code>; и <code>98.83%</code> на <code>0.1B</code>).</p></div>
+        <div data-lang="en"><h3>Zero-Float <code>arkond</code> Engine (<code>635.87 KiB</code>)</h3><p>Zero Cargo crates and <code>0</code> FP instructions in <code>objdump -d</code>: now executes <b>all 32 layers of full <code>RWKV7-G1n-7.2B</code></b> (<code>0 / 268.4M</code> differing state bits, Top-1 <b><code>96.88%</code></b> / Top-5 <b><code>100.0%</code></b> vs. <code>FP32</code>; <code>98.83%</code> on <code>0.1B</code>).</p></div>
       </div>
       <div class="box">
         <div class="benefit-num">5</div>
@@ -924,10 +925,38 @@ def add_item(item, bucket=None):
       </div>
       <div class="box">
         <div class="benefit-num">6</div>
-        <div data-lang="ru"><h3>Открытый код, CI и история релизов</h3><p>Все исходники, скрипты замеров, сырые JSON-логи, <code>SHA-256</code>, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">история v1.0.0 → v1.0.6</a> и отрицательные результаты открыты.</p></div>
-        <div data-lang="en"><h3>Open Code, CI &amp; Version History</h3><p>Source code, benchmark scripts, raw JSON outputs, <code>SHA-256</code> manifests, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">v1.0.0 → v1.0.6 changelog</a>, and negative experiments are public.</p></div>
+        <div data-lang="ru"><h3>Открытый код, CI и история релизов</h3><p>Все исходники, скрипты замеров, сырые JSON-логи, <code>SHA-256</code>, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">история v1.0.0 → v1.0.7</a> и отрицательные результаты открыты.</p></div>
+        <div data-lang="en"><h3>Open Code, CI &amp; Version History</h3><p>Source code, benchmark scripts, raw JSON outputs, <code>SHA-256</code> manifests, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">v1.0.0 → v1.0.7 changelog</a>, and negative experiments are public.</p></div>
       </div>
     </div>
+
+      <h2>
+        <span data-lang="ru">5b. Три физических движка <code>Arkon v1.0.7</code> и Научный Препринт №3 (почему одному проекту нужны <code>C11+Rust</code>, <code>Mojo 1.2</code> и <code>JAX Pallas TPU</code>)</span>
+        <span data-lang="en">5b. Three Physical Execution Engines in <code>Arkon v1.0.7</code> &amp; Systems Preprint #3 (Why <code>C11+Rust</code>, <code>Mojo 1.2</code>, and <code>JAX Pallas TPU</code>)</span>
+      </h2>
+      <div class="box box-strong" style="margin-bottom:18px">
+        <div data-lang="ru">
+          <p>
+            Разные процессоры и ускорители устроены физически по-разному: у обычного процессора нет тензорных систолических матриц <code>128×128</code>, а у видеокарт и облачных <code>TPU</code> дробная математика <code>IEEE-754</code> округляет числа чуть по-разному на разном железе. В релизе <b><code>Arkon v1.0.7</code></b> мы открыли исходный код всех <b>трёх специализированных движков</b> и выпустили системный препринт №3 (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf"><b>PDF Статьи №3</b></a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">Markdown</a>):
+          </p>
+          <ul>
+            <li><b>1. <code>arkond v1.0.7</code> (<code>Rust + ISO C11 Q14.18</code>, <code>0</code> float-инструкций):</b> для стопроцентно одинакового побитового результата на любом <code>x86_64</code> и <code>ARM64</code> компьютере или плате (<code>0</code> расхождений из <code>4,063,232</code> бит). В <code>v1.0.7</code> ускорен в <b><code>2.929×</code></b> за счёт автономного режима <code>--generate</code> без Python (<code>15.29 tok/s</code> — быстрее <code>PyTorch CPU FP32</code> в <code>2.81×</code> вообще без дробных чисел!).</li>
+            <li><b>2. <code>mojo_wkv7 v2.0</code> (<code>Mojo 1.2 + MAX 26.7</code> для видеокарт и многоядерных CPU):</b> единый исходный код ядра работает и на GPU, и на CPU (<code>max diff ≤ 4.77e-7</code>), обгоняет <code>OpenAI Triton</code> в <b><code>1.445×</code></b> на широком состоянии <code>Arkon-Zero D=128</code> (<code>Tesla T4</code>), переключает доменные навыки <code>MiSS</code> за <b><code>2.12 мс</code></b> прямо внутри живого <code>CUDAGraph</code> и компилируется в автономный бинарник <b><code>359.98 КиБ</code></b>.</li>
+            <li><b>3. <code>tpu_pallas_wkv7 v2.0</code> (<code>JAX Mosaic TPU Pallas</code> для <code>Google Cloud TPU v5e/v6e</code>):</b> держит рекуррентную матрицу прямо в сверхбыстрой памяти <code>VMEM</code> и систолической матрице <code>MXU 128×128</code> (<code>1-к-1</code> для <code>Arkon-Zero D=128</code> без накладных расходов на упаковку голов, квантование <code>BF16 / INT8 / INT4</code> и переключение адаптеров в <code>HBM</code> за <b><code>0.00013 мс</code></b> без перекомпиляции).</li>
+          </ul>
+        </div>
+        <div data-lang="en">
+          <p>
+            Different silicon targets obey fundamentally different memory hierarchies and rounding laws. In <b><code>Arkon v1.0.7</code></b>, we open-source all <b>three specialized execution engines</b> alongside Systems Preprint #3 (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf"><b>Paper #3 PDF</b></a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">Markdown</a>):
+          </p>
+          <ul>
+            <li><b>1. <code>arkond v1.0.7</code> (<code>Rust + ISO C11 Q14.18</code>, <code>0</code> FP opcodes):</b> guarantees bit-for-bit deterministic state trajectories across <code>x86_64</code> and <code>ARM64</code> (<code>0 / 4,063,232</code> differing bits) and accelerates native zero-Python generation by <b><code>2.929×</code></b> over <code>v1.0.5</code> (<code>15.29 tok/s</code> — <code>2.81×</code> faster than <code>PyTorch CPU FP32</code> using zero floats).</li>
+            <li><b>2. <code>mojo_wkv7 v2.0</code> (<code>Mojo 1.2 + MAX 26.7</code> Single-Source GPU + Native CPU):</b> single-source kernel runs on both GPU and CPU (<code>max diff ≤ 4.77e-7</code>), beats <code>OpenAI Triton</code> by <b><code>1.445×</code></b> at <code>Arkon-Zero D=128, T=512</code> on <code>Tesla T4</code>, hot-swaps 32-layer <code>2.9B</code> <code>MiSS</code> adapters in <b><code>2.12 ms</code></b> inside a live <code>CUDAGraph</code>, and compiles to a standalone <b><code>359.98 KiB</code></b> native ELF.</li>
+            <li><b>3. <code>tpu_pallas_wkv7 v2.0</code> (<code>JAX Mosaic TPU Pallas</code> VMEM + <code>128×128</code> Systolic MXU):</b> keeps recurrent state inside on-chip <code>VMEM/VREG</code> on <code>TPU v5 lite</code> with native <code>1-to-1</code> <code>[128, 128]</code> mapping for <code>Arkon-Zero D=128</code>, exact unclamped <code>Liquid dt</code>, <code>BF16 / W8A16 / W4A16</code> quantization, and <b><code>0.00013 ms</code></b> zero-recompile HBM PyTree hot-swap.</li>
+          </ul>
+        </div>
+      </div>
+
 
     <h2>
       <span data-lang="ru">6. Пошаговая установка и частые вопросы (FAQ)</span>
@@ -951,8 +980,8 @@ def add_item(item, bucket=None):
     <details class="dlg-box">
       <summary><span data-lang="ru">На каком железе работает — ноутбук 8 ГБ, MacBook, смартфон?</span><span data-lang="en">What hardware does it run on — 8 GB laptop, MacBook, smartphone?</span></summary>
       <div class="dlg-body">
-        <span data-lang="ru">Полная модель <code>7.2B</code> (<code>4.27 GiB</code>) запускается через Ollama на MacBook (Apple M1–M4) и ПК/ноутбуках от 8 ГБ оперативной памяти (комфортно — 16 ГБ RAM или видеокарта от 6–8 ГБ VRAM). На смартфонах полная <code>7.2B</code> напрямую не запускается — для телефонов предназначены компактные модели <code>RWKV-7 0.1B–1.5B</code>, нативный <code>ARM64</code>-движок <code>arkond</code> (<code>613.3 KiB</code>) или подключение смартфона по локальному домашнему Wi-Fi к вашему ноутбуку без интернета.</span>
-        <span data-lang="en">The full <code>7.2B</code> model (<code>4.27 GiB</code>) runs via Ollama on Apple Silicon MacBooks (M1–M4) and 8+ GB RAM PCs/laptops (16 GB RAM or ≥6–8 GB VRAM recommended). Full <code>7.2B</code> does not run natively on phones — smartphones use compact <code>0.1B–1.5B</code> checkpoints, the native <code>613.3 KiB</code> <code>ARM64</code> <code>arkond</code> binary, or local home Wi-Fi connection to your laptop offline.</span>
+        <span data-lang="ru">Полная модель <code>7.2B</code> (<code>4.27 GiB</code>) запускается через Ollama на MacBook (Apple M1–M4) и ПК/ноутбуках от 8 ГБ оперативной памяти (комфортно — 16 ГБ RAM или видеокарта от 6–8 ГБ VRAM). На смартфонах полная <code>7.2B</code> напрямую не запускается — для телефонов предназначены компактные модели <code>RWKV-7 0.1B–1.5B</code>, нативный <code>ARM64</code>-движок <code>arkond</code> (<code>635.87 KiB</code>) или подключение смартфона по локальному домашнему Wi-Fi к вашему ноутбуку без интернета.</span>
+        <span data-lang="en">The full <code>7.2B</code> model (<code>4.27 GiB</code>) runs via Ollama on Apple Silicon MacBooks (M1–M4) and 8+ GB RAM PCs/laptops (16 GB RAM or ≥6–8 GB VRAM recommended). Full <code>7.2B</code> does not run natively on phones — smartphones use compact <code>0.1B–1.5B</code> checkpoints, the native <code>635.87 KiB</code> <code>ARM64</code> <code>arkond</code> binary, or local home Wi-Fi connection to your laptop offline.</span>
       </div>
     </details>
   </section>
@@ -962,8 +991,8 @@ def add_item(item, bucket=None):
   <!-- ======================================================================== -->
   <section id="section-ai">
     <h2 id="engineers">
-      <span data-lang="ru">Технический паспорт для инженеров и LLM-аудиторов (<code>v1.0.6</code>)</span>
-      <span data-lang="en">Technical Specification for Engineers &amp; LLM Auditors (<code>v1.0.6</code>)</span>
+      <span data-lang="ru">Технический паспорт для инженеров и LLM-аудиторов (<code>v1.0.7</code>)</span>
+      <span data-lang="en">Technical Specification for Engineers &amp; LLM Auditors (<code>v1.0.7</code>)</span>
     </h2>
 
     <div class="box box-strong" style="margin-bottom:18px">
@@ -982,6 +1011,66 @@ def add_item(item, bucket=None):
         </p>
       </div>
     </div>
+
+      <h2>A.Tri. <code>Arkon v1.0.7</code> Tri-Engine Execution Suite &amp; Flagship Systems Preprint #3 (<code>9.39 / 10 Freeze Ready</code>)</h2>
+      <p class="note">
+        Self-deposited CERN Zenodo preprint (multi-LLM Consilium audited; not peer-reviewed by an academic journal or conference):
+        PDF: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf"><code>paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf</code></a> ·
+        Markdown: <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md"><code>docs/Arkon_Paper3_Tri_Engine_Architecture.md</code></a> ·
+        LaTeX: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/arkon_paper3_tri_engine_architecture.tex"><code>paper/arkon_paper3_tri_engine_architecture.tex</code></a> ·
+        Sources: <a href="https://github.com/a-rk-on/arkon/tree/main/arkond"><code>arkond/</code></a> (<code>v1.0.7</code>),
+        <a href="https://github.com/a-rk-on/arkon/tree/main/mojo_wkv7"><code>mojo_wkv7/</code></a> (<code>v2.0.0</code>),
+        <a href="https://github.com/a-rk-on/arkon/tree/main/tpu_pallas_wkv7"><code>tpu_pallas_wkv7/</code></a> (<code>v2.0.0</code>).
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Engine &amp; Language</th>
+              <th>Empirically Benchmarked Hardware (<code>v1.0.7</code> JSON Reports)</th>
+              <th>Toolchain-Supported Targets</th>
+              <th>Key Verified Result &amp; Honest Platform Limit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>I. <code>arkond v1.0.7</code></b><br>(<code>Rust 1.85 + ISO C11 Q14.18</code>)</td>
+              <td><code>x86_64</code> Linux (<code>Intel Xeon</code>, <code>2</code> vCPUs) &amp; <code>ARM64 / aarch64</code> Linux (<code>qemu-aarch64-static</code> <code>0</code>-FP &amp; <code>0</code>-bit parity), <code>1</code> vs <code>4</code> threads</td>
+              <td>Any 64-bit <code>POSIX</code> (Linux, macOS, BSD, Graviton/Ampere/Apple Silicon) &amp; native <code>Win32</code> (Windows x64/ARM64) with C11 + Rust <code>std</code></td>
+              <td><b><code>0</code> FP opcodes</b> (<code>15,432</code> / <code>14,352</code> lines), <b><code>0 / 4,063,232</code> differing bits</b>, <b><code>15.29 tok/s</code></b> <code>0.1B</code> decode (<code>2.929×</code> over <code>v1.0.5</code>); <code>libc + libgcc_s</code> only; integer ALU bound vs float SIMD (<code>2.26×</code> behind <code>Mojo</code> CPU).</td>
+            </tr>
+            <tr>
+              <td><b>II. <code>mojo_wkv7 v2.0.0</code></b><br>(<code>Mojo 1.2.0 + MAX 26.7.0</code>)</td>
+              <td><code>NVIDIA Tesla T4</code> GPU (<code>sm_75</code>, <code>16 GiB</code>) + <code>x86_64 Intel Xeon</code> AVX2 CPU</td>
+              <td>NVIDIA GPUs (<code>sm_80..sm_120</code>), AMD <code>CDNA/RDNA</code> ROCm GPUs (MAX 26.7), <code>x86_64</code> &amp; Apple/Linux <code>ARM64</code> CPUs</td>
+              <td><b><code>1.445×</code> vs Triton 3.8</b> at <code>D=128, T=512</code> (Triton faster at <code>D=64</code>), <b><code>2.12 ms</code></b> physical VRAM <code>CUDAGraph</code> hot-swap, <b><code>359.98 KiB</code></b> native ELF; links 4 Modular <code>.so</code> libraries, <code>29–56 s</code> cold JIT, requires WSL2 on Windows.</td>
+            </tr>
+            <tr>
+              <td><b>III. <code>tpu_pallas_wkv7 v2.0.0</code></b><br>(<code>JAX Mosaic TPU Pallas</code>)</td>
+              <td>1-chip <code>Google Cloud TPU v5 lite</code> (<code>15.748 GiB HBM</code>, <code>TP = 1</code>)</td>
+              <td>Google Cloud TPU <code>v5e-8</code>, <code>v6e (Trillium)</code>, <code>v5p</code> with multi-chip <code>shard_map</code> <code>TP = 1..8</code> (<code>Linux python-tpuvm</code>)</td>
+              <td>Exact unclamped <code>Liquid dt</code>, <code>1-to-1 [128,128]</code> MXU for <code>D=128</code> (<code>208</code>-tok TTFT <code>114.015 ms</code>), <code>2.9B BF16/INT8/INT4</code> (<code>109.44</code> / <code>177.64</code> / <code>144.01 tok/s</code>), <b><code>0.00013 ms</code></b> host PyTree ptr swap (<code>34.451 ms</code> step 1, <code>0 ms</code> recompile); Cloud-TPU specific (<code>6.69–11.14 s</code> 32L XLA compile).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-scroll" style="margin-top:12px">
+        <table>
+          <thead>
+            <tr>
+              <th>Raw <code>WKV-7 DPLR</code> Shape <code>(B, T, H, D)</code></th>
+              <th>Engine I: <code>arkond v1.0.7</code> (1-Core C11 <code>Q14.18</code>)</th>
+              <th>Engine II: <code>mojo_wkv7 v2.0</code> (<code>Tesla T4</code> GPU)</th>
+              <th>Engine III: <code>tpu_pallas_wkv7 v2.0</code> (1-Chip <code>TPU v5 lite</code>)</th>
+            </tr>
+          </thead>
+          <tbody><tr><td><code>(1, 128, 64, 64)</code></td><td><code>464.38 ms</code> (<code>0</code> FP, err <code>1.11e-04</code>)</td><td><b><code>1.0629 ms</code></b> (Triton <code>0.5427</code> → <b><code>0.511×</code></b>)</td><td><b><code>1.6051 ms</code></b> (XLA scan <code>2.8133</code> → <b><code>1.75×</code></b>)</td></tr>
+<tr><td><code>(1, 512, 64, 64)</code></td><td><code>1169.29 ms</code> (<code>0</code> FP, err <code>1.13e-04</code>)</td><td><b><code>2.3661 ms</code></b> (Triton <code>1.1981</code> → <b><code>0.506×</code></b>)</td><td><b><code>5.5580 ms</code></b> (XLA scan <code>10.4259</code> → <b><code>1.88×</code></b>)</td></tr>
+<tr><td><code>(1, 128, 32, 128)</code></td><td><code>576.38 ms</code> (<code>0</code> FP, err <code>1.40e-04</code>)</td><td><b><code>1.3308 ms</code></b> (Triton <code>1.1423</code> → <b><code>0.858×</code></b>)</td><td><b><code>2.3882 ms</code></b> (XLA scan <code>2.7845</code> → <b><code>1.17×</code></b>)</td></tr>
+<tr><td><code>(1, 512, 32, 128)</code></td><td><code>2297.17 ms</code> (<code>0</code> FP, err <code>1.61e-04</code>)</td><td><b><code>3.2221 ms</code></b> (Triton <code>4.6559</code> → <b><code>1.445×</code></b>)</td><td><b><code>8.3933 ms</code></b> (XLA scan <code>9.7067</code> → <b><code>1.16×</code></b>)</td></tr></tbody>
+        </table>
+      </div>
+
 
     <h2>A. Three-Backend Support Matrix &amp; Exact 3-Way State Byte Accounting (<code>F7</code>)</h2>
     <div class="table-scroll">
@@ -1403,7 +1492,7 @@ print(square</code></td></tr>
           <tr>
             <td><code>arkond-linux-x86_64</code></td>
             <td>Standalone zero-crate portable <code>Rust + C11 Q14.18</code> binary (<code>0</code> FP instructions in <code>objdump -d</code>, <code>x86_64 == ARM64</code> CI verified)</td>
-            <td><code>613.3 KiB</code></td>
+            <td><code>635.87 KiB</code></td>
             <td><code>2ebdc801cdc36eb6e3c3725bca28be241f517dc59ac61a97c762bdeb55f43668</code></td>
           </tr>
           <tr>
@@ -1421,9 +1510,9 @@ print(square</code></td></tr>
     </div>
 
     <pre># 1. Pinned CPU-only verification (&lt; 10 s, portable x86_64 &amp; ARM64, Python 3.10–3.12)
-cargo install arkond --version '=1.0.6' &amp;&amp; arkond --self-test
-git clone --branch v1.0.6 --depth 1 https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
-python -m pip install "arkond==1.0.6"
+cargo install arkond --version '=1.0.7' &amp;&amp; arkond --self-test
+git clone --branch v1.0.7 --depth 1 https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
+python -m pip install "arkond==1.0.7"
 python benchmarks/run_all.py
 
 # 2. Self-Verifying 12-Layer Real RWKV7-G1d-0.1B on Zero-Float C11 arkond (0-bit diff + FP32 parity)
@@ -1680,7 +1769,7 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
               <li><b>Идеи, постановка задач, направление проекта:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
               <li><b>Инженерная реализация кода (<code>Mojo + Rust + C11 + Python + JAX Pallas</code>) и стендов:</b> <b><code>Gemini 4 Carbon</code></b> (в среде Google Antigravity) + многоэтапный внешний аудит Консилиума моделей (<code>Qwen</code>, <code>DeepSeek</code>, <code>Meta AI (Muse Spark 1.3)</code>, <code>Claude Opus 5.5</code>, <code>Claude Sonnet 5</code>, <code>GPT-6.3 Astra</code>, <code>GPT-OSS-120B</code>, <code>GPT-5.4-Nano</code>, <code>Grok 4.7</code>, <code>Gemini 3.1 Flash-Lite</code>, <code>IBM Granite 4.0-H-Small</code>).</li>
               <li><b>Базовая открытая архитектура и предобученные веса для проверки гипотез <code>RWKV-7</code>:</b> <b>Бо Пэн (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проект RWKV</b> (<code>Apache-2.0</code>) — до перехода на собственную обучаемую с нуля архитектуру <b><code>Arkon-Zero</code></b> (<code>0</code> чужих весов).</li>
-              <li><b>Сроки от нуля до первого релиза:</b> первое сообщение — <b><code>23.11.2026</code> (<code>15:39</code>)</b>, первый публичный релиз <code>v1.0.0</code> — <b><code>15.12.2026</code></b> (<b><code>22 календарных дня</code> / <code>~528 часов</code></b>; релиз <code>v1.0.5</code> — <code>17.12.2026 UTC</code>).</li>
+              <li><b>Сроки от нуля до первого релиза:</b> первое сообщение — <b><code>23.11.2026</code> (<code>15:39</code>)</b>, первый публичный релиз <code>v1.0.0</code> — <b><code>15.12.2026</code></b> (<b><code>22 календарных дня</code> / <code>~528 часов</code></b>; релиз <code>v1.0.7</code> — <code>2026-12-18 UTC</code>).</li>
             </ul>
           </div>
           <div data-lang="en">
@@ -1688,7 +1777,7 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
               <li><b>Ideas, Problem Formulation &amp; Project Direction:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
               <li><b>Engineering Implementation (<code>Mojo + Rust + C11 + Python + JAX Pallas</code>) &amp; Testbeds:</b> <b><code>Gemini 4 Carbon</code></b> (in Google Antigravity) + multi-stage external adversarial Consilium audit (<code>Qwen</code>, <code>DeepSeek</code>, <code>Meta AI (Muse Spark 1.3)</code>, <code>Claude Opus 5.5</code>, <code>Claude Sonnet 5</code>, <code>GPT-6.3 Astra</code>, <code>GPT-OSS-120B</code>, <code>GPT-5.4-Nano</code>, <code>Grok 4.7</code>, <code>Gemini 3.1 Flash-Lite</code>, <code>IBM Granite 4.0-H-Small</code>).</li>
               <li><b>Open Base Architecture &amp; Pretrained Weights for Hypothesis Testing (<code>RWKV-7</code>):</b> <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) &amp; the RWKV Project</b> (<code>Apache-2.0</code>) — prior to transitioning to our own native from-scratch <b><code>Arkon-Zero</code></b> architecture (<code>0</code> foreign weights).</li>
-              <li><b>Timeline from Zero to Release:</b> first message on <b><code>2026-11-23</code> (<code>15:39</code>)</b> → initial public release <code>v1.0.0</code> on <b><code>2026-12-15</code></b> (<b><code>22 calendar days</code> / <code>~528 hours</code></b>; release <code>v1.0.5</code> — <code>2026-12-17 UTC</code>).</li>
+              <li><b>Timeline from Zero to Release:</b> first message on <b><code>2026-11-23</code> (<code>15:39</code>)</b> → initial public release <code>v1.0.0</code> on <b><code>2026-12-15</code></b> (<b><code>22 calendar days</code> / <code>~528 hours</code></b>; release <code>v1.0.7</code> — <code>2026-12-18 UTC</code>).</li>
             </ul>
           </div>
         </div>
