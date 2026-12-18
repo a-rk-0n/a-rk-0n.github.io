@@ -500,8 +500,8 @@
           <tr>
             <td><b>2. <code>Arkon Paper #3</code> (<code>Tri-Engine</code>)</b></td>
             <td><span data-lang="ru">Системный препринт №3: почему линейным матрично-рекуррентным моделям (<code>D ∈ {64, 128}</code>) нужны <code>C11 Q14.18</code>, <code>Mojo 1.2</code> и <code>JAX Mosaic TPU Pallas</code> (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf">PDF</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">MD</a> · LaTeX)</span><span data-lang="en">Systems Preprint #3: why linear matrix-recurrent models (<code>D ∈ {64, 128}</code>) require <code>C11 Q14.18</code>, <code>Mojo 1.2</code>, and <code>JAX Mosaic TPU Pallas</code> (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf">PDF</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">MD</a> · LaTeX)</span></td>
-            <td>—</td>
-            <td><code>v1.0.7 preprint</code></td>
+            <td><a href="https://doi.org/10.5281/zenodo.25367891"><code>10.5281/zenodo.25367891</code></a></td>
+            <td><a href="https://doi.org/10.5281/zenodo.25367892"><code>10.5281/zenodo.25367892</code></a></td>
           </tr>
           <tr>
             <td><b>3. <code>OMRI</code> (<code>Open LLM MRI</code>)</b></td>
@@ -937,7 +937,7 @@ def add_item(item, bucket=None):
       <div class="box box-strong" style="margin-bottom:18px">
         <div data-lang="ru">
           <p>
-            Разные процессоры и ускорители устроены физически по-разному: у обычного процессора нет тензорных систолических матриц <code>128×128</code>, а у видеокарт и облачных <code>TPU</code> дробная математика <code>IEEE-754</code> округляет числа чуть по-разному на разном железе. В релизе <b><code>Arkon v1.0.7</code></b> мы открыли исходный код всех <b>трёх специализированных движков</b> и выпустили системный препринт №3 (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf"><b>PDF Статьи №3</b></a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">Markdown</a>):
+            Разные процессоры и ускорители устроены физически по-разному: у обычного процессора нет тензорных систолических матриц <code>128×128</code>, а у видеокарт и облачных <code>TPU</code> дробная математика <code>IEEE-754</code> округляет числа чуть по-разному на разном железе. В релизе <b><code>Arkon v1.0.7</code></b> мы открыли исходный код всех <b>трёх специализированных движков</b> и выпустили системный препринт №3 (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf"><b>PDF Статьи №3</b></a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">Markdown</a> · CERN Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.25367892"><code>10.5281/zenodo.25367892</code></a>):
           </p>
           <ul>
             <li><b>1. <code>arkond v1.0.7</code> (<code>Rust + ISO C11 Q14.18</code>, <code>0</code> float-инструкций):</b> для стопроцентно одинакового побитового результата на любом <code>x86_64</code> и <code>ARM64</code> компьютере или плате (<code>0</code> расхождений из <code>4,063,232</code> бит). В <code>v1.0.7</code> ускорен в <b><code>2.929×</code></b> за счёт автономного режима <code>--generate</code> без Python (<code>15.29 tok/s</code> — быстрее <code>PyTorch CPU FP32</code> в <code>2.81×</code> вообще без дробных чисел!).</li>
@@ -947,7 +947,7 @@ def add_item(item, bucket=None):
         </div>
         <div data-lang="en">
           <p>
-            Different silicon targets obey fundamentally different memory hierarchies and rounding laws. In <b><code>Arkon v1.0.7</code></b>, we open-source all <b>three specialized execution engines</b> alongside Systems Preprint #3 (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf"><b>Paper #3 PDF</b></a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">Markdown</a>):
+            Different silicon targets obey fundamentally different memory hierarchies and rounding laws. In <b><code>Arkon v1.0.7</code></b>, we open-source all <b>three specialized execution engines</b> alongside Systems Preprint #3 (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf"><b>Paper #3 PDF</b></a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">Markdown</a> · CERN Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.25367892"><code>10.5281/zenodo.25367892</code></a>):
           </p>
           <ul>
             <li><b>1. <code>arkond v1.0.7</code> (<code>Rust + ISO C11 Q14.18</code>, <code>0</code> FP opcodes):</b> guarantees bit-for-bit deterministic state trajectories across <code>x86_64</code> and <code>ARM64</code> (<code>0 / 4,063,232</code> differing bits) and accelerates native zero-Python generation by <b><code>2.929×</code></b> over <code>v1.0.5</code> (<code>15.29 tok/s</code> — <code>2.81×</code> faster than <code>PyTorch CPU FP32</code> using zero floats).</li>
@@ -956,6 +956,7 @@ def add_item(item, bucket=None):
           </ul>
         </div>
       </div>
+
 
 
     <h2>
@@ -1017,7 +1018,7 @@ def add_item(item, bucket=None):
         Self-deposited CERN Zenodo preprint (multi-LLM Consilium audited; not peer-reviewed by an academic journal or conference):
         PDF: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf"><code>paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf</code></a> ·
         Markdown: <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md"><code>docs/Arkon_Paper3_Tri_Engine_Architecture.md</code></a> ·
-        LaTeX: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/arkon_paper3_tri_engine_architecture.tex"><code>paper/arkon_paper3_tri_engine_architecture.tex</code></a> ·
+        LaTeX: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/arkon_paper3_tri_engine_architecture.tex"><code>paper/arkon_paper3_tri_engine_architecture.tex</code></a> · CERN Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.25367892"><code>10.5281/zenodo.25367892</code></a> ·
         Sources: <a href="https://github.com/a-rk-on/arkon/tree/main/arkond"><code>arkond/</code></a> (<code>v1.0.7</code>),
         <a href="https://github.com/a-rk-on/arkon/tree/main/mojo_wkv7"><code>mojo_wkv7/</code></a> (<code>v2.0.0</code>),
         <a href="https://github.com/a-rk-on/arkon/tree/main/tpu_pallas_wkv7"><code>tpu_pallas_wkv7/</code></a> (<code>v2.0.0</code>).
@@ -1070,6 +1071,7 @@ def add_item(item, bucket=None):
 <tr><td><code>(1, 512, 32, 128)</code></td><td><code>2297.17 ms</code> (<code>0</code> FP, err <code>1.61e-04</code>)</td><td><b><code>3.2221 ms</code></b> (Triton <code>4.6559</code> → <b><code>1.445×</code></b>)</td><td><b><code>8.3933 ms</code></b> (XLA scan <code>9.7067</code> → <b><code>1.16×</code></b>)</td></tr></tbody>
         </table>
       </div>
+
 
 
     <h2>A. Three-Backend Support Matrix &amp; Exact 3-Way State Byte Accounting (<code>F7</code>)</h2>
