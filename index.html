@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" id="meta-theme-color">
-<title>Arkon = Ark-On + a-rk-on (v1.0.8) — Science ≈ Result(Criticism) | Honesty, Reproducibility, Openness</title>
+<title>Arkon = Ark-On + a-rk-on (v1.0.9) — Science ≈ Result(Criticism) | Honesty, Reproducibility, Openness</title>
 <meta name="description" content="Arkon = Ark-On + a-rk-on — не AI, не SI и не AGI, а честная локальная статистическая рекуррентная система с фиксированной памятью (RWKV-7 7.2B для Ollama + целочисленный движок arkond Rust+C11 Q14.18 + собственная обучаемая с нуля архитектура Arkon-Zero).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://a-rk-on.github.io/">
-<meta property="og:title" content="Arkon v1.0.8 &amp; OMRI (Open LLM MRI) — Science ≈ Result(Criticism) | Honesty, Reproducibility, Openness">
+<meta property="og:title" content="Arkon v1.0.9 &amp; OMRI (Open LLM MRI) — Science ≈ Result(Criticism) | Honesty, Reproducibility, Openness">
 <meta property="og:description" content="Run RWKV-7 7.2B locally (`ollama run a-rk-on/arkon`). Constant 16.50 MiB FP16 state, zero-float C11 Q14.18 daemon `arkond` verified over 1,024 real tokens, N=30 post-hoc NIAH, and from-scratch Arkon-Zero Iso-FLOPs Knockout Duel (-42.1% PPL vs Transformer).">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='44' text-anchor='middle' fill='%23ffffff' font-family='monospace' font-weight='900' font-size='34'%3EA%3C/text%3E%3C/svg%3E">
@@ -35,7 +35,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "Arkon (Ark-On / a-rk-on)",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "license": "https://www.apache.org/licenses/LICENSE-2.0",
   "codeRepository": "https://github.com/a-rk-on/arkon",
   "url": "https://a-rk-on.github.io",
@@ -456,7 +456,7 @@
   <div class="product-bar" role="tablist">
     <button class="prod-btn active" id="prod-btn-arkon" onclick="setProduct('arkon')">
       <span class="p-title"><span data-lang="ru">1. Arkon (<code>Ark-On</code> · Ковчег &amp; <code>Arkon-Zero</code>)</span><span data-lang="en">1. Arkon (<code>Ark-On</code> · Local Vault &amp; <code>Arkon-Zero</code>)</span></span>
-      <span class="p-sub"><span data-lang="ru"><code>v1.0.8</code> Tri-Engine + <code>L0–L3</code> Память <code>ARKMEM02</code> + Эпистемический Вентиль + Статьи №3–№4</span><span data-lang="en"><code>v1.0.8</code> Tri-Engine + <code>L0–L3</code> Reversible Memory <code>ARKMEM02</code> + Epistemic Gate + Papers #3–#4</span></span>
+      <span class="p-sub"><span data-lang="ru"><code>v1.0.9</code> Tri-Engine + Sub-<code>2 GiB</code> <code>7.2B</code> Стриминг + <code>0-RAM 2b</code> Квантование + Память <code>L0–L3</code> + Статьи №3–№5</span><span data-lang="en"><code>v1.0.9</code> Tri-Engine + Sub-<code>2 GiB</code> <code>7.2B</code> Streamer + <code>0-RAM 2b</code> Quant + <code>L0–L3</code> Memory + Papers #3–#5</span></span>
     </button>
     <button class="prod-btn" id="prod-btn-omri" onclick="setProduct('omri')">
       <span class="p-title"><span data-lang="ru">2. OMRI (<code>Open LLM MRI</code> · МРТ-сканер LLM)</span><span data-lang="en">2. OMRI (<code>Open LLM MRI</code> · Layer &amp; KV-Cache Scanner)</span></span>
@@ -469,15 +469,15 @@
 
   <section class="box" id="zenodo-doi-ledger" style="margin:14px 0 18px">
     <div data-lang="ru">
-      <h2 style="margin-top:0">Реестр постоянных <code>CERN Zenodo DOI</code> (<code>Concept DOI</code> vs <code>Version DOI</code>) и что есть что (<code>Arkon v1.0.8</code> &amp; <code>OMRI v1.0.6</code>)</h2>
+      <h2 style="margin-top:0">Реестр постоянных <code>CERN Zenodo DOI</code> (<code>Concept DOI</code> vs <code>Version DOI</code>) и что есть что (<code>Arkon v1.0.9</code> &amp; <code>OMRI v1.0.6</code>)</h2>
       <p class="note" style="margin:6px 0 10px">
-        <b>Статус научных работ:</b> все четыре статьи проекта (<code>OMRI</code>, <code>OMRI-KV</code>, <code>Arkon Tri-Engine Paper #3</code> и <code>Arkon Reversible Memory &amp; Epistemic Gate Paper #4</code>) — это <b>самодепонированные научные препринты в CERN Zenodo</b>, прошедшие многораундовый перекрёстный LLM-аудит Консилиума моделей и проверку воспроизводимыми облачными стендами (не проходили формальное рецензирование академического журнала или конференции). <b><code>Concept DOI</code></b> всегда перенаправляет на самую свежую версию, а <b><code>Version / Preprint DOI</code></b> навсегда фиксирует конкретный неизменяемый архивный слепок.
+        <b>Статус научных работ:</b> все пять статей проекта (<code>OMRI</code>, <code>OMRI-KV</code>, <code>Arkon Tri-Engine Paper #3</code>, <code>Arkon Memory Ark Paper #4</code> и <code>Arkon Sub-2GiB Stream &amp; Zero-RAM Quant Paper #5</code>) — это <b>самодепонированные научные препринты в CERN Zenodo</b>, прошедшие многораундовый перекрёстный LLM-аудит Консилиума моделей и проверку воспроизводимыми облачными стендами (не проходили формальное рецензирование академического журнала или конференции). <b><code>Concept DOI</code></b> всегда перенаправляет на самую свежую версию, а <b><code>Version / Preprint DOI</code></b> навсегда фиксирует конкретный неизменяемый архивный слепок.
       </p>
     </div>
     <div data-lang="en">
-      <h2 style="margin-top:0">Official <code>CERN Zenodo DOI</code> Registry (<code>Concept DOI</code> vs <code>Pinned Version DOI</code>) — <code>Arkon v1.0.8</code> &amp; <code>OMRI v1.0.6</code></h2>
+      <h2 style="margin-top:0">Official <code>CERN Zenodo DOI</code> Registry (<code>Concept DOI</code> vs <code>Pinned Version DOI</code>) — <code>Arkon v1.0.9</code> &amp; <code>OMRI v1.0.6</code></h2>
       <p class="note" style="margin:6px 0 10px">
-        <b>Publication Status Disclosure:</b> All four papers (<code>OMRI</code>, <code>OMRI-KV</code>, <code>Arkon Tri-Engine Paper #3</code>, and <code>Arkon Reversible Memory &amp; Epistemic Gate Paper #4</code>) are <b>self-deposited scientific preprints on CERN Zenodo</b> audited across multiple rounds by a multi-LLM Consilium and verified by clean-room hardware benchmarks; they have <b>not</b> undergone academic journal or conference peer review. A <b><code>Concept DOI</code></b> always resolves to the latest release, whereas each <b><code>Version / Preprint DOI</code></b> pins an immutable archival snapshot.
+        <b>Publication Status Disclosure:</b> All five papers (<code>OMRI</code>, <code>OMRI-KV</code>, <code>Arkon Tri-Engine Paper #3</code>, <code>Arkon Memory Ark Paper #4</code>, and <code>Arkon Sub-2GiB Stream &amp; Zero-RAM Quant Paper #5</code>) are <b>self-deposited scientific preprints on CERN Zenodo</b> audited across multiple rounds by a multi-LLM Consilium and verified by clean-room hardware benchmarks; they have <b>not</b> undergone academic journal or conference peer review. A <b><code>Concept DOI</code></b> always resolves to the latest release, whereas each <b><code>Version / Preprint DOI</code></b> pins an immutable archival snapshot.
       </p>
     </div>
     <div class="table-scroll">
@@ -492,37 +492,43 @@
         </thead>
         <tbody>
           <tr>
-            <td><b>1. <code>Arkon v1.0.8</code> (<code>Ark-On</code>)</b></td>
-            <td><span data-lang="ru">Три движка (<code>arkond v1.0.8</code> <code>0</code> float · <code>mojo_wkv7 v2.0</code> · <code>tpu_pallas_wkv7 v2.0</code>) + 4-ярусная обратимая память <code>L0–L3</code> (<code>ARKMEM02</code>) и эпистемический вентиль <code>Q14.18</code></span><span data-lang="en">Tri-Engine suite (<code>arkond v1.0.8</code> <code>0</code> float · <code>mojo_wkv7 v2.0</code> · <code>tpu_pallas_wkv7 v2.0</code>) + 4-tier reversible memory <code>L0–L3</code> (<code>ARKMEM02</code>) &amp; <code>Q14.18</code> epistemic gate</span></td>
+            <td><b>1. <code>Arkon v1.0.9</code> (<code>Ark-On</code>)</b></td>
+            <td><span data-lang="ru">Три движка (<code>arkond v1.0.9</code> <code>0</code> float · <code>mojo_wkv7 v2.0</code> · <code>tpu_pallas_wkv7 v2.0</code>) + <code>Arkon-Stream</code> (<code>7.2B</code> в <code>&le; 2.00 GiB VRAM</code>) + <code>LookAtMyQuant-Arkon</code> (<code>2.0 bpw RHT+Trellis</code>, <code>ARKEMB01 0-RAM</code>) + обратимая память <code>L0–L3</code></span><span data-lang="en">Tri-Engine suite (<code>arkond v1.0.9</code> <code>0</code> float · <code>mojo_wkv7 v2.0</code> · <code>tpu_pallas_wkv7 v2.0</code>) + <code>Arkon-Stream</code> (<code>7.2B</code> in <code>&le; 2.00 GiB VRAM</code>) + <code>LookAtMyQuant-Arkon</code> (<code>2.0 bpw RHT+Trellis</code>, <code>ARKEMB01 0-RAM</code>) + <code>L0–L3</code> Memory Ark</span></td>
             <td><a href="https://doi.org/10.5281/zenodo.25245857"><code>10.5281/zenodo.25245857</code></a></td>
-            <td><a href="https://doi.org/10.5281/zenodo.25372851"><code>10.5281/zenodo.25372851</code></a> (<code>v1.0.8</code>)</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25372851"><code>10.5281/zenodo.25372851</code></a> (<code>v1.0.8 pinned; v1.0.9 syncing</code>)</td>
           </tr>
           <tr>
-            <td><b>2. <code>Arkon Paper #4</code> (<code>Memory Ark</code>)</b></td>
+            <td><b>2. <code>Arkon Paper #5</code> (<code>Stream &amp; Quant</code>)</b></td>
+            <td><span data-lang="ru">Системный препринт №5: послойный стриминг и <code>1-Pass Null-Space Woodbury</code> адаптация <code>7.2B</code> в <code>&le; 2.0–3.5 ГиБ VRAM</code>, кросс-архитектурный целочисленный <code>RHT + Row-Trellis 2.0 bpw</code>, <code>ARKEMB01 0-RAM pread</code> и спекуляция <code>ROSA-256</code> (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization_v1_0_9.pdf">PDF</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization.md">MD</a> · LaTeX)</span><span data-lang="en">Systems Preprint #5: Sub-<code>2.0–3.5 GiB VRAM</code> layer-streaming &amp; 1-pass null-space Woodbury adaptation of <code>7.2B</code>, cross-ISA integer <code>RHT + Row-Trellis 2.0 bpw</code>, <code>ARKEMB01 0-RAM pread</code> &amp; <code>ROSA-256</code> speculative verification (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization_v1_0_9.pdf">PDF</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization.md">MD</a> · LaTeX)</span></td>
+            <td>—</td>
+            <td><code>v1.0.9 preprint</code></td>
+          </tr>
+          <tr>
+            <td><b>3. <code>Arkon Paper #4</code> (<code>Memory Ark</code>)</b></td>
             <td><span data-lang="ru">Системный препринт №4: живое «разучивание» <code>L0 WKV-7</code>, 4-ярусная обратимая память <code>ARKMEM01/02</code> с <code>crypto-shredding</code> и вентиль субъективной логики <code>Q14.18</code> (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper4_Addressable_Washable_Epistemic_Memory_v1_0_8.pdf">PDF</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper4_Addressable_Washable_Epistemic_Memory.md">MD</a> · LaTeX)</span><span data-lang="en">Systems Preprint #4: live <code>L0 WKV-7</code> state un-reading, 4-tier reversible <code>ARKMEM01/02</code> cartridges with crypto-shredding &amp; <code>Q14.18</code> Subjective-Logic epistemic gate (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper4_Addressable_Washable_Epistemic_Memory_v1_0_8.pdf">PDF</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper4_Addressable_Washable_Epistemic_Memory.md">MD</a> · LaTeX)</span></td>
             <td><a href="https://doi.org/10.5281/zenodo.25373010"><code>10.5281/zenodo.25373010</code></a></td>
             <td><a href="https://doi.org/10.5281/zenodo.25373011"><code>10.5281/zenodo.25373011</code></a></td>
           </tr>
           <tr>
-            <td><b>3. <code>Arkon Paper #3</code> (<code>Tri-Engine</code>)</b></td>
+            <td><b>4. <code>Arkon Paper #3</code> (<code>Tri-Engine</code>)</b></td>
             <td><span data-lang="ru">Системный препринт №3: почему линейным матрично-рекуррентным моделям (<code>D ∈ {64, 128}</code>) нужны <code>C11 Q14.18</code>, <code>Mojo 1.2</code> и <code>JAX Mosaic TPU Pallas</code> (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf">PDF</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">MD</a> · LaTeX)</span><span data-lang="en">Systems Preprint #3: why linear matrix-recurrent models (<code>D ∈ {64, 128}</code>) require <code>C11 Q14.18</code>, <code>Mojo 1.2</code>, and <code>JAX Mosaic TPU Pallas</code> (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper3_Tri_Engine_Architecture_v1_0_7.pdf">PDF</a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper3_Tri_Engine_Architecture.md">MD</a> · LaTeX)</span></td>
             <td><a href="https://doi.org/10.5281/zenodo.25367891"><code>10.5281/zenodo.25367891</code></a></td>
             <td><a href="https://doi.org/10.5281/zenodo.25367892"><code>10.5281/zenodo.25367892</code></a></td>
           </tr>
           <tr>
-            <td><b>4. <code>OMRI</code> (<code>Open LLM MRI</code>)</b></td>
+            <td><b>5. <code>OMRI</code> (<code>Open LLM MRI</code>)</b></td>
             <td><span data-lang="ru">Модульный 2-в-1 МРТ-сканер слоёв и живого <code>KV</code>-кэша (<code>pip install omri</code>): <code>ModelSession</code>, патчи <code>b_K/γ</code>, Парето, <code>Split-Conformal</code>, <code>HTML/SVG</code> атлас</span><span data-lang="en">Modular 2-in-1 Layer &amp; Live KV-Cache MRI package (<code>pip install omri</code>): single-load <code>ModelSession</code>, <code>b_K/γ</code> patches, Pareto, <code>Split-Conformal</code>, offline <code>HTML/SVG</code> Atlas</span></td>
             <td><a href="https://doi.org/10.5281/zenodo.25320884"><code>10.5281/zenodo.25320884</code></a></td>
             <td><a href="https://doi.org/10.5281/zenodo.25330409"><code>10.5281/zenodo.25330409</code></a></td>
           </tr>
           <tr>
-            <td><b>5. Preprint #1 (<code>OMRI</code>)</b></td>
+            <td><b>6. Preprint #1 (<code>OMRI</code>)</b></td>
             <td><span data-lang="ru">Уровни <code>1–5</code>: послойная анатомия 10 моделей + 72-прогонная факторизация (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_Paper1_Layer_MRI.md"><code>OMRI_Paper1_Layer_MRI.md</code></a> · PDF · LaTeX)</span><span data-lang="en">Levels <code>1–5</code>: 10-vendor layer anatomy + 72-run factorization (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_Paper1_Layer_MRI.md"><code>OMRI_Paper1_Layer_MRI.md</code></a> · PDF · LaTeX)</span></td>
             <td>—</td>
             <td><a href="https://doi.org/10.5281/zenodo.25321036"><code>10.5281/zenodo.25321036</code></a></td>
           </tr>
           <tr>
-            <td><b>6. Preprint #2 (<code>OMRI-KV</code>)</b></td>
+            <td><b>7. Preprint #2 (<code>OMRI-KV</code>)</b></td>
             <td><span data-lang="ru">Уровни <code>KV-0..KV-3</code>: живая томография <code>past_key_values</code> на 8 моделях + 3 840 тестов McNemar (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md"><code>OMRI_KV_Paper2_Live_Cache_MRI.md</code></a> · PDF · LaTeX)</span><span data-lang="en">Levels <code>KV-0..KV-3</code>: 8-vendor live <code>past_key_values</code> tomography + 3,840 paired McNemar trials (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md"><code>OMRI_KV_Paper2_Live_Cache_MRI.md</code></a> · PDF · LaTeX)</span></td>
             <td>—</td>
             <td><a href="https://doi.org/10.5281/zenodo.25321394"><code>10.5281/zenodo.25321394</code></a></td>
@@ -543,7 +549,7 @@
     <div data-lang="ru">
       <h1>Arkon (<code>Ark-On</code> / <code>A-RK-ON</code>) не вводит людей в заблуждение и не рассказывает сказки про <code>AI</code>, <code>SI</code> и <code>AGI</code>, которых не существует — мы честно называем вещи своими именами и показываем устройство системы до самого последнего бита</h1>
       <p class="hero-lead">
-        Ваш автономный локальный ковчег для работы с текстами, кодом и документами на базе открытой рекуррентной статистической модели <b>RWKV-7 7.2B</b> (автор базовой архитектуры и чекпоинта — <b>Бо Пэн / <a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a></b> и проект RWKV, <code>Apache-2.0</code>): работает прямо на вашем компьютере без интернета, никуда ничего не отправляет и держит контекст диалога в матрице состояния фиксированного размера <b><code>16.50 MiB</code></b>, не раздувая память на длинных текстах — плюс наш целочисленный движок <code>arkond</code> (<code>Rust + C11 Q14.18</code>, <code>0</code> float-инструкций), индекс точного поиска <code>ROSA-256</code> и собственная обучаемая с нуля архитектура <b><code>Arkon-Zero</code></b> (<code>-42.1%</code> PPL против Трансформера в честной дуэли Iso-FLOPs).
+        Ваш автономный локальный ковчег для работы с текстами, кодом и документами на базе открытой рекуррентной статистической модели <b>RWKV-7 7.2B</b> (автор базовой архитектуры и чекпоинта — <b>Бо Пэн / <a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a></b> и проект RWKV, <code>Apache-2.0</code>): работает прямо на вашем компьютере без интернета, никуда ничего не отправляет и держит контекст диалога в матрице состояния фиксированного размера <b><code>16.50 MiB</code></b>, не раздувая память на длинных текстах — плюс наш целочисленный движок <code>arkond</code> (<code>Rust + C11 Q14.18</code>, <code>0</code> float-инструкций), индекс точного поиска <code>ROSA-256</code> и собственная обучаемая с нуля архитектура <b><code>Arkon-Zero</code></b> (<code>-42.1%</code> PPL против Трансформера в микро-дуэли Iso-FLOPs на <code>~24M</code> параметров / <code>5.5M</code> токенов, где <code>81.8%</code> эффекта даёт <code>Conv1D(k=4)</code>; не экстраполируется на <code>1B–3B+</code> до завершения крупного обучения; независимого внешнего человеческого code-review пока нет — открытое приглашение аудиторам).
       </p>
     </div>
 
@@ -623,7 +629,7 @@
     <div class="links-row">
       <a class="btn-link primary" href="https://ollama.com/a-rk-on/arkon">Ollama (a-rk-on/arkon)</a>
       <a class="btn-link" href="https://github.com/a-rk-on/arkon">GitHub (Source &amp; CI)</a>
-      <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">📜 Changelog (v1.0.8)</a>
+      <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">📜 Changelog (v1.0.9)</a>
       <a class="btn-link" href="#engineers" onclick="setView('ai')">⚙️ Техпаспорт / Engineer Spec</a>
       <a class="btn-link" href="https://huggingface.co/a-rk-on/arkon">Hugging Face</a>
       <a class="btn-link" href="https://crates.io/crates/arkond">crates.io</a>
@@ -921,8 +927,8 @@ def add_item(item, bucket=None):
       </div>
       <div class="box">
         <div class="benefit-num">4</div>
-        <div data-lang="ru"><h3>Целочисленный движок <code>arkond</code> (<code>635.87 KiB</code>)</h3><p>Ноль сторонних крейтов Cargo и <code>0</code> float-инструкций в <code>objdump -d</code>: теперь гоняет <b>все 32 слоя полной <code>RWKV7-G1n-7.2B</code></b> (<code>0</code> бит расхождения из <code>268.4M</code> бит состояния, Top-1 <b><code>96.88%</code></b> / Top-5 <b><code>100.0%</code></b> к <code>FP32</code>; и <code>98.83%</code> на <code>0.1B</code>).</p></div>
-        <div data-lang="en"><h3>Zero-Float <code>arkond</code> Engine (<code>635.87 KiB</code>)</h3><p>Zero Cargo crates and <code>0</code> FP instructions in <code>objdump -d</code>: now executes <b>all 32 layers of full <code>RWKV7-G1n-7.2B</code></b> (<code>0 / 268.4M</code> differing state bits, Top-1 <b><code>96.88%</code></b> / Top-5 <b><code>100.0%</code></b> vs. <code>FP32</code>; <code>98.83%</code> on <code>0.1B</code>).</p></div>
+        <div data-lang="ru"><h3>Целочисленный движок <code>arkond</code> (<code>635.87 KiB</code>)</h3><p>Ноль сторонних крейтов Cargo и <code>0</code> float-инструкций в <code>objdump -d</code>: теперь гоняет <b>все 32 слоя полной <code>RWKV7-G1n-7.2B</code></b> (<code>0</code> бит расхождения между <code>x86_64</code> и <code>ARM64</code> из <code>268.4M</code> бит <code>Q14.18</code>-состояния; близость <code>Q14.18 + INT8</code>-головы к эталону <code>PyTorch FP32</code>: Top-1 <b><code>96.88%</code></b> / Top-5 <b><code>100.0%</code></b>; и <code>98.83%</code> на <code>0.1B</code>).</p></div>
+        <div data-lang="en"><h3>Zero-Float <code>arkond</code> Engine (<code>635.87 KiB</code>)</h3><p>Zero Cargo crates and <code>0</code> FP instructions in <code>objdump -d</code>: now executes <b>all 32 layers of full <code>RWKV7-G1n-7.2B</code></b> (<code>0 / 268.4M</code> differing <code>Q14.18</code> state bits across <code>x86_64 == ARM64</code>; <code>Q14.18 + INT8</code> readout agreement vs. <code>PyTorch FP32</code>: Top-1 <b><code>96.88%</code></b> / Top-5 <b><code>100.0%</code></b>; <code>98.83%</code> on <code>0.1B</code>).</p></div>
       </div>
       <div class="box">
         <div class="benefit-num">5</div>
@@ -931,8 +937,8 @@ def add_item(item, bucket=None):
       </div>
       <div class="box">
         <div class="benefit-num">6</div>
-        <div data-lang="ru"><h3>Открытый код, CI и история релизов</h3><p>Все исходники, скрипты замеров, сырые JSON-логи, <code>SHA-256</code>, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">история v1.0.0 → v1.0.8</a> и отрицательные результаты открыты.</p></div>
-        <div data-lang="en"><h3>Open Code, CI &amp; Version History</h3><p>Source code, benchmark scripts, raw JSON outputs, <code>SHA-256</code> manifests, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">v1.0.0 → v1.0.8 changelog</a>, and negative experiments are public.</p></div>
+        <div data-lang="ru"><h3>Открытый код, CI и история релизов</h3><p>Все исходники, скрипты замеров, сырые JSON-логи, <code>SHA-256</code>, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">история v1.0.0 → v1.0.9</a> и отрицательные результаты открыты.</p></div>
+        <div data-lang="en"><h3>Open Code, CI &amp; Version History</h3><p>Source code, benchmark scripts, raw JSON outputs, <code>SHA-256</code> manifests, <a href="https://github.com/a-rk-on/arkon/blob/main/CHANGELOG.md">v1.0.0 → v1.0.9 changelog</a>, and negative experiments are public.</p></div>
       </div>
     </div>
 
@@ -988,6 +994,32 @@ def add_item(item, bucket=None):
           </ul>
         </div>
       </div>
+      <h2>
+        <span data-lang="ru">5d. Обучение и запуск <code>7.2B</code> в <code>2.0–3.5 ГБ VRAM</code> (<code>Arkon-Stream</code>), <code>0-RAM</code> ультра-сжатие <code>2.0 bpw</code> (<code>LookAtMyQuant-Arkon</code>) и Научный Препринт №5 (<code>v1.0.9</code>)</span>
+        <span data-lang="en">5d. Sub-<code>2.0 GiB</code> <code>7.2B</code> Layer-Streaming Adaptation (<code>Arkon-Stream</code>), <code>0-RAM</code> <code>2.0 bpw</code> Quantization (<code>LookAtMyQuant-Arkon</code>) &amp; Systems Preprint #5 (<code>v1.0.9</code>)</span>
+      </h2>
+      <div class="box box-strong" style="margin-bottom:18px">
+        <div data-lang="ru">
+          <p>
+            Даже без <code>KV</code>-кэша сама модель на <code>7.2 млрд</code> параметров в <code>FP16</code> весит <code>13.41 ГиБ</code> и мгновенно падает с ошибкой нехватки видеопамяти на ноутбучных видеокартах <code>2–4 ГБ VRAM</code>. В <b><code>Arkon v1.0.9</code></b> мы открыли два системных модуля — <b><code>Arkon-Stream</code></b> (<code>arkon_stream_2gb_trainer.py</code>) и <b><code>LookAtMyQuant-Arkon</code></b> (<code>arkon_lookatmyquant_kit.py</code>) — вместе с системным препринтом №5 (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization_v1_0_9.pdf"><b>PDF Статьи №5</b></a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization.md">Markdown</a>):
+          </p>
+          <ul>
+            <li><b>1. Полная 32-слойная <code>RWKV7-G1n-7.2B</code> внутри жёсткого потолка <code>2.00 ГиБ VRAM</code> (<code>Arkon-Stream</code>):</b> два вращающихся буфера слоёв + единый пинг-понг буфер словаря <code>Emb &harr; LM_Head</code> (экономия <code>512 МБ</code>) + тайловая кросс-энтропия по <code>128</code> токенов (<code>32 МБ</code> вместо <code>1+ ГБ</code> логитов при <code>0</code> расхождения градиента) проводят все <code>32/32</code> слоёв реальной <code>7.2B</code> в <b><code>1.460 ГиБ VRAM</code></b> (тогда как обычная загрузка падает на слое <code>2/32</code>). При лимите <code>3.50 ГиБ</code> однопроходная адаптация <code>1-Pass Null-Space Woodbury</code> снижает трафик <code>PCIe</code> в <b><code>3.15&times;</code></b> раза и улучшает <b><code>24/24</code> (<code>100.00%</code>)</b> отложенных спецификаций с автоматическим откатом <code>ShipGate v2</code> при малейшей утечке <code>13-грамм</code>.</li>
+            <li><b>2. Шесть узлов ультра-экономного квантования и чтения с SSD в <code>0 Б</code> RAM (<code>LookAtMyQuant-Arkon</code>):</b> целочисленное вращение Уолша–Адамара <code>RHT + Viterbi Row-Trellis 2.0 bpw + +0 Б qad_spine</code> снижает ошибку <code>2</code>-битного сжатия на отложенных активациях <code>2.9B</code> в <b><code>2.07&times;</code></b> раза (<code>5/5</code> побитовых совпадений <code>SHA-256</code> между <code>Windows 11 ARM64</code> и <code>Linux x86_64</code>); минимаксное распределение <code>W4/W2</code> по 32 слоям снижает ошибку худшего домена в <b><code>2.16&times;</code></b> раза (<code>2.96718 нат</code>); а позиционное хранилище <code>ARKEMB01 pread</code> убирает всю таблицу эмбеддингов <code>640 МБ</code> из пользовательской RAM с <b><code>0 LSB</code></b> погрешности.</li>
+            <li><b>3. Спекулятивная верификация <code>Zero-Draft ROSA-256</code> без второй модели (<code>0 Б VRAM</code>) с честным контролем границ:</b> на структурированном коде, JSON и SQL сокращает число вызовов 32-слойной <code>2.9B</code> в <b><code>4.00&times;</code></b> раза (<code>0 LSB</code> расхождения состояния в <code>Q14.18</code>), при этом мы открыто показываем отрицательный контроль на свободной неповторяющейся прозе (<code>1.00&times;</code> — ровно без выдуманного «универсального ускорения»).</li>
+          </ul>
+        </div>
+        <div data-lang="en">
+          <p>
+            Even with constant recurrent state memory, a 32-layer <code>7.2B</code> checkpoint requires <code>13.41 GiB</code> in <code>FP16</code> and immediately crashes on <code>2–4 GiB</code> laptop GPUs. In <b><code>Arkon v1.0.9</code></b>, we open-source <b><code>Arkon-Stream</code></b> (<code>arkon_stream_2gb_trainer.py</code>) and <b><code>LookAtMyQuant-Arkon</code></b> (<code>arkon_lookatmyquant_kit.py</code>) alongside Systems Preprint #5 (<a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization_v1_0_9.pdf"><b>Paper #5 PDF</b></a> · <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization.md">Markdown</a>):
+          </p>
+          <ul>
+            <li><b>1. Real 32-Layer <code>RWKV7-G1n-7.2B</code> Inside a Hard <code>2.00 GiB</code> CUDA Driver Cap (<code>Arkon-Stream</code>):</b> 2 rotating layer slots + shared <code>Emb &harr; LM_Head</code> ping-pong (<code>-512 MiB</code>) + <code>128</code>-token analytical cross-entropy (<code>32 MiB</code> logit tile, <code>0</code> loss/grad drift) run all <code>32/32</code> layers of <code>7.2B</code> in <b><code>1.460 GiB VRAM</code></b> (<code>Arm 0</code> OOM at layer <code>2/32</code>). Under a <code>3.50 GiB</code> cap, <code>1-Pass Null-Space Woodbury</code> cuts PCIe traffic <b><code>3.15&times;</code></b> and improves <b><code>24/24</code> (<code>100.00%</code>)</b> held-out specifications under <code>ShipGate v2</code> <code>13-gram</code> &amp; OOD <code>KL</code> protection.</li>
+            <li><b>2. Six Zero-Leakage Ultra-Low-Bit &amp; Zero-RAM SSD Primitives (<code>LookAtMyQuant-Arkon</code>):</b> pure-integer <code>RHT + Viterbi Row-Trellis 2.0 bpw + +0 B qad_spine</code> cuts held-out 2-bit output MSE <b><code>2.07&times;</code></b> vs scalar 2-bit RTN (<code>5/5</code> bit-exact <code>ARM64 == x86_64</code> <code>SHA-256</code> digests); simultaneous 32-layer empirical minimax <code>W4/W2</code> scheduling lowers held-out worst-domain <code>KL</code> <b><code>2.16&times;</code></b> vs First-16 (<code>2.96718 nats</code>); and <code>ARKEMB01 pread</code> removes the <code>640 MiB</code> user-space embedding table at <b><code>0 LSB</code></b> error.</li>
+            <li><b>3. Dual-Regime <code>Zero-Draft ROSA-256</code> Speculative Verification (<code>0 B</code> Draft Model) &amp; Sovereign Spine Guard:</b> reduces 32-layer <code>2.9B</code> forward calls <b><code>4.00&times;</code></b> on structured JSON/code/SQL (<code>0 LSB</code> state parity in <code>Q14.18</code>) while honestly reporting the <code>1.00&times;</code> free-prose negative-control boundary, plus <code>0.00556%</code> Sovereign spine calibration (<code>20/24</code> unseen self-ID, <code>0</code> FFN/Emb <code>SHA-256</code> violations).</li>
+          </ul>
+        </div>
+      </div>
 
     <h2>
       <span data-lang="ru">6. Пошаговая установка и частые вопросы (FAQ)</span>
@@ -1022,8 +1054,8 @@ def add_item(item, bucket=None):
   <!-- ======================================================================== -->
   <section id="section-ai">
     <h2 id="engineers">
-      <span data-lang="ru">Технический паспорт для инженеров и LLM-аудиторов (<code>v1.0.8</code>)</span>
-      <span data-lang="en">Technical Specification for Engineers &amp; LLM Auditors (<code>v1.0.8</code>)</span>
+      <span data-lang="ru">Технический паспорт для инженеров и LLM-аудиторов (<code>v1.0.9</code>)</span>
+      <span data-lang="en">Technical Specification for Engineers &amp; LLM Auditors (<code>v1.0.9</code>)</span>
     </h2>
 
     <div class="box box-strong" style="margin-bottom:18px">
@@ -1042,6 +1074,52 @@ def add_item(item, bucket=None):
         </p>
       </div>
     </div>
+      <h2>A.Stream. <code>Arkon v1.0.9</code> Sub-<code>2 GiB</code> <code>7.2B</code> Layer-Streaming &amp; Zero-RAM Quantization Suite — Systems Preprint #5 (<code>9.45 / 10 Freeze Ready</code>)</h2>
+      <p class="note">
+        Self-deposited CERN Zenodo preprint (multi-LLM Consilium audited; not peer-reviewed by an academic journal or conference; lineage attributed to <code>MakazhanAlpamys/Soup</code> Apache-2.0 &amp; <code>ShinMegamiBoson/lookatmyquant</code> MIT):
+        PDF: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization_v1_0_9.pdf"><code>paper/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization_v1_0_9.pdf</code></a> ·
+        Markdown: <a href="https://github.com/a-rk-on/arkon/blob/main/docs/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization.md"><code>docs/Arkon_Paper5_Sub2GB_Streaming_Adaptation_and_ZeroRAM_Quantization.md</code></a> ·
+        LaTeX: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/arkon_paper5_sub2gb_streaming_and_zeroram_quantization.tex"><code>paper/arkon_paper5_sub2gb_streaming_and_zeroram_quantization.tex</code></a> ·
+        Report: <a href="https://github.com/a-rk-on/arkon/blob/main/benchmarks/results/arkon_v1_0_9_stream_and_quant_t4_cleanroom_report.json"><code>arkon_v1_0_9_stream_and_quant_t4_cleanroom_report.json</code></a>.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Open-Source Subsystem (<code>v1.0.9</code>)</th>
+              <th>Mathematical / Systems Mechanism</th>
+              <th>Clean-Room Verified Metric (<code>Tesla T4</code> + <code>ARM64 == x86_64</code>)</th>
+              <th>Honest Physical Boundary (Paper #5 Table 6.1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b><code>Arkon-Stream</code> Sub-<code>2.00 GiB</code> &amp; <code>3.50 GiB</code></b><br>(<code>arkon_stream_2gb_trainer.py</code>)</td>
+              <td><code>2</code> rotating layer slots + <code>SharedEmbHeadPingPong</code> + <code>128</code>-tok analytical CE + <code>auto</code> resident planner + <code>1-Pass Null-Space Woodbury</code> + <code>ShipGate v2</code></td>
+              <td>Real 32-layer <code>RWKV7-G1n-7.2B</code>: <b><code>1.460 GiB</code></b> peak VRAM under hard <code>2.00 GiB</code> cap (<code>Arm 0</code> OOM at L<code>2</code>); under <code>3.50 GiB</code> cap: <b><code>3.15&times;</code></b> less PCIe, <b><code>24/24</code></b> specs improved (<code>NLL 2.9485 &rarr; 2.7754</code>, OOD <code>KL = 0.00222</code>)</td>
+              <td>PCIe streaming trades step time (<code>62.9–57.9 s</code>) for <code>5–10&times;</code> lower VRAM; 1-pass Woodbury updates readout projection (use 3-pass LoRA for deep features).</td>
+            </tr>
+            <tr>
+              <td><b>Integer <code>RHT + Row-Trellis 2.0 bpw + qad_spine</code></b><br>(<code>arkon_lookatmyquant_kit.py</code>)</td>
+              <td><code>int64</code> <code>FWHT-64/128</code> (<code>0</code> FP ops in butterfly) + Viterbi shift-register <code>2.0 bpw</code> LUT + <code>+0 B</code> L2-regularized channel spine</td>
+              <td><code>5/5</code> bit-exact <code>ARM64 == x86_64</code> <code>SHA-256</code> digests; held-out Split-B 2-bit output MSE reduced <b><code>2.07&times;</code></b> vs scalar 2-bit RTN (<code>4/4</code> outlier layers)</td>
+              <td>Requires L2 shrinkage (<code>&lambda;=0.02</code>, <code>[0.5, 2.0]</code> clamp) to prevent small-sample Split-A scale overfitting; offline Viterbi scales as <code>O(2^(s+2))</code>.</td>
+            </tr>
+            <tr>
+              <td><b><code>32</code>-Layer Empirical Minimax <code>W4/W2</code> &amp; <code>ARKEMB01</code></b><br>(<code>arkon_lookatmyquant_kit.py</code>)</td>
+              <td><code>Focused-Contest</code> margin/entropy/fork weights + greedy minimax + 2-opt swap knapsack + positional <code>pread</code> <code>Q14.18</code> embeddings</td>
+              <td>Simultaneous 32-layer <code>3.00 bpw</code> Split-B worst-domain <code>KL</code>: <b><code>2.96718 nats</code></b> (<b><code>2.16&times;</code></b> lower vs First-16); <code>ARKEMB01</code>: <b><code>0.00 MiB</code></b> user RAM, <b><code>0 LSB</code></b> error, <b><code>2,350.7&times;</code></b> less I/O at <code>T=32</code>; <code>Stacked MoE</code>: <b><code>40.25&times;</code></b> fewer cold loads</td>
+              <td><code>ARKEMB01</code> zeroes user-space RSS while OS VFS page cache still caches hot <code>4 KiB</code> pages unless <code>POSIX_FADV_DONTNEED</code> is set.</td>
+            </tr>
+            <tr>
+              <td><b><code>Zero-Draft ROSA-256</code> &amp; Sovereign Spine</b><br>(<code>arkon_lookatmyquant_kit.py</code>)</td>
+              <td><code>0 B</code> draft-model suffix proposer + batched <code>[1, 1+K]</code> recurrent verify + <code>0.00556%</code> readout spine with <code>FFN/Emb SHA-256</code> lock</td>
+              <td>Structured JSON/code/SQL forward calls cut <b><code>4.000&times;</code></b> (<code>0 LSB</code> in <code>Q14.18</code>); Sovereign unseen self-ID <b><code>20/24</code> (<code>83.33%</code>)</b>, <code>0</code> FFN/Emb violations, <code>Slice D KL = 0.00043</code></td>
+              <td>Free non-repetitive prose yields <code>1.00&times;</code> (honest negative control); Python state-cloning prototype requires C11/Mojo ring buffers for wall-clock parity.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
       <h2>A.Mem. <code>Arkon v1.0.8</code> Four-Tier Reversible Memory Ark (<code>L0–L3</code>) &amp; Systems Preprint #4 (<code>9.90 / 10 Freeze Ready</code>)</h2>
       <p class="note">
         Self-deposited CERN Zenodo preprint (multi-LLM Consilium audited; not peer-reviewed by an academic journal or conference):
@@ -1578,7 +1656,7 @@ print(square</code></td></tr>
             <td><code>7910ec46944c5f8dbc0617f7e88523e39e72a60c4a896e2ec6b0b4e063833d6c</code></td>
           </tr>
         </tbody>
-          <tr><td><code>rwkv7_g1n_7b2_q1418.arkhal</code></td><td>Full 32-layer <code>RWKV7-G1n-7.2B</code> (<code>7,199,141,888</code> params) <code>64B</code>-aligned <code>ARKQ1418</code> integer checkpoint for zero-float C11 <code>arkond</code></td><td><code>6.6 GiB</code></td><td><code>eb1b3c3602f7a9be1c0b746bbbc7202689c51bcd038455d0a7b335097610e144</code></td></tr>
+          <tr><td><code>rwkv7_g1n_7b2_q1418.arkhal</code></td><td>Full 32-layer <code>RWKV7-G1n-7.2B</code> (<code>7,199,141,888</code> serialized <code>.arkhal</code> trunk params; <code>7,199,932,416</code> total <code>.pth</code> scalars incl. <code>790,528</code> folded <code>ln0</code>/companion scalars) <code>64B</code>-aligned <code>ARKQ1418</code> integer checkpoint for zero-float C11 <code>arkond</code></td><td><code>6.6 GiB</code></td><td><code>eb1b3c3602f7a9be1c0b746bbbc7202689c51bcd038455d0a7b335097610e144</code></td></tr>
           <tr><td><code>rwkv7_g1n_7b2_q1418.readout.npz</code></td><td>Embedding, <code>ln0/ln_out</code> &amp; <code>INT8</code> readout sidecar (<code>allow_pickle=False</code>) for <code>rwkv7_g1n_7b2_q1418.arkhal</code></td><td><code>768.31 MiB</code></td><td><code>4725ba9e97326bf9e8820174841aaf8baa6e8807a72abe4217218dd2cbb76556</code></td></tr>
           <tr><td><code>rwkv7_g1d_0b1_q1418.arkhal</code></td><td>Official 12-layer <code>RWKV7-G1d-0.1B</code> <code>ARKQ1418</code> integer checkpoint for fast <code>arkond</code> audit</td><td><code>105.1 MiB</code></td><td><code>6d4d11db1ff2e0259df1e2f334ddaf9c8e211fa5bd65a85f24532a7ed232f7c3</code></td></tr>
           <tr><td><code>arkon_zero_duel_native_weights.pt</code></td><td>Trained from-scratch <code>Arkon-Zero</code> 3-Way Iso-FLOPs Knockout Duel checkpoint (<code>160.16</code> Mean Held-Out PPL, <code>0</code> foreign weights)</td><td><code>285.06 MiB</code></td><td><code>6c226f53d59b3f5cd1778e150af982a2fe11d96a9f56b25289cb0fd028a6375c</code></td></tr>
@@ -1586,9 +1664,9 @@ print(square</code></td></tr>
     </div>
 
     <pre># 1. Pinned CPU-only verification (&lt; 10 s, portable x86_64 &amp; ARM64, Python 3.10–3.12)
-cargo install arkond --version '=1.0.8' &amp;&amp; arkond --self-test
-git clone --branch v1.0.8 --depth 1 https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
-python -m pip install "arkond==1.0.8"
+cargo install arkond --version '=1.0.9' &amp;&amp; arkond --self-test
+git clone --branch v1.0.9 --depth 1 https://github.com/a-rk-on/arkon.git &amp;&amp; cd arkon
+python -m pip install "arkond==1.0.9"
 python benchmarks/run_all.py
 
 # 2. Self-Verifying 12-Layer Real RWKV7-G1d-0.1B on Zero-Float C11 arkond (0-bit diff + FP32 parity)
@@ -1845,7 +1923,7 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
               <li><b>Идеи, постановка задач, направление проекта:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
               <li><b>Инженерная реализация кода (<code>Mojo + Rust + C11 + Python + JAX Pallas</code>) и стендов:</b> <b><code>Gemini 4 Carbon</code></b> (в среде Google Antigravity) + многоэтапный внешний аудит Консилиума моделей (<code>Qwen</code>, <code>DeepSeek</code>, <code>Meta AI (Muse Spark 1.3)</code>, <code>Claude Opus 5.5</code>, <code>Claude Sonnet 5</code>, <code>GPT-6.3 Astra</code>, <code>GPT-OSS-120B</code>, <code>GPT-5.4-Nano</code>, <code>Grok 4.7</code>, <code>Gemini 3.1 Flash-Lite</code>, <code>IBM Granite 4.0-H-Small</code>).</li>
               <li><b>Базовая открытая архитектура и предобученные веса для проверки гипотез <code>RWKV-7</code>:</b> <b>Бо Пэн (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) и проект RWKV</b> (<code>Apache-2.0</code>) — до перехода на собственную обучаемую с нуля архитектуру <b><code>Arkon-Zero</code></b> (<code>0</code> чужих весов).</li>
-              <li><b>Сроки от нуля до первого релиза:</b> первое сообщение — <b><code>23.11.2026</code> (<code>15:39</code>)</b>, первый публичный релиз <code>v1.0.0</code> — <b><code>15.12.2026</code></b> (<b><code>22 календарных дня</code> / <code>~528 часов</code></b>; релиз <code>v1.0.8</code> — <code>2026-12-18 UTC</code>).</li>
+              <li><b>Сроки от нуля до первого релиза:</b> первое сообщение — <b><code>23.11.2026</code> (<code>15:39</code>)</b>, первый публичный релиз <code>v1.0.0</code> — <b><code>15.12.2026</code></b> (<b><code>22 календарных дня</code> / <code>~528 часов</code></b>; релиз <code>v1.0.9</code> — <code>2026-12-18 UTC</code>).</li>
             </ul>
           </div>
           <div data-lang="en">
@@ -1853,7 +1931,7 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
               <li><b>Ideas, Problem Formulation &amp; Project Direction:</b> <b>Mike Mantush</b> (<a href="https://orcid.org/0009-0004-8539-6661">ORCID 0009-0004-8539-6661</a>).</li>
               <li><b>Engineering Implementation (<code>Mojo + Rust + C11 + Python + JAX Pallas</code>) &amp; Testbeds:</b> <b><code>Gemini 4 Carbon</code></b> (in Google Antigravity) + multi-stage external adversarial Consilium audit (<code>Qwen</code>, <code>DeepSeek</code>, <code>Meta AI (Muse Spark 1.3)</code>, <code>Claude Opus 5.5</code>, <code>Claude Sonnet 5</code>, <code>GPT-6.3 Astra</code>, <code>GPT-OSS-120B</code>, <code>GPT-5.4-Nano</code>, <code>Grok 4.7</code>, <code>Gemini 3.1 Flash-Lite</code>, <code>IBM Granite 4.0-H-Small</code>).</li>
               <li><b>Open Base Architecture &amp; Pretrained Weights for Hypothesis Testing (<code>RWKV-7</code>):</b> <b>Bo Peng (<a href="https://github.com/BlinkDL/RWKV-LM">BlinkDL</a>) &amp; the RWKV Project</b> (<code>Apache-2.0</code>) — prior to transitioning to our own native from-scratch <b><code>Arkon-Zero</code></b> architecture (<code>0</code> foreign weights).</li>
-              <li><b>Timeline from Zero to Release:</b> first message on <b><code>2026-11-23</code> (<code>15:39</code>)</b> → initial public release <code>v1.0.0</code> on <b><code>2026-12-15</code></b> (<b><code>22 calendar days</code> / <code>~528 hours</code></b>; release <code>v1.0.8</code> — <code>2026-12-18 UTC</code>).</li>
+              <li><b>Timeline from Zero to Release:</b> first message on <b><code>2026-11-23</code> (<code>15:39</code>)</b> → initial public release <code>v1.0.0</code> on <b><code>2026-12-15</code></b> (<b><code>22 calendar days</code> / <code>~528 hours</code></b>; release <code>v1.0.9</code> — <code>2026-12-18 UTC</code>).</li>
             </ul>
           </div>
         </div>
