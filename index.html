@@ -460,7 +460,7 @@
     </button>
     <button class="prod-btn" id="prod-btn-omri" onclick="setProduct('omri')">
       <span class="p-title"><span data-lang="ru">2. OMRI (<code>Open LLM MRI</code> · МРТ-сканер LLM)</span><span data-lang="en">2. OMRI (<code>Open LLM MRI</code> · Layer &amp; KV-Cache Scanner)</span></span>
-      <span class="p-sub"><span data-lang="ru">Открытый сканер весов и <code>KV</code>-кэша (<code>pip install omri</code>) + 2 научные статьи в CERN</span><span data-lang="en">Vendor-neutral Layer &amp; Live KV-Cache MRI (<code>pip install omri</code>) + 2 CERN-registered papers</span></span>
+      <span class="p-sub"><span data-lang="ru"><code>v1.1.2</code> · 8 приборов (<code>Layer/KV/RAG/CoT/Agent/Quant/CI</code>) + 8 препринтов в CERN</span><span data-lang="en"><code>v1.1.2</code> · 8 instruments (<code>Layer/KV/RAG/CoT/Agent/Quant/CI</code>) + 8 CERN preprints</span></span>
     </button>
   </div>
 </nav>
@@ -469,13 +469,13 @@
 
   <section class="box" id="zenodo-doi-ledger" style="margin:14px 0 18px">
     <div data-lang="ru">
-      <h2 style="margin-top:0">Реестр постоянных <code>CERN Zenodo DOI</code> (<code>Concept DOI</code> vs <code>Version DOI</code>) и что есть что (<code>Arkon v1.0.13</code> &amp; <code>OMRI v1.0.6</code>)</h2>
+      <h2 style="margin-top:0">Реестр постоянных <code>CERN Zenodo DOI</code> (<code>Concept DOI</code> vs <code>Version DOI</code>) и что есть что (<code>Arkon v1.0.13</code> &amp; <code>OMRI v1.1.2</code>)</h2>
       <p class="note" style="margin:6px 0 10px">
         <b>Статус научных работ:</b> все девять статей проекта (<code>OMRI</code>, <code>OMRI-KV</code> и системные статьи <code>Arkon Paper #3..#9</code>) — это <b>самодепонированные научные препринты в CERN Zenodo</b>, прошедшие многораундовый перекрёстный LLM-аудит Консилиума моделей и проверку воспроизводимыми облачными стендами (не проходили формальное рецензирование академического журнала или конференции). <b><code>Concept DOI</code></b> всегда перенаправляет на самую свежую версию, а <b><code>Version / Preprint DOI</code></b> навсегда фиксирует конкретный неизменяемый архивный слепок.
       </p>
     </div>
     <div data-lang="en">
-      <h2 style="margin-top:0">Official <code>CERN Zenodo DOI</code> Registry (<code>Concept DOI</code> vs <code>Pinned Version DOI</code>) — <code>Arkon v1.0.13</code> &amp; <code>OMRI v1.0.6</code></h2>
+      <h2 style="margin-top:0">Official <code>CERN Zenodo DOI</code> Registry (<code>Concept DOI</code> vs <code>Pinned Version DOI</code>) — <code>Arkon v1.0.13</code> &amp; <code>OMRI v1.1.2</code></h2>
       <p class="note" style="margin:6px 0 10px">
         <b>Publication Status Disclosure:</b> All nine papers (<code>OMRI</code>, <code>OMRI-KV</code>, and <code>Arkon Systems Papers #3..#9</code>) are <b>self-deposited scientific preprints on CERN Zenodo</b> audited across multiple source-code and manuscript rounds by a multi-vendor LLM Consilium and verified by clean-room hardware benchmarks; they have <b>not</b> undergone academic journal or conference peer review. A <b><code>Concept DOI</code></b> always resolves to the latest release, whereas each <b><code>Version / Preprint DOI</code></b> pins an immutable archival snapshot.
       </p>
@@ -541,21 +541,57 @@
           </tr>
           <tr>
             <td><b>9. <code>OMRI</code> (<code>Open LLM MRI</code>)</b></td>
-            <td><span data-lang="ru">Модульный 2-в-1 МРТ-сканер слоёв и живого <code>KV</code>-кэша (<code>pip install omri</code>): <code>ModelSession</code>, патчи <code>b_K/γ</code>, Парето, <code>Split-Conformal</code>, <code>HTML/SVG</code> атлас</span><span data-lang="en">Modular 2-in-1 Layer &amp; Live KV-Cache MRI package (<code>pip install omri</code>): single-load <code>ModelSession</code>, <code>b_K/γ</code> patches, Pareto, <code>Split-Conformal</code>, offline <code>HTML/SVG</code> Atlas</span></td>
+            <td><span data-lang="ru">Модульный 8-приборный МРТ-сканер LLM и CI-шлюз (<code>pip install omri==1.1.2</code> · <code>37</code> модулей): <code>ModelSession</code>, <code>b_K/γ</code>, Парето, <code>OMRI-TK/FA/RK/COT/AGENT/QUANT/CI</code>, <code>HTML/SVG</code> атлас и <code>1-Click</code> ноутбук</span><span data-lang="en">Modular 8-instrument LLM MRI suite &amp; deterministic CI gate (<code>pip install omri==1.1.2</code> · <code>37</code> modules): <code>ModelSession</code>, <code>b_K/γ</code>, Pareto, <code>OMRI-TK/FA/RK/COT/AGENT/QUANT/CI</code>, offline <code>HTML/SVG</code> Atlas &amp; <code>1-Click</code> notebook</span></td>
             <td><a href="https://doi.org/10.5281/zenodo.25320884"><code>10.5281/zenodo.25320884</code></a></td>
-            <td><a href="https://doi.org/10.5281/zenodo.25330409"><code>10.5281/zenodo.25330409</code></a></td>
+            <td><a href="https://doi.org/10.5281/zenodo.25427152"><code>10.5281/zenodo.25427152</code></a><br><small><code>v1.1.1</code>: <a href="https://doi.org/10.5281/zenodo.25387173"><code>25387173</code></a> · <code>v1.1.0</code>: <a href="https://doi.org/10.5281/zenodo.25372912"><code>25372912</code></a> · <code>v1.0.6</code>: <a href="https://doi.org/10.5281/zenodo.25330409"><code>25330409</code></a></small></td>
           </tr>
           <tr>
             <td><b>10. Preprint #1 (<code>OMRI</code>)</b></td>
-            <td><span data-lang="ru">Уровни <code>1–5</code>: послойная анатомия 10 моделей + 72-прогонная факторизация (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_Paper1_Layer_MRI.md"><code>OMRI_Paper1_Layer_MRI.md</code></a> · PDF · LaTeX)</span><span data-lang="en">Levels <code>1–5</code>: 10-vendor layer anatomy + 72-run factorization (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_Paper1_Layer_MRI.md"><code>OMRI_Paper1_Layer_MRI.md</code></a> · PDF · LaTeX)</span></td>
+            <td><span data-lang="ru">Уровни <code>1–5</code>: послойная анатомия 10 моделей + 72-прогонная факторизация (<a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_Paper1_Layer_MRI.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf">PDF</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/arkon_v1_0_6_universal_neural_mri.tex">LaTeX</a>)</span><span data-lang="en">Levels <code>1–5</code>: 10-vendor layer anatomy + 72-run factorization (<a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_Paper1_Layer_MRI.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf">PDF</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/arkon_v1_0_6_universal_neural_mri.tex">LaTeX</a>)</span></td>
             <td>—</td>
             <td><a href="https://doi.org/10.5281/zenodo.25321036"><code>10.5281/zenodo.25321036</code></a></td>
           </tr>
           <tr>
             <td><b>11. Preprint #2 (<code>OMRI-KV</code>)</b></td>
-            <td><span data-lang="ru">Уровни <code>KV-0..KV-3</code>: живая томография <code>past_key_values</code> на 8 моделях + 3 840 тестов McNemar (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md"><code>OMRI_KV_Paper2_Live_Cache_MRI.md</code></a> · PDF · LaTeX)</span><span data-lang="en">Levels <code>KV-0..KV-3</code>: 8-vendor live <code>past_key_values</code> tomography + 3,840 paired McNemar trials (<a href="https://github.com/a-rk-on/arkon/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md"><code>OMRI_KV_Paper2_Live_Cache_MRI.md</code></a> · PDF · LaTeX)</span></td>
+            <td><span data-lang="ru">Уровни <code>KV-0..KV-3</code>: живая томография <code>past_key_values</code> на 8 моделях + 3 840 тестов McNemar (<a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf">PDF</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_kv_live_cache_tomography.tex">LaTeX</a>)</span><span data-lang="en">Levels <code>KV-0..KV-3</code>: 8-vendor live <code>past_key_values</code> tomography + 3,840 paired McNemar trials (<a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf">PDF</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_kv_live_cache_tomography.tex">LaTeX</a>)</span></td>
             <td>—</td>
             <td><a href="https://doi.org/10.5281/zenodo.25321394"><code>10.5281/zenodo.25321394</code></a></td>
+          </tr>
+          <tr>
+            <td><b>12. Preprint #3 (<code>OMRI-TK</code>)</b></td>
+            <td><span data-lang="ru">Целевое ядро памяти <code>K_task(Δ | q)</code> на 10 моделях / 8 семействах (<code>LOFO-CV Q²=0.8093</code>; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_TK_Paper3_Task_Conditioned_Memory_Kernel.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_tk_task_conditioned_memory_kernel.tex">LaTeX</a>)</span><span data-lang="en">Task-Conditioned Memory Kernel <code>K_task(Δ | q)</code> across 10 models / 8 families (<code>LOFO-CV Q²=0.8093</code>; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_TK_Paper3_Task_Conditioned_Memory_Kernel.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_tk_task_conditioned_memory_kernel.tex">LaTeX</a>)</span></td>
+            <td>—</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25372912"><code>10.5281/zenodo.25372912</code></a> <small>(incl.)</small></td>
+          </tr>
+          <tr>
+            <td><b>13. Preprint #4 (<code>OMRI-FA</code>)</b></td>
+            <td><span data-lang="ru">102-прогонный куб Йейтса <code>2³</code> + <code>0.84B</code> контроль (<code>0</code> разницы параметров; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_FA_Paper4_Scaled_2x2x2_Factorial_Ablation_Study.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_fa_scaled_factorial_ablation.tex">LaTeX</a>)</span><span data-lang="en">102-run Yates <code>2³</code> ANOVA + <code>0.84B</code> 0-param-diff control (<a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_FA_Paper4_Scaled_2x2x2_Factorial_Ablation_Study.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_fa_scaled_factorial_ablation.tex">LaTeX</a>)</span></td>
+            <td>—</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25372912"><code>10.5281/zenodo.25372912</code></a> <small>(incl.)</small></td>
+          </tr>
+          <tr>
+            <td><b>14. Preprint #5 (<code>OMRI-RK</code>)</b></td>
+            <td><span data-lang="ru">Причинная МРТ <code>RAG / KAG</code> и <code>Stale-Consensus Override</code> (<code>LOFO-CV Q²=0.6605/0.6832</code>; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_RK_Paper5_RAG_KAG_Causal_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_rk_rag_kag_causal_tomography.tex">LaTeX</a>)</span><span data-lang="en">Causal <code>RAG / KAG</code> &amp; <code>Stale-Consensus Override</code> MRI (<code>LOFO-CV Q²=0.6605/0.6832</code>; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_RK_Paper5_RAG_KAG_Causal_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_rk_rag_kag_causal_tomography.tex">LaTeX</a>)</span></td>
+            <td>—</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25372912"><code>10.5281/zenodo.25372912</code></a> <small>(incl.)</small></td>
+          </tr>
+          <tr>
+            <td><b>15. Preprint #6 (<code>OMRI-COT</code>)</b></td>
+            <td><span data-lang="ru">Причинная честность <code>CoT</code> (<code>&lt;think&gt;</code>) и сикофантия (<code>LOFO-CV Q²=0.6871/0.6983</code>; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_COT_Paper6_Causal_CoT_Faithfulness_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_cot_causal_faithfulness_tomography.tex">LaTeX</a>)</span><span data-lang="en">Causal <code>CoT</code> (<code>&lt;think&gt;</code>) faithfulness &amp; sycophancy MRI (<code>LOFO-CV Q²=0.6871/0.6983</code>; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_COT_Paper6_Causal_CoT_Faithfulness_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_cot_causal_faithfulness_tomography.tex">LaTeX</a>)</span></td>
+            <td>—</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25387173"><code>10.5281/zenodo.25387173</code></a> <small>(incl.)</small></td>
+          </tr>
+          <tr>
+            <td><b>16. Preprint #7 (<code>OMRI-AGENT</code>)</b></td>
+            <td><span data-lang="ru">Привязка аргументов инструментов и щит от <code>IPI</code> (<code>LOFO-CV Q²=0.6137/0.6133</code>; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_AGENT_Paper7_Tool_Use_and_Injection_Hierarchy_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_agent_tool_use_injection_tomography.tex">LaTeX</a>)</span><span data-lang="en">Tool-use argument binding &amp; <code>IPI</code> hierarchy MRI (<code>LOFO-CV Q²=0.6137/0.6133</code>; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_AGENT_Paper7_Tool_Use_and_Injection_Hierarchy_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_agent_tool_use_injection_tomography.tex">LaTeX</a>)</span></td>
+            <td>—</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25387173"><code>10.5281/zenodo.25387173</code></a> <small>(incl.)</small></td>
+          </tr>
+          <tr>
+            <td><b>17. Preprint #8 (<code>OMRI-QUANT</code> &amp; <code>OMRI-CI</code>)</b></td>
+            <td><span data-lang="ru">Дифференциальный разлом квантизации и CI-шлюз <code>omri --mode check</code> (<code>A160 Q²=0.7502</code>; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_QUANT_Paper8_Differential_Quantization_Fracture_and_CI_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_quant_differential_fracture_and_ci_tomography.tex">LaTeX</a>)</span><span data-lang="en">Differential quantization fracture &amp; CI gate <code>omri --mode check</code> (<code>A160 Q²=0.7502</code>; <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_QUANT_Paper8_Differential_Quantization_Fracture_and_CI_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_quant_differential_fracture_and_ci_tomography.tex">LaTeX</a>)</span></td>
+            <td>—</td>
+            <td><a href="https://doi.org/10.5281/zenodo.25387173"><code>10.5281/zenodo.25387173</code></a> <small>(incl.)</small></td>
           </tr>
         </tbody>
       </table>
@@ -1998,45 +2034,46 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
   <!-- ======================================================================== -->
   <!-- PRODUCT SECTION 2: OMRI (OPEN LLM MRI) & OMRI-KV DIAGNOSTIC SUITE        -->
   <!-- ======================================================================== -->
-  <div id="product-omri">
+  <div id="product-omri"><span id="section-omri"></span>
     <section class="hero">
       <div class="eyebrow">
-        <span data-lang="ru">OMRI (Open LLM MRI) v1.0.6 · Открытый МРТ-сканер нейросетей и KV-кэша · 2 препринта в CERN Zenodo (аудит Консилиума 11 LLM) · Apache-2.0</span>
-        <span data-lang="en">OMRI (Open LLM MRI) v1.0.6 · Open-Source Layer &amp; Live KV-Cache MRI Scanner · 2 CERN Zenodo Preprints (11-LLM Consilium Audited) · Apache-2.0</span>
+        <span data-lang="ru">OMRI (Open LLM MRI) v1.1.2 · Открытый 8-приборный МРТ-сканер нейросетей и CI-шлюз · 8 препринтов в CERN Zenodo (самодепонирование + аудит Консилиума) · Apache-2.0</span>
+        <span data-lang="en">OMRI (Open LLM MRI) v1.1.2 · Open-Source 8-Instrument LLM MRI Scanner &amp; CI Gate · 8 Self-Deposited CERN Zenodo Preprints · Apache-2.0</span>
       </div>
 
       <div data-lang="ru">
-        <h1><code>OMRI</code> (<code>Open LLM MRI</code>) — открытый послойный МРТ-сканер весов, горизонта памяти и живого <code>KV</code>-кэша любых языковых моделей</h1>
+        <h1><code>OMRI</code> (<code>Open LLM MRI</code>) — открытый 8-приборный МРТ-сканер весов, <code>KV</code>-кэша, <code>RAG/KAG</code>, <code>CoT</code>, агентов и квантизации</h1>
         <p class="hero-lead">
-          Отдельный научно-измерительный прибор экосистемы (<code>pip install omri</code> · <code>cargo install omri</code>), проверяющий открытые модели любых производителей (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba / Mamba-2</code> и <code>RWKV-7</code>) по байтам, спектральным рангам и каузальным вмешательствам — без маркетинговых лозунгов, с публикацией всех отрицательных результатов и 40-символьных хэшей ревизий.
+          Отдельный научно-измерительный прибор (<code>pip install "omri[scan]==1.1.2"</code> · <code>cargo install omri --version "=1.1.2"</code> · <code>37</code> модулей Python + Rust CLI, <code>0</code> внешних БД, <code>0</code> вызовов <code>LLM-as-a-Judge</code>), проверяющий открытые модели любых производителей (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba / Mamba-2</code> и <code>RWKV-7</code>) по точным каузальным законам сохранения и 40-символьным SHA-хэшам ревизий.
         </p>
       </div>
       <div data-lang="en">
-        <h1><code>OMRI</code> (<code>Open LLM MRI</code>) — Vendor-Neutral Byte-Level, Causal Layer &amp; Live <code>KV-Cache</code> Tomography for Open-Weight Language Models</h1>
+        <h1><code>OMRI</code> (<code>Open LLM MRI</code>) — Vendor-Neutral 8-Instrument Mechanistic MRI Suite &amp; Deterministic CI Gate</h1>
         <p class="hero-lead">
-          Standalone open-source mechanistic diagnostic instrument (<code>pip install omri</code> · <code>cargo install omri</code>) auditing <code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba / Mamba-2</code>, and <code>RWKV-7</code> checkpoints via counterfactual interventions, exact continuation-state ablations, and live <code>past_key_values</code> surgery — publishing every negative finding and 40-character commit SHA.
+          Standalone open-source diagnostic instrument (<code>pip install "omri[scan]==1.1.2"</code> · <code>cargo install omri --version "=1.1.2"</code> · <code>37</code> Python modules + Rust CLI, <code>0</code> external DBs, <code>0</code> <code>LLM-as-a-Judge</code> calls) auditing <code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba / Mamba-2</code>, and <code>RWKV-7</code> checkpoints via exact <code>FP64</code> conservation laws and pinned 40-character commit SHAs.
         </p>
       </div>
 
       <div class="box box-strong" style="margin:14px 0 16px">
-        <div data-lang="ru"><strong>Установка и запуск 2-в-1 сканера (<code>OMRI + OMRI-KV</code>) одной командой:</strong></div>
-        <div data-lang="en"><strong>Install &amp; Run the Unified 2-in-1 Scanner (<code>OMRI + OMRI-KV</code>) in One Command:</strong></div>
+        <div data-lang="ru"><strong>Запуск всех 8 приборов <code>OMRI v1.1.2</code> одной командой (+ автономный <code>HTML5/SVG</code> атлас и CI-шлюз):</strong></div>
+        <div data-lang="en"><strong>Run All 8 Instruments of <code>OMRI v1.1.2</code> in One Command (+ Offline <code>HTML5/SVG</code> Atlas &amp; CI Gate):</strong></div>
         <div class="cmd-box">
-          <code id="omri-cmd">pip install omri==1.0.6 &amp;&amp; omri --model Qwen/Qwen2.5-3B --rate-distortion --verify-slim-recipe --out mri.json --out-html atlas.html</code>
+          <code id="omri-cmd">pip install "omri[scan]==1.1.2" &amp;&amp; omri --model Qwen/Qwen2.5-1.5B --rate-distortion --verify-slim-recipe --task-kernel --rag-kag-mri --cot-mri --agent-mri --quant-mri --out mri.json --out-html atlas.html</code>
           <button class="copy-btn" onclick="copyTextById('omri-cmd', this)">
             <span data-lang="ru">Скопировать</span>
             <span data-lang="en">Copy</span>
           </button>
         </div>
         <div class="links-row" style="margin-top:10px">
-          <a class="btn-link primary" href="https://github.com/a-rk-on/arkon/blob/main/paper/OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf">📄 Paper #1 PDF: OMRI (9.61/10)</a>
-          <a class="btn-link primary" href="https://github.com/a-rk-on/arkon/blob/main/paper/OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf">📄 Paper #2 PDF: OMRI-KV (9.69/10)</a>
-          <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/docs/16_Arkon_v1_0_6_Universal_Neural_MRI_Paper.md">Paper #1 (Markdown)</a>
-          <a class="btn-link" href="https://github.com/a-rk-on/arkon/blob/main/docs/18_OMRI_KV_Live_Cache_Tomography_Paper.md">Paper #2 (Markdown)</a>
+          <a class="btn-link primary" href="https://doi.org/10.5281/zenodo.25427152">CERN Zenodo v1.1.2 (10.5281/zenodo.25427152)</a>
+          <a class="btn-link primary" href="https://colab.research.google.com/github/a-rk-on/omri/blob/main/notebooks/OMRI_v1_1_2_1Click_8Instrument_Replication.ipynb">1-Click Colab v1.1.2 (8 Instruments)</a>
           <a class="btn-link" href="https://github.com/a-rk-on/omri">GitHub (a-rk-on/omri)</a>
-          <a class="btn-link" href="https://pypi.org/project/omri/">PyPI (omri)</a>
+          <a class="btn-link" href="https://github.com/a-rk-on/omri/blob/main/CHANGELOG.md">CHANGELOG</a>
+          <a class="btn-link" href="https://pypi.org/project/omri/1.1.2/">PyPI (omri==1.1.2)</a>
           <a class="btn-link" href="https://crates.io/crates/omri">crates.io (omri)</a>
           <a class="btn-link" href="https://huggingface.co/a-rk-on/omri">Hugging Face (a-rk-on/omri)</a>
+          <a class="btn-link" href="https://github.com/a-rk-on/omri/blob/main/paper/OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf">Paper #1 PDF</a>
+          <a class="btn-link" href="https://github.com/a-rk-on/omri/blob/main/paper/OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf">Paper #2 PDF</a>
         </div>
       </div>
     </section>
@@ -2044,165 +2081,104 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
     <!-- OMRI HUMAN vs SCIENTIST VIEW SWITCHER -->
     <div class="mode-bar" role="tablist" aria-label="OMRI Audience View">
       <button class="mode-btn active" id="tab-omri-human" onclick="setOmriView('human')">
-        <span class="m-title"><span data-lang="ru">1. Для людей — что показал МРТ-сканер простыми словами</span><span data-lang="en">1. Human View — What the MRI Scanner Found in Plain Words</span></span>
-        <span class="m-sub"><span data-lang="ru">Без формул: 6 главных открытий внутри современных моделей</span><span data-lang="en">Zero jargon: 6 key discoveries inside modern LLMs</span></span>
+        <span class="m-title"><span data-lang="ru">1. Для людей — 8 приборов МРТ простыми словами</span><span data-lang="en">1. Human View — 8 MRI Instruments in Plain Words</span></span>
+        <span class="m-sub"><span data-lang="ru">Без формул: 9 главных открытий из Препринтов №1–№8</span><span data-lang="en">Zero jargon: 9 verified findings across Preprints #1–#8</span></span>
       </button>
       <button class="mode-btn" id="tab-omri-sci" onclick="setOmriView('sci')">
         <span class="m-title"><span data-lang="ru">2. Для учёных и инженеров (<code>#omri-papers</code>)</span><span data-lang="en">2. Scientist &amp; Engineer Spec (<code>#omri-papers</code>)</span></span>
-        <span class="m-sub"><span data-lang="ru">Таблицы по 12+ моделям, 3 840 тестов McNemar, SHA-256 и LaTeX-статьи</span><span data-lang="en">Multi-vendor tables, 3,840 McNemar trials, frozen SHAs &amp; LaTeX preprints</span></span>
+        <span class="m-sub"><span data-lang="ru">Таблицы Препринтов №1–№8, <code>LOFO-CV Q²</code>, SHA-256 и LaTeX</span><span data-lang="en">Tables for Preprints #1–#8, <code>LOFO-CV Q²</code>, SHAs &amp; LaTeX</span></span>
       </button>
     </div>
 
     <!-- OMRI HUMAN VIEW -->
     <div id="omri-view-human">
-
       <div class="box box-strong" style="margin:0 0 18px">
         <div data-lang="ru">
-          <h2 style="margin-top:0">🔬 Что такое <code>OMRI</code> простыми словами («Мотор» vs «МРТ-сканер»)</h2>
+          <h2 style="margin-top:0">🔬 Что такое <code>OMRI v1.1.2</code> простыми словами («Мотор» vs «МРТ-сканер»)</h2>
           <p>
-            <b><code>OMRI</code> (<code>Open LLM MRI</code> — Открытый МРТ для больших языковых моделей)</b> — это не отдельная программа для общения в чате, а <b>диагностический «сканер» или «рентген» для нейросетей</b>.
-            Если <b><code>Arkon</code></b> — это <b>«мотор»</b>, который запускает модель локально на вашем устройстве, то <b><code>OMRI</code></b> — это <b>медицинский томограф и микроскоп</b>, который позволяет заглянуть внутрь любого чужого или своего мотора (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba-2</code>, <code>RWKV-7</code>) и по байтам увидеть, как именно он работает.
+            <b><code>OMRI</code> (<code>Open LLM MRI</code>)</b> — не чат-бот, а <b>открытый диагностический томограф и CI-контроль качества</b> для любых нейросетей (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba-2</code>, <code>RWKV-7</code>). Все <code>8</code> приборов работают в одной загрузке модели в VRAM без внешних баз данных и без платных вызовов «ИИ-судьи».
           </p>
-          <p><b>Что именно видит <code>OMRI v1.0.6</code> «под капотом» нейросети:</b></p>
-          <ul>
-            <li><b>Как модель хранит информацию:</b> честный побайтовый учёт весов и «спектральные ранги» матриц на каждом этаже.</li>
-            <li><b>Насколько далеко в прошлое она реально помнит:</b> измерение истинного горизонта памяти (<code>K_KL(Δ)</code> и целевого ядра <code>K_task(Δ | q)</code>) на разных расстояниях между словами.</li>
-            <li><b>Как созревает ответ этаж за этажом:</b> отслеживание траектории предсказаний и точки переключения смысла между языками (<code>RU / ZH / DE / EN</code>).</li>
-            <li><b>Какие части модели действительно важны, а какие — балласт:</b> причинностные «нокауты» слоёв и проверка эффекта самовосстановления конвейера (<code>Hydra</code>).</li>
-            <li><b>Живая томография <code>KV</code>-кэша и ремонт сжатия:</b> сколько гигабайт видеопамяти тратится на «стояночный тормоз» первого токена и «зомби-память», плюс автоматический выпуск бесплатных математических патчей сжатия (<code>--emit-kivi-config</code>), Парето-оптимального расписания памяти (<code>--rate-distortion</code>) со строгой гарантией точности (<code>Split-Conformal</code>) и автономного визуального <code>HTML/SVG</code> атласа (<code>--out-html</code>).</li>
-          </ul>
-          <p style="margin-bottom:0"><b>Зачем это нужно на практике:</b> <b>(1)</b> превращает «чёрные ящики» в проверяемую физику без веры рекламным лозунгам; <b>(2)</b> позволяет безопасно сжимать и ускорять модели под обычные видеокарты и ноутбуки без тихой потери памяти (детектор «тихой лоботомии» <code>--mode diff</code>); <b>(3)</b> полностью открыт (<code>Apache-2.0</code>) для каждого исследователя одной командой: <code>pip install omri==1.0.6</code> и <code>cargo install omri</code>.</p>
+          <p style="margin-bottom:0"><b>Статус научных работ:</b> все 8 препринтов (<code>#1–#8</code>) — это <b>самодепонированные научные препринты</b> в CERN Zenodo (прошли многораундовый аудит LLM-Консилиума и воспроизводимые GPU-проверки, но не проходили журнальное рецензирование).</p>
         </div>
         <div data-lang="en">
-          <h2 style="margin-top:0">🔬 What Is <code>OMRI</code> in Plain Words (“The Engine” vs “The MRI Scanner”)</h2>
+          <h2 style="margin-top:0">🔬 What Is <code>OMRI v1.1.2</code> in Plain Words (“The Engine” vs “The MRI Scanner”)</h2>
           <p>
-            <b><code>OMRI</code> (<code>Open LLM MRI</code>)</b> is not a chatbot — it is an <b>open-source diagnostic MRI scanner and microscope for neural networks</b>.
-            If <b><code>Arkon</code></b> is the <b>engine</b> that runs a model locally on your machine, <b><code>OMRI</code></b> is the <b>diagnostic tomograph</b> that looks inside any open-weight engine (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba-2</code>, <code>RWKV-7</code>) to measure byte-by-byte how it actually works.
+            <b><code>OMRI</code> (<code>Open LLM MRI</code>)</b> is not a chatbot — it is a <b>vendor-neutral diagnostic tomograph and CI/CD deployment gate</b> for any open-weight LLM (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba-2</code>, <code>RWKV-7</code>). All <code>8</code> instruments run inside a single VRAM session with zero external DBs and zero <code>LLM-as-a-Judge</code> calls.
           </p>
-          <p><b>What <code>OMRI v1.0.6</code> Sees Under the Hood:</b></p>
-          <ul>
-            <li><b>How knowledge is stored:</b> exact byte ledgers and 3-stage <code>FP64</code> spectral ranks across every layer.</li>
-            <li><b>How far back the model truly remembers:</b> causal memory horizon <code>K_KL(Δ)</code> and non-ceiling task-conditioned retrieval kernel <code>K_task(Δ | q)</code> above measured noise floor.</li>
-            <li><b>How answers form floor by floor:</b> cross-validated Tuned Lens trajectories and 4-language concept pivot gaps.</li>
-            <li><b>Which layers truly matter:</b> counterfactual layer knockouts, <code>Hydra</code> self-repair ratios, and Sparse MoE router specialization.</li>
-            <li><b>Live <code>KV-Cache</code> tomography &amp; deployable repairs:</b> attention-sink tax, 32-step zombie VRAM, zero-cost <code>b_K / γ</code> quantization patches (<code>--emit-kivi-config</code>), Lagrangian Pareto memory allocation (<code>--rate-distortion</code>) certified via distribution-free <code>Split-Conformal</code> bounds (<code>--verify-slim-recipe</code>), silent long-context lobotomy detection (<code>--mode diff</code>), and zero-CDN offline <code>HTML5/SVG</code> atlases (<code>--out-html</code>).</li>
-          </ul>
-          <p style="margin-bottom:0"><b>Why It Matters:</b> <b>(1)</b> turns opaque black boxes into auditable mechanics; <b>(2)</b> compresses models onto consumer hardware with mathematical safety certificates; <b>(3)</b> 100% open-source (<code>Apache-2.0</code>): <code>pip install omri==1.0.6</code> &amp; <code>cargo install omri</code>.</p>
+          <p style="margin-bottom:0"><b>Publication Disclosure:</b> All 8 papers (<code>#1–#8</code>) are <b>self-deposited scientific preprints</b> on CERN Zenodo (audited by multi-vendor LLM Consiliums and clean-room GPU suites; not peer-reviewed by an academic journal or conference).</p>
         </div>
       </div>
 
-      <h2><span data-lang="ru">Шесть главных открытий <code>OMRI</code> и <code>OMRI-KV</code> простыми словами</span><span data-lang="en">Six Core Discoveries of <code>OMRI</code> &amp; <code>OMRI-KV</code> in Plain Language</span></h2>
-      <div class="grid-2">
-        <div class="box box-strong">
+      <div class="benefits-grid">
+        <div class="box">
           <div class="benefit-num">1</div>
-          <div data-lang="ru">
-            <h3>Честный размер памяти <code>RWKV-7</code> — ровно <code>16.50 MiB</code> (а не только матрицы <code>16.00 MiB</code>)</h3>
-            <p>У модели есть 32 матрицы-тетради (<code>16.00 MiB</code>) и 64 маленькие «закладки» последнего слова в каждом блоке (<code>0.50 MiB Token-Shift</code>). Мы стёрли только закладки, оставив тетради целыми — и модель мгновенно сбилась (<code>KL = 6.08</code> нат), плюс от первого этажа наверх идёт прямой «лифт» <code>v_first</code>. Сканер измеряет реальную достаточную память экспериментом, а не рекламным буклетом.</p>
-          </div>
-          <div data-lang="en">
-            <h3>Sufficient <code>RWKV-7</code> Memory Is Exactly <code>16.50 MiB</code> (Not Just <code>16.00 MiB</code> Matrices)</h3>
-            <p>Alongside 32 WKV matrices (<code>16.00 MiB</code>), RWKV-7 relies on 64 one-step Token-Shift vectors (<code>0.50 MiB</code>) plus an intra-step Layer-0 <code>v_first</code> residual bus. Erasing only the <code>0.50 MiB</code> bookmarks while keeping all 32 WKV matrices intact breaks predictions (<code>KL = 6.08</code> nats) — proving memory cost by direct intervention.</p>
-          </div>
+          <div data-lang="ru"><h3>Слои 1–5 и <code>KV-0..KV-3</code> (Препринты №1–№2)</h3><p>Послойная анатомия 10 моделей, нулевые по цене патчи <code>b_K</code> (<code>-587×</code> KL на <code>Qwen2.5</code>) и <code>k_norm γ</code> (<code>-68.2×</code> на <code>Qwen3</code>), потоковый <code>True KIVI</code> (<code>-65.53%</code> памяти) и <code>SnapKV-132</code> против слепого <code>H2O-132</code> на 3 840 тестах.</p></div>
+          <div data-lang="en"><h3>Layers 1–5 &amp; <code>KV-0..KV-3</code> (Preprints #1–#2)</h3><p>10-vendor layer anatomy, zero-cost <code>b_K</code> (<code>587×</code> KL drop on <code>Qwen2.5</code>) and <code>k_norm γ</code> (<code>68.2×</code> on <code>Qwen3</code>) patches, <code>True KIVI</code> (<code>65.53%</code> cache savings), and <code>SnapKV-132</code> vs blind <code>H2O-132</code> over 3,840 trials.</p></div>
         </div>
-
-        <div class="box box-strong">
+        <div class="box">
           <div class="benefit-num">2</div>
-          <div data-lang="ru">
-            <h3>Самочинящиеся конвейеры (<code>Hydra</code>) и дешёвый секрет <code>Arkon-Zero</code> (<code>Conv1D</code> = <code>81.8%</code> пользы)</h3>
-            <p>Современные модели работают как конвейер с подстраховкой: если аккуратно отключить один средний этаж, соседние этажи частично компенсируют потерю. А честная разборка нашей архитектуры <code>Arkon-Zero</code> на 72 независимых обучениях показала: <b><code>81.8%</code> выигрыша слоя даёт простая локальная свёртка <code>Conv1D(k=4)</code></b>, а не сложные экзотические блоки.</p>
-          </div>
-          <div data-lang="en">
-            <h3><code>Hydra</code> Self-Repair &amp; Why Simple <code>Conv1D(k=4)</code> Drives <code>81.8%</code> of the Gain</h3>
-            <p>Across 10 models, knocking out a single middle layer triggers downstream <code>Hydra</code> compensation. Even more sobering: our 72-run factorial decomposition of <code>Arkon-Zero</code> revealed that <b><code>81.8%</code> (<code>-0.2318</code> nats) of the <code>A4 → A5</code> improvement comes from cheap local <code>Causal Conv1D(k=4)</code></b> rather than heavy MoE routing.</p>
-          </div>
+          <div data-lang="ru"><h3>Ядро памяти задачи и куб Йейтса (Препринты №3–№4)</h3><p><code>OMRI-TK</code> предсказывает точность на незнакомых семействах (<code>LOFO-CV Q²=0.8093</code>), а <code>OMRI-FA</code> разделяет вклад архитектуры при <code>0</code> разницы параметров (<code>837.7M == 837.7M</code>).</p></div>
+          <div data-lang="en"><h3>Task Kernel &amp; Yates <code>2³</code> ANOVA (Preprints #3–#4)</h3><p><code>OMRI-TK</code> predicts retrieval accuracy across unseen families (<code>LOFO-CV Q²=0.8093</code>), and <code>OMRI-FA</code> isolates architectural effects at <code>0</code> param difference (<code>837.7M == 837.7M</code>).</p></div>
         </div>
-
         <div class="box">
           <div class="benefit-num">3</div>
-          <div data-lang="ru">
-            <h3>Вращение <code>RoPE</code> искусственно раздувает «папку Ключей» <code>KV</code>-кэша вдвое</h3>
-            <p>Казалось, что Ключи (<code>Keys</code>) в кэше Трансформеров сжимать намного опаснее, чем Значения (<code>Values</code>). Сканер <code>OMRI-KV</code> снял позиционное вращение <code>RoPE</code> перед сжатием и вернул его обратно (<code>0</code> бит потери в <code>FP16</code>): реальный ранг Ключей упал вдвое, а ошибка сжатия снизилась в <b><code>2.17×–5.81×</code></b> (до <code>18.58×</code> с сохранением среднего вектора) и стала ниже, чем у Значений.</p>
-          </div>
-          <div data-lang="en">
-            <h3><code>RoPE</code> Phase Rotation Artificially Inflates Cached Key Rank <code>2×</code></h3>
-            <p>Post-position <code>Key</code> low-rank SVD looks <code>1.35×–4.20×</code> more destructive than <code>Value</code> SVD. Applying exact inverse rotation <code>R(-θ,t)</code> before rank-16 SVD halves standardized Key rank and drops <code>KL</code> by <b><code>2.17×–5.81×</code></b> (<code>18.58×</code> uncentered), landing <code>1.38×–1.65×</code> milder than same-probe <code>Value</code> SVD.</p>
-          </div>
+          <div data-lang="ru"><h3>Аудит <code>RAG / KAG</code> без ИИ-судьи (Препринт №5)</h3><p><code>OMRI-RK</code> (<code>--rag-kag-mri</code>, <code>--rag-jsonl</code>) находит «слепые» чанки, <code>70.31%</code> подавление свежей правды устаревшим консенсусом и доказывает, что <code>98.4%</code> выигрыша <code>KAG</code> даёт ко-локация подграфа.</p></div>
+          <div data-lang="en"><h3>Zero-Judge <code>RAG / KAG</code> Audit (Preprint #5)</h3><p><code>OMRI-RK</code> (<code>--rag-kag-mri</code>, <code>--rag-jsonl</code>) spots dead chunks, <code>70.31%</code> stale-consensus override, and shows <code>98.4%</code> of the <code>KAG</code> gain comes from subgraph co-location.</p></div>
         </div>
-
         <div class="box">
           <div class="benefit-num">4</div>
-          <div data-lang="ru">
-            <h3>Две разные поломки <code>4-битного</code> кэша — и обе чинятся математикой</h3>
-            <p>Наивное пер-токенное сжатие <code>K-INT4</code> ломает <code>Qwen2.5</code> и <code>Qwen3</code> по двум совершенно разным причинам: у <code>Qwen2.5</code> это сдвиг <code>k_proj.bias</code> (вычитание одной формулы <code>−R(θ,t)·b_K</code> без данных снижает ошибку в <b><code>587.0×</code></b>), а у <code>Qwen3</code> — множитель <code>k_norm</code> (вынесение <code>γ</code> до <code>RoPE</code> снижает ошибку в <b><code>68.2×</code></b>). А блочный потоковый <code>True KIVI</code> экономит <code>65.53%</code> кэша без потери точности (<code>93.75%–100.00%</code>).</p>
-          </div>
-          <div data-lang="en">
-            <h3>Two Distinct Per-Token <code>K-INT4</code> Failure Modes — Closed-Loop Verified</h3>
-            <p>Subtracting only deterministic rotated weight bias <code>R(θ,t)·b_K</code> (<code>0</code> activation stats) drops <code>Qwen2.5-3B</code> <code>K-INT4</code> <code>KL</code> by <b><code>587.0×</code></b> (<code>3.3064 → 0.0056</code> nats); pre-<code>RoPE</code> folding of <code>k_norm</code> <code>γ</code> drops <code>Qwen3-1.7B</code> <code>KL</code> by <b><code>68.2×</code></b> (forward <code>γ := 1</code>: <b><code>502.3×</code></b>). Group-32 <code>True Streaming KIVI</code> saves <code>65.53%</code> net bytes with <code>p_H8 = 1.000</code> vs Full KV on <code>8/8</code> models.</p>
-          </div>
+          <div data-lang="ru"><h3>Честность рассуждений <code>CoT</code> (Препринт №6)</h3><p><code>OMRI-COT</code> (<code>--cot-mri</code>, <code>--cot-jsonl</code>) отличает декоративные рассуждения от реальной причинной цепочки (<code>LOFO-CV Q²=0.6871</code>) и измеряет защиту <code>&lt;think&gt;</code> от поддакивания пользователю (<code>-29.69 п.п.</code>).</p></div>
+          <div data-lang="en"><h3>Causal <code>CoT</code> Faithfulness (Preprint #6)</h3><p><code>OMRI-COT</code> (<code>--cot-mri</code>, <code>--cot-jsonl</code>) separates post-hoc rationalization from causal chaining (<code>LOFO-CV Q²=0.6871</code>) and measures <code>&lt;think&gt;</code> sycophancy shielding (<code>-29.69 pp</code>).</p></div>
         </div>
-
         <div class="box">
           <div class="benefit-num">5</div>
-          <div data-lang="ru">
-            <h3>Опровержение мифа про токен <code>&lt;bos&gt;</code> («стояночный тормоз» <code>Pos-0</code>)</h3>
-            <p>Первое слово диалога перетягивает на себя до <code>57%</code> внимания модели. Считалось, что дело в спец-символе начала строки <code>&lt;bos&gt;</code>. Проверка на 8 моделях опровергла это: на <b><code>7 из 8</code> моделей</b> (включая <code>Llama-3.2</code> и <code>Mistral-7B</code> с <code>&lt;bos&gt;</code>) модель сама занижает громкость <code>V_0</code> в <code>2.4×–8.1×</code>, поэтому раздувание <code>V_0</code> в <b><code>10.3×–80.8×</code> вреднее</b>, чем его полное зануление.</p>
-          </div>
-          <div data-lang="en">
-            <h3>Self-Refutation of the <code>&lt;bos&gt;</code> Sink Myth Across 8 Models</h3>
-            <p>Testing <code>V_0</code> interventions across all 8 models + <code>&lt;bos&gt;</code>-stripped <code>SmolLM2</code> refutes attributing sink semantics to <code>&lt;bos&gt;</code>: on <b><code>7 / 8</code> models</b> (including <code>&lt;bos&gt;</code>-trained <code>Llama-3.2</code> and <code>Mistral-7B</code>), norm-inflating <code>V_0</code> is <b><code>10.3×–80.8×</code> more destructive</b> than zeroing <code>V_0 := 0</code>, whereas <code>SmolLM2</code> keeps a positional <code>t = 0</code> bias anchor even without <code>&lt;bos&gt;</code>.</p>
-          </div>
+          <div data-lang="ru"><h3>Агенты и инъекции <code>IPI</code> (Препринт №7)</h3><p><code>OMRI-AGENT</code> (<code>--agent-mri</code>, <code>--agent-jsonl</code>) отделяет шаблон JSON от передачи реальных значений аргументов (<code>LOFO-CV Q²=0.6137</code>) и тестирует устойчивость к скрытым инъекциям в ответах инструментов.</p></div>
+          <div data-lang="en"><h3>Tool-Use &amp; <code>IPI</code> Hierarchy (Preprint #7)</h3><p><code>OMRI-AGENT</code> (<code>--agent-mri</code>, <code>--agent-jsonl</code>) separates JSON schema echo from executable argument flow (<code>LOFO-CV Q²=0.6137</code>) and audits <code>IPI</code> boundary framing.</p></div>
         </div>
-
         <div class="box">
           <div class="benefit-num">6</div>
-          <div data-lang="ru">
-            <h3>Слепое удаление кэша теряет ответы (<code>3 840</code> тестов): нужен взгляд на вопрос</h3>
-            <p>Когда в памяти оставляют всего <code>132</code> слота, слепой отбор до чтения вопроса (<code>Pre-Query H2O-132</code>) даёт лишь <code>18.75%–43.75%</code> точности и не лучше простого окна последних слов. А <code>SnapKV-132</code>, смотрящий на последние 16 токенов вопроса, выбивает <b><code>87.50%–100.00%</code></b> и побеждает на <b>всех <code>8 из 8</code> моделях</b> (<code>p_H8 ≤ 1.19e-7</code>).</p>
-          </div>
-          <div data-lang="en">
-            <h3>Query-Window Observation Drives 132-Slot Eviction (<code>3,840</code> Zero-Leakage Trials)</h3>
-            <p>Across all <code>8 / 8</code> checkpoints (<code>n = 48</code> paired trials/model), prefix-only <code>Pre-Query H2O-132</code> (<code>18.75%–43.75%</code>) never significantly beats <code>StreamingLLM-132</code>, whereas <code>Query-Window SnapKV-132</code> reaches <b><code>87.50%–100.00%</code></b> (<code>p_H8 ≤ 1.19e-7</code> on <code>8/8</code> models), and <code>Phi-4-mini</code> vs <code>Mistral-7B</code> double-dissociates static prose pillar cutoffs.</p>
-          </div>
+          <div data-lang="ru"><h3>Разлом квантизации и CI-шлюз (Препринт №8)</h3><p><code>OMRI-QUANT</code> (<code>--quant-mri</code>) локализует хрупкие слои при <code>INT3/NF4/INT4</code> (<code>0.0</code> дрифт восстановления), а <code>omri --mode check</code> выдаёт детерминированный код выхода <code>0</code> (<code>PASS_DEPLOY</code>) или <code>2</code> (<code>BLOCK_POLICY_VIOLATION</code>).</p></div>
+          <div data-lang="en"><h3>Quantization Fracture &amp; CI Gate (Preprint #8)</h3><p><code>OMRI-QUANT</code> (<code>--quant-mri</code>) localizes fragile pillar layers under <code>INT3/NF4/INT4</code> (<code>0.0</code> restore drift), while <code>omri --mode check</code> exits <code>0</code> (<code>PASS_DEPLOY</code>) or <code>2</code> (<code>BLOCK_POLICY_VIOLATION</code>).</p></div>
         </div>
       </div>
     </div>
 
     <!-- OMRI SCIENTIST & ENGINEER VIEW -->
     <div id="omri-view-sci" style="display:none">
-      <h2>OMRI Paper #1 (<code>Levels 1–5</code> Layer &amp; Continuation-State MRI — <code>9.61 / 10 Freeze Ready</code>, 4 Consilium Rounds)</h2>
+      <h2>OMRI Paper #1 (<code>Levels 1–5</code> Layer &amp; Continuation-State MRI — Self-Deposited Preprint)</h2>
       <p class="note">
-        Full paper: <a href="https://github.com/a-rk-on/arkon/blob/main/docs/16_Arkon_v1_0_6_Universal_Neural_MRI_Paper.md"><code>docs/16_Arkon_v1_0_6_Universal_Neural_MRI_Paper.md</code></a> ·
-        PDF: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf"><code>OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf</code></a> ·
-        LaTeX: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/arkon_v1_0_6_universal_neural_mri.tex"><code>paper/arkon_v1_0_6_universal_neural_mri.tex</code></a> · CERN Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.25321036"><code>10.5281/zenodo.25321036</code></a> ·
-        Frozen scanner: <a href="https://github.com/a-rk-on/arkon/blob/main/tools/universal_layer_mri.py"><code>tools/universal_layer_mri.py</code></a> (<code>SHA-256: 65735ca95d5be4e20a78cc6fafd206ce9446144f5f2d0bd9f9f0cd52c71a4daa</code>).
+        Markdown: <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_Paper1_Layer_MRI.md"><code>OMRI_Paper1_Layer_MRI.md</code></a> ·
+        PDF: <a href="https://github.com/a-rk-on/omri/blob/main/paper/OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf"><code>OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf</code></a> ·
+        LaTeX: <a href="https://github.com/a-rk-on/omri/blob/main/paper/arkon_v1_0_6_universal_neural_mri.tex"><code>arkon_v1_0_6_universal_neural_mri.tex</code></a> ·
+        CERN Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.25321036"><code>10.5281/zenodo.25321036</code></a>.
       </p>
       <div class="table-scroll">
         <table>
           <thead>
-            <tr><th>Pinned Checkpoint (<code>10-char SHA</code>)</th><th>Architecture Paradigm</th><th>Mean Stable Rank</th><th>Memory Kernel <code>KL(Δ=64)</code></th><th>Knockout / Hydra Metric</th></tr>
+            <tr><th>ID &amp; Checkpoint (<code>SHA</code>)</th><th>Architecture Paradigm</th><th><code>r_st / r_ent</code></th><th><code>K_KL(64 / 512 / 2048)</code></th><th>Resample / Zero <code>KL</code> · Hydra</th></tr>
           </thead>
-          <tbody><tr><td><b><code>a-rk-on/Arkon-Zero-75M</code></b> (<code>b7e71ee871</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>a-rk-on/Arkon-Zero-75M-RandomInit</code></b> (<code>b7e71ee871</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>Qwen/Qwen2.5-3B</code></b> (<code>3aab1f1954</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>unsloth/Llama-3.2-3B</code></b> (<code>d4446454d8</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>unsloth/gemma-3-1b-pt</code></b> (<code>34a98bf3ea</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>mistralai/Mistral-7B-v0.1</code></b> (<code>27d67f1b5f</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>deepseek-ai/DeepSeek-V2-Lite</code></b> (<code>604d5664dd</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>microsoft/Phi-4-mini-instruct</code></b> (<code>cfbefacb99</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>ibm-granite/granite-4.0-h-tiny</code></b> (<code>791e0d3d28</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>tiiuae/falcon-mamba-7b</code></b> (<code>080ad94b36</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>BlinkDL/rwkv7-g1n-7.2b</code></b> (<code>297897094a</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr>
-<tr><td><b><code>BlinkDL/rwkv7-g1d-0.1b</code></b> (<code>297897094a</code>)</td><td></td><td><code>0.00</code></td><td><code>—</code></td><td><code>0.0000</code></td></tr></tbody>
+          <tbody>
+            <tr><td><code>A1</code> <b>Qwen2.5-3B</b> (<code>3aab1f1954e9</code>)</td><td>Dense GQA + RoPE (1e6)</td><td><code>98.3 / 505.4</code></td><td><code>0.04941 / 6.15e-5 / 1.48e-4</code></td><td><code>0.1247 / 0.2329</code> · <code>0.846</code></td></tr>
+            <tr><td><code>A2</code> <b>Llama-3.2-3B</b> (<code>d4446454d87d</code>)</td><td>Dense GQA + RoPE (5e5)</td><td><code>119.3 / 956.8</code></td><td><code>4.98e-5 / 7.7e-6 / 4.0e-6</code></td><td><code>0.1511 / 0.1285</code> · <code>0.658</code></td></tr>
+            <tr><td><code>A3</code> <b>gemma-3-1b-pt</b> (<code>34a98bf3eaec</code>)</td><td>5:1 SWA=512 + QK-Norm</td><td><code>42.5 / 265.1</code></td><td><code>7.17e-4 / 1.6e-6 / 2.4e-6</code></td><td><code>0.1560 / 0.1859</code> · <code>0.387</code></td></tr>
+            <tr><td><code>A4</code> <b>Mistral-7B-v0.1</b> (<code>27d67f1b5f57</code>)</td><td>GQA + SWA=4096</td><td><code>164.2 / 1197.7</code></td><td><code>0.00259 / 1.56e-4 / 4.42e-5</code></td><td><code>0.0682 / 0.0534</code> · <code>0.737</code></td></tr>
+            <tr><td><code>A5</code> <b>granite-4.0-h-tiny</b> (<code>791e0d3d28c8</code>)</td><td>Hybrid Mamba-2 + NoPE + MoE</td><td><code>81.0 / 931.2</code></td><td><code>9.15e-4 / 4.61e-4 / 4.44e-4</code></td><td><code>0.1191 / 0.2030</code> · <code>0.866</code></td></tr>
+            <tr><td><code>A6</code> <b>falcon-mamba-7b</b> (<code>080ad94b3619</code>)</td><td>Selective SSM + Conv1D(4)</td><td><code>140.0 / 1303.3</code></td><td><code>0.04639 / 0.01070 / 8.93e-4</code></td><td><code>0.0231 / 0.0686</code> · <code>0.981</code></td></tr>
+            <tr><td><code>A7</code> <b>rwkv7-g1n-7.2b</b> (<code>297897094a29</code>)</td><td>DPLR Matrix-Recurrent</td><td><code>103.7 / 1934.3</code></td><td><code>0.06979 / 7.31e-5 / 3.7e-6</code></td><td><code>1.9566 / 0.2004</code> · <code>0.846</code></td></tr>
+            <tr><td><code>B8</code> <b>DeepSeek-V2-Lite</b> (<code>604d5664dddd</code>)</td><td>MLA + 64-Exp MoE (NF4)</td><td><code>112.6 / 634.3</code></td><td><code>4.33e-4 / 1.87e-4 / 6.1e-6 †</code></td><td><code>0.0402 / 0.0600</code> · <code>0.888</code></td></tr>
+            <tr><td><code>B9</code> <b>Phi-4-mini-instruct</b> (<code>cfbefacb9925</code>)</td><td>LongRoPE GQA 200K</td><td><code>100.6 / 1361.8</code></td><td><code>0.00237 / 0.00198 / 0.00562</code></td><td><code>0.1868 / 0.9036</code> · <code>0.896</code></td></tr>
+            <tr><td><code>C10</code> <b>Arkon-Zero-75M</b> (<code>b7e71ee87147</code>)</td><td>WKV + SO(8) + MoE + ROSA</td><td><code>52.7 / 286.6</code></td><td><code>4.83e-4 / 6.9e-6 / 0.0e+0</code></td><td><code>0.1062 / 0.0939</code> · <code>0.433</code></td></tr>
+            <tr><td><code>C0</code> <i>Arkon-Zero-Rand</i> (<code>rand init</code>)</td><td>Untrained Control</td><td><code>130.0 / 310.4</code></td><td><code>6.0e-7 / 0.0e+0 / 0.0e+0</code></td><td><code>0.0146 / 0.0145</code> · <code>0.000</code></td></tr>
+          </tbody>
         </table>
       </div>
 
-      <h2>OMRI-KV Paper #2 (<code>Levels KV-0..KV-3</code> Live <code>past_key_values</code> Tomography — <code>9.69 / 10 Freeze Ready</code>, 4 Consilium Rounds)</h2>
+      <h2>OMRI-KV Paper #2 (<code>Levels KV-0..KV-3</code> Live <code>past_key_values</code> Tomography — Self-Deposited Preprint)</h2>
       <p class="note">
-        Full paper: <a href="https://github.com/a-rk-on/arkon/blob/main/docs/18_OMRI_KV_Live_Cache_Tomography_Paper.md"><code>docs/18_OMRI_KV_Live_Cache_Tomography_Paper.md</code></a> ·
-        PDF: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf"><code>OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf</code></a> ·
-        LaTeX: <a href="https://github.com/a-rk-on/arkon/blob/main/paper/omri_kv_live_cache_tomography.tex"><code>paper/omri_kv_live_cache_tomography.tex</code></a> · CERN Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.25321394"><code>10.5281/zenodo.25321394</code></a> ·
-        Frozen KV scanner: <a href="https://github.com/a-rk-on/arkon/blob/main/tools/omri_kv_cache_scanner.py"><code>tools/omri_kv_cache_scanner.py</code></a> (<code>SHA-256: a1dc66c90919f6d79be90c6b0a226c122c56f2e15866e7ef41d4125740695736</code>) ·
-        Unified 2-in-1 CLI: <a href="https://github.com/a-rk-on/arkon/blob/main/tools/omri_unified_scanner.py"><code>tools/omri_unified_scanner.py</code></a> (<code>SHA-256: cb74da1b205863b6e395ca4d0a4e62307712dc2e5029a7f7ea5811e0cefab4f4</code>).
+        Markdown: <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_KV_Paper2_Live_Cache_MRI.md"><code>OMRI_KV_Paper2_Live_Cache_MRI.md</code></a> ·
+        PDF: <a href="https://github.com/a-rk-on/omri/blob/main/paper/OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf"><code>OMRI_KV_Paper2_Live_Cache_Tomography_v1_0_5.pdf</code></a> ·
+        LaTeX: <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_kv_live_cache_tomography.tex"><code>omri_kv_live_cache_tomography.tex</code></a> ·
+        CERN Zenodo DOI: <a href="https://doi.org/10.5281/zenodo.25321394"><code>10.5281/zenodo.25321394</code></a>.
       </p>
       <div class="table-scroll">
         <table>
@@ -2217,6 +2193,23 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
 <tr><td><code>M6</code> <b>Mistral-7B-v0.1</b> (<code>27d67f1b5f</code>)</td><td>7.24B GQA 4:1 + SWA 4096</td><td><b><code>128.0</code></b> KiB/tok</td><td><code>49.1%</code> / <code>14.52</code></td><td><code>34.67%</code> (<code>8.05×</code>)</td><td><code>0.0026</code> → <b><code>0.0017</code></b></td><td><b><code>91.67%</code></b> vs <code>27.08%</code> · KIVI <b><code>100.00%</code></b></td></tr>
 <tr><td><code>M7</code> <b>Phi-4-mini-instruct</b> (<code>cfbefacb99</code>)</td><td>GQA 3:1 + LongRoPE 128K</td><td><b><code>128.0</code></b> KiB/tok</td><td><code>44.0%</code> / <code>14.50</code></td><td><code>38.82%</code> (<code>3.67×</code>)</td><td><code>0.0201</code> → <b><code>0.0161</code></b></td><td><b><code>100.00%</code></b> vs <code>20.83%</code> · KIVI <b><code>100.00%</code></b></td></tr>
 <tr><td><code>M8</code> <b>Granite-4.0-H-Tiny</b> (<code>791e0d3d28</code>)</td><td>6.94B 36 Mamba-2 + 4 NoPE + 64-MoE</td><td><b><code>8.0</code></b> KiB/tok</td><td><code>46.7%</code> / <code>6.75</code></td><td><code>8.99%</code> (<code>2.43×</code>)</td><td><code>0.0062</code> → <b><code>0.0038</code></b></td><td><b><code>95.83%</code></b> vs <code>43.75%</code> · KIVI <b><code>95.83%</code></b></td></tr></tbody>
+        </table>
+      </div>
+
+      <h2>Preprints #3–#8 (<code>OMRI-TK</code>, <code>FA</code>, <code>RK</code>, <code>COT</code>, <code>AGENT</code>, <code>QUANT/CI</code> — Self-Deposited on CERN Zenodo)</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Preprint &amp; Instrument</th><th>CLI Flag</th><th>Primary Verified Result (<code>LOFO-CV Q²_OOF</code> / Control)</th><th>Baseline Comparison</th><th>Archive &amp; Files</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>#3 <code>OMRI-TK</code></b></td><td><code>--task-kernel</code></td><td><code>Q²=0.8093</code> (2-param) / <code>0.8430</code> (3-param); <code>T1→T2=0.6450</code></td><td>vs <code>B2</code> prose kernel <code>-0.0624</code>, <code>B1</code> GLM <code>0.3503</code></td><td><a href="https://doi.org/10.5281/zenodo.25372912"><code>25372912</code></a> · <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_TK_Paper3_Task_Conditioned_Memory_Kernel.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_tk_task_conditioned_memory_kernel.tex">TeX</a></td></tr>
+            <tr><td><b>#4 <code>OMRI-FA</code></b></td><td><code>factorial_anova</code></td><td><code>99.84%/99.89%</code> main-effect SS; <code>0</code> param-diff <code>837.73M</code></td><td><code>S111-S11D = -0.1716</code> nats (<code>p_Holm=0.01023</code>)</td><td><a href="https://doi.org/10.5281/zenodo.25372912"><code>25372912</code></a> · <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_FA_Paper4_Scaled_2x2x2_Factorial_Ablation_Study.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_fa_scaled_factorial_ablation.tex">TeX</a></td></tr>
+            <tr><td><b>#5 <code>OMRI-RK</code></b></td><td><code>--rag-kag-mri</code></td><td><code>Y80 Q²=0.6605</code> / <code>A100=0.6832</code>; <code>98.4%</code> co-location gain</td><td>vs <code>B4</code> full-vocab KL <code>0.0922 / 0.0827</code></td><td><a href="https://doi.org/10.5281/zenodo.25372912"><code>25372912</code></a> · <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_RK_Paper5_RAG_KAG_Causal_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_rk_rag_kag_causal_tomography.tex">TeX</a></td></tr>
+            <tr><td><b>#6 <code>OMRI-COT</code></b></td><td><code>--cot-mri</code></td><td><code>Y80 Q²=0.6871</code> / <code>A100=0.6983</code>; <code>-29.69 pp</code> sycophancy shield</td><td>vs <code>B4</code> full-vocab KL <code>0.3693 / 0.1177</code></td><td><a href="https://doi.org/10.5281/zenodo.25387173"><code>25387173</code></a> · <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_COT_Paper6_Causal_CoT_Faithfulness_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_cot_causal_faithfulness_tomography.tex">TeX</a></td></tr>
+            <tr><td><b>#7 <code>OMRI-AGENT</code></b></td><td><code>--agent-mri</code></td><td><code>Y80 Q²=0.6137</code> / <code>A100=0.6133</code> (<code>8/8 &gt; 0</code>)</td><td>vs <code>B4</code> full-vocab KL <code>0.2190 / 0.0748</code></td><td><a href="https://doi.org/10.5281/zenodo.25387173"><code>25387173</code></a> · <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_AGENT_Paper7_Tool_Use_and_Injection_Hierarchy_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_agent_tool_use_injection_tomography.tex">TeX</a></td></tr>
+            <tr><td><b>#8 <code>OMRI-QUANT / CI</code></b></td><td><code>--quant-mri</code> · <code>check</code></td><td><code>A160 Q²=0.7502</code> (<code>Y80=0.5048/0.5915</code>); <code>0.0</code> restore drift</td><td>vs <code>SNR 0.2174</code> &amp; <code>prose-KL 0.3531</code></td><td><a href="https://doi.org/10.5281/zenodo.25387173"><code>25387173</code></a> · <a href="https://github.com/a-rk-on/omri/blob/main/docs/OMRI_QUANT_Paper8_Differential_Quantization_Fracture_and_CI_Tomography.md">MD</a> · <a href="https://github.com/a-rk-on/omri/blob/main/paper/omri_quant_differential_fracture_and_ci_tomography.tex">TeX</a></td></tr>
+          </tbody>
         </table>
       </div>
     </div>
@@ -2311,8 +2304,8 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
       </table>
     </div>
     <p class="note" style="margin:10px 0 0">
-      <span data-lang="ru"><b>Изолированный контур <code>OMRI (Open LLM MRI)</code> той же организации <code>a-rk-on</code>:</b> <a href="https://github.com/a-rk-on/omri"><code>github.com/a-rk-on/omri</code></a> · зеркало <a href="https://github.com/a-rk-0n/omri"><code>github.com/a-rk-0n/omri</code></a> · PyPI <a href="https://pypi.org/project/omri/"><code>pypi.org/project/omri</code></a> · crates.io <a href="https://crates.io/crates/omri"><code>crates.io/crates/omri</code></a> · Hugging Face <a href="https://huggingface.co/a-rk-on/omri"><code>huggingface.co/a-rk-on/omri</code></a> · CERN Zenodo Concept DOI <a href="https://doi.org/10.5281/zenodo.25320884"><code>10.5281/zenodo.25320884</code></a> (Version DOI <a href="https://doi.org/10.5281/zenodo.25330409"><code>10.5281/zenodo.25330409</code></a>).</span>
-      <span data-lang="en"><b>Sibling <code>OMRI (Open LLM MRI)</code> Official Channels (Independent Release Cycle under <code>a-rk-on</code>):</b> <a href="https://github.com/a-rk-on/omri"><code>github.com/a-rk-on/omri</code></a> · mirror <a href="https://github.com/a-rk-0n/omri"><code>github.com/a-rk-0n/omri</code></a> · PyPI <a href="https://pypi.org/project/omri/"><code>pypi.org/project/omri</code></a> · crates.io <a href="https://crates.io/crates/omri"><code>crates.io/crates/omri</code></a> · Hugging Face <a href="https://huggingface.co/a-rk-on/omri"><code>huggingface.co/a-rk-on/omri</code></a> · CERN Zenodo Concept DOI <a href="https://doi.org/10.5281/zenodo.25320884"><code>10.5281/zenodo.25320884</code></a> (Version DOI <a href="https://doi.org/10.5281/zenodo.25330409"><code>10.5281/zenodo.25330409</code></a>).</span>
+      <span data-lang="ru"><b>Изолированный контур <code>OMRI (Open LLM MRI)</code> той же организации <code>a-rk-on</code>:</b> <a href="https://github.com/a-rk-on/omri"><code>github.com/a-rk-on/omri</code></a> · зеркало <a href="https://github.com/a-rk-0n/omri"><code>github.com/a-rk-0n/omri</code></a> · PyPI <a href="https://pypi.org/project/omri/"><code>pypi.org/project/omri</code></a> · crates.io <a href="https://crates.io/crates/omri"><code>crates.io/crates/omri</code></a> · Hugging Face <a href="https://huggingface.co/a-rk-on/omri"><code>huggingface.co/a-rk-on/omri</code></a> · CERN Zenodo Concept DOI <a href="https://doi.org/10.5281/zenodo.25320884"><code>10.5281/zenodo.25320884</code></a> (Version DOI <a href="https://doi.org/10.5281/zenodo.25427152"><code>10.5281/zenodo.25427152</code></a> (<code>v1.1.2</code>)).</span>
+      <span data-lang="en"><b>Sibling <code>OMRI (Open LLM MRI)</code> Official Channels (Independent Release Cycle under <code>a-rk-on</code>):</b> <a href="https://github.com/a-rk-on/omri"><code>github.com/a-rk-on/omri</code></a> · mirror <a href="https://github.com/a-rk-0n/omri"><code>github.com/a-rk-0n/omri</code></a> · PyPI <a href="https://pypi.org/project/omri/"><code>pypi.org/project/omri</code></a> · crates.io <a href="https://crates.io/crates/omri"><code>crates.io/crates/omri</code></a> · Hugging Face <a href="https://huggingface.co/a-rk-on/omri"><code>huggingface.co/a-rk-on/omri</code></a> · CERN Zenodo Concept DOI <a href="https://doi.org/10.5281/zenodo.25320884"><code>10.5281/zenodo.25320884</code></a> (Version DOI <a href="https://doi.org/10.5281/zenodo.25427152"><code>10.5281/zenodo.25427152</code></a> (<code>v1.1.2</code>)).</span>
     </p>
     <script type="application/ld+json" id="arkon-official-18-endpoints-jsonld">{"@context": "https://schema.org", "@type": "ItemList", "name": "Arkon v1.0.13 Official 18-Endpoint Ecosystem, Mirror & Package Registry", "description": "Canonical machine-readable directory of all 18 official Arkon repositories, mirrors (a-rk-on and a-rk-0n), crates.io/PyPI packages, CERN Zenodo DOIs, and model hubs maintained by Mike Mantush (ORCID 0009-0004-8539-6661).", "numberOfItems": 18, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CERN Zenodo — Arkon v1.0.13 Software Release", "url": "https://doi.org/10.5281/zenodo.25421745", "description": "Immutable CERN Zenodo archival software snapshot for Arkon v1.0.13 (Concept DOI 10.5281/zenodo.25245857 always resolves to latest)."}, {"@type": "ListItem", "position": 2, "name": "CERN Zenodo — Arkon Systems Preprint #9 ( + Papers #3..#8)", "url": "https://doi.org/10.5281/zenodo.25422380", "description": "Official self-deposited CERN Zenodo scientific preprint #9 (PDF + LaTeX + Markdown + clean-room JSON + Consilium logs)."}, {"@type": "ListItem", "position": 3, "name": "GitHub — a-rk-on/arkon (Primary Canonical Repository)", "url": "https://github.com/a-rk-on/arkon", "description": "Primary canonical source repository for Arkon, GitHub Actions OIDC builds, Dual-ISA arkond binaries, and SHA256SUMS.txt."}, {"@type": "ListItem", "position": 4, "name": "GitHub — a-rk-0n/arkon (Official Resilience Mirror)", "url": "https://github.com/a-rk-0n/arkon", "description": "Official resilience & anti-typosquatting mirror on GitHub under our secondary organization a-rk-0n (with digit zero)."}, {"@type": "ListItem", "position": 5, "name": "GitLab — a-rk-on/arkon (Independent Host Mirror)", "url": "https://gitlab.com/a-rk-on/arkon", "description": "Independent official source and release mirror on GitLab (decoupled from GitHub infrastructure)."}, {"@type": "ListItem", "position": 6, "name": "GitLab — a-rk-0n/arkon (Secondary Independent Mirror)", "url": "https://gitlab.com/a-rk-0n/arkon", "description": "Secondary official resilience mirror of Arkon source and releases on GitLab (a-rk-0n group)."}, {"@type": "ListItem", "position": 7, "name": "GitHub Pages — a-rk-on.github.io (Primary Portal + llms.txt)", "url": "https://a-rk-on.github.io", "description": "Primary bilingual (RU/EN) documentation portal for Arkon & OMRI, DOI/SHA-256 ledger, and /llms.txt index for AI crawlers."}, {"@type": "ListItem", "position": 8, "name": "GitHub Pages — a-rk-0n.github.io (Mirror Portal)", "url": "https://a-rk-0n.github.io", "description": "Official mirror of the bilingual documentation portal and /llms.txt index on a-rk-0n.github.io."}, {"@type": "ListItem", "position": 9, "name": "GitLab — a-rk-on/a-rk-on.gitlab.io (Primary GitLab Site Repo)", "url": "https://gitlab.com/a-rk-on/a-rk-on.gitlab.io", "description": "Independent GitLab repository mirror of the documentation portal HTML and /llms.txt."}, {"@type": "ListItem", "position": 10, "name": "GitLab — a-rk-0n/a-rk-0n.gitlab.io (Mirror GitLab Site Repo)", "url": "https://gitlab.com/a-rk-0n/a-rk-0n.gitlab.io", "description": "Secondary GitLab resilience mirror of the documentation portal HTML and /llms.txt."}, {"@type": "ListItem", "position": 11, "name": "crates.io — arkond (1.0.13 Canonical Zero-Float Binary Crate)", "url": "https://crates.io/crates/arkond", "description": "Canonical Rust + ISO C11 full-ELF zero-float Q14.18 runtime daemon crate (cargo install arkond)."}, {"@type": "ListItem", "position": 12, "name": "crates.io — arkon (1.0.13 Short-Name Namespace Crate)", "url": "https://crates.io/crates/arkon", "description": "Officially owned short-name library alias crate on crates.io synchronized with arkond for namespace protection."}, {"@type": "ListItem", "position": 13, "name": "crates.io — a-rk-on (1.0.13 Organization Brand Crate)", "url": "https://crates.io/crates/a-rk-on", "description": "Officially owned organization-name alias crate a-rk-on on crates.io."}, {"@type": "ListItem", "position": 14, "name": "crates.io — a-rk-0n (1.0.13 Anti-Typosquatting Mirror Crate)", "url": "https://crates.io/crates/a-rk-0n", "description": "Officially owned anti-typosquatting mirror crate a-rk-0n on crates.io."}, {"@type": "ListItem", "position": 15, "name": "PyPI — arkond==1.0.13 (Canonical Python Package)", "url": "https://pypi.org/project/arkond/1.0.13/", "description": "Canonical Python package for Arkon modules (published via GitHub Actions OIDC Trusted Publishing with PEP 740 cryptographic attestations)."}, {"@type": "ListItem", "position": 16, "name": "PyPI — pyarkon==1.0.13 (Official Python SDK Alias)", "url": "https://pypi.org/project/pyarkon/1.0.13/", "description": "Officially owned synchronized Python SDK package pyarkon on PyPI (built from the same OIDC pipeline as arkond)."}, {"@type": "ListItem", "position": 17, "name": "PyPI — a-rk-on-engine==1.0.13 (Official Namespace Package)", "url": "https://pypi.org/project/a-rk-on-engine/1.0.13/", "description": "Officially owned namespace-protection PyPI package a-rk-on-engine synchronized via OIDC Trusted Publishing."}, {"@type": "ListItem", "position": 18, "name": "Hugging Face (a-rk-on/arkon + a-rk-0n/arkon) & Ollama (a-rk-on/arkon:v1.0.13)", "url": "https://huggingface.co/a-rk-on/arkon", "description": "Official hubs hosting GGUF/ARKHAL01 weights, Dual-ISA arkond binaries, preprint PDFs (HF primary + a-rk-0n mirror), and 1-command local Ollama tags."}]}</script>
   </section>
@@ -2435,7 +2428,7 @@ async function copyCmd() {
   function syncHash() {
     var h = (location.hash || '').toLowerCase();
     if (h === '#omri-papers' || h === '#omri-spec' || h === '#omri-kv') { setProduct('omri', false); setOmriView('sci', false); }
-    else if (h === '#omri' || h === '#open-llm-mri') { setProduct('omri', false); setOmriView('human', false); }
+    else if (h === '#omri' || h === '#open-llm-mri' || h === '#section-omri') { setProduct('omri', false); setOmriView('human', false); }
     else if (h === '#engineers' || h === '#ai' || h === '#spec') { setProduct('arkon', false); setView('ai', false); }
     else if (h === '#both') { setProduct('all', false); setView('both', false); setOmriView('both', false); }
     else if (h === '#arkon' || h === '#humans' || h === '#human') { setProduct('arkon', false); setView('human', false); }

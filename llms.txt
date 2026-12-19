@@ -38,15 +38,17 @@
 - Systems Preprint #5 (v1.0.9 Sub-2 GiB Streaming Adaptation & Zero-RAM Quantization): https://doi.org/10.5281/zenodo.25380821
 - Systems Preprint #4 (v1.0.8 Addressable Washable Epistemic Memory): https://doi.org/10.5281/zenodo.25373011
 - Systems Preprint #3 (v1.0.7 Tri-Engine C11 Q14.18 / Mojo 1.2 / TPU Pallas): https://doi.org/10.5281/zenodo.25367892
-- OMRI Software Suite: Concept DOI https://doi.org/10.5281/zenodo.25320884 | Version DOI https://doi.org/10.5281/zenodo.25330409
-- Preprint #1 (OMRI Universal Layer MRI Levels 1-5): https://doi.org/10.5281/zenodo.25321036
-- Preprint #2 (OMRI-KV Live Cache Tomography Levels KV-0..KV-3): https://doi.org/10.5281/zenodo.25321394
+- OMRI Software Suite (v1.1.2): Concept DOI https://doi.org/10.5281/zenodo.25320884 | Version DOI https://doi.org/10.5281/zenodo.25427152 (v1.1.1: 10.5281/zenodo.25387173; v1.1.0: 10.5281/zenodo.25372912; v1.0.6: 10.5281/zenodo.25330409)
+- OMRI Preprint #1 (Universal Layer MRI Levels 1-5): https://doi.org/10.5281/zenodo.25321036
+- OMRI Preprint #2 (OMRI-KV Live Cache Tomography Levels KV-0..KV-3): https://doi.org/10.5281/zenodo.25321394
+- OMRI Preprints #3-#5 (OMRI-TK, OMRI-FA, OMRI-RK): archived in https://doi.org/10.5281/zenodo.25372912
+- OMRI Preprints #6-#8 (OMRI-COT, OMRI-AGENT, OMRI-QUANT & OMRI-CI): archived in https://doi.org/10.5281/zenodo.25387173
 
 ## 3. Sibling OMRI (Open LLM MRI) Official Channels (Isolated Release Cycle)
 
-- [GitHub OMRI (Primary)](https://github.com/a-rk-on/omri) — Standalone Open LLM MRI (Layer Levels 1-5 + Live KV-Cache Levels KV-0..KV-3) source repository.
+- [GitHub OMRI (Primary)](https://github.com/a-rk-on/omri) — Standalone Open LLM MRI v1.1.2 (37 Python modules, 8 diagnostic instruments: Layer/KV/TK/FA/RAG-KAG/CoT/Agent-IPI/Quant-CI + deterministic CI gate `omri --mode check`).
 - [GitHub OMRI (Mirror)](https://github.com/a-rk-0n/omri) — Official resilience mirror of OMRI on GitHub.
-- [PyPI omri](https://pypi.org/project/omri/) — Official Python scanner package (pip install omri).
-- [crates.io omri](https://crates.io/crates/omri) — Official zero-dependency Rust tensor-header & byte-distribution inspector (cargo install omri).
-- [Hugging Face OMRI](https://huggingface.co/a-rk-on/omri) — Official OMRI benchmark reports and preprints (#1 & #2) hub.
-- [CERN Zenodo OMRI Concept DOI](https://doi.org/10.5281/zenodo.25320884) — Official CERN Zenodo archival record for OMRI.
+- [PyPI omri==1.1.2](https://pypi.org/project/omri/1.1.2/) — Official Python scanner package (`pip install "omri[scan]==1.1.2"`; alias `open-llm-mri==1.1.2`).
+- [crates.io omri==1.1.2](https://crates.io/crates/omri) — Official zero-dependency Rust tensor-header & byte-distribution inspector (`cargo install omri --version "=1.1.2"`).
+- [Hugging Face OMRI](https://huggingface.co/a-rk-on/omri) — Official OMRI benchmark reports and self-deposited preprints (#1-#8) hub.
+- [CERN Zenodo OMRI Concept DOI](https://doi.org/10.5281/zenodo.25320884) — Permanent archival record (pinned v1.1.2: https://doi.org/10.5281/zenodo.25427152).
