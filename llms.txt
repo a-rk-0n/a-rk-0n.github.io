@@ -40,7 +40,7 @@
 - Systems Preprint #5 (v1.0.9 Sub-2 GiB Streaming Adaptation & Zero-RAM Quantization): https://doi.org/10.5281/zenodo.25380821
 - Systems Preprint #4 (v1.0.8 Addressable Washable Epistemic Memory): https://doi.org/10.5281/zenodo.25373011
 - Systems Preprint #3 (v1.0.7 Tri-Engine C11 Q14.18 / Mojo 1.2 / TPU Pallas): https://doi.org/10.5281/zenodo.25367892
-- OMRI Software Suite (v1.1.7, 48 Python modules + Rust CLI): Concept DOI https://doi.org/10.5281/zenodo.25320884 | Version DOI https://doi.org/10.5281/zenodo.25478027 (v1.1.6: 10.5281/zenodo.25473508; v1.1.5: 10.5281/zenodo.25438902; v1.1.4: 10.5281/zenodo.25433861; v1.1.3: 10.5281/zenodo.25428441)
+- OMRI Software Suite (v1.1.8, 49 Python modules + Rust CLI): Concept DOI https://doi.org/10.5281/zenodo.25320884 | Version DOI https://doi.org/10.5281/zenodo.25487056 (v1.1.7: 10.5281/zenodo.25478027; v1.1.6: 10.5281/zenodo.25473508; v1.1.5: 10.5281/zenodo.25438902; v1.1.4: 10.5281/zenodo.25433861; v1.1.3: 10.5281/zenodo.25428441)
 - Preprint #1 (OMRI Universal Layer MRI Levels 1-5): https://doi.org/10.5281/zenodo.25321036
 - Preprint #2 (OMRI-KV Live Cache Tomography Levels KV-0..KV-3): https://doi.org/10.5281/zenodo.25321394
 - OMRI Preprints #3-#8 (OMRI-TK, FA, RK, COT, AGENT, QUANT/CI): archived in https://doi.org/10.5281/zenodo.25372912 and https://doi.org/10.5281/zenodo.25387173
@@ -48,14 +48,15 @@
 - OMRI Preprint #10 (OMRI-MULTITURN: 19 models / G=15 lineages, causal dialogue-state revision, stale-turn echo & lag sweep): archived in https://doi.org/10.5281/zenodo.25438902
 - OMRI Preprint #11 (OMRI-ABSTENTION: 19 models / G=15 lineages, logit-level epistemic self-knowledge & unanswerable-slot calibration under NF4/W3g64 with true nested 5-fit/9-cal split-conformal calibration): archived in https://doi.org/10.5281/zenodo.25473508
 - OMRI Preprint #12 (OMRI-KVCACHE-FRACTURE: 19 models / G=15 lineages, 24,332 deterministic T4 forward calls, exact FP64 V_updated/V_stale/V_other KL chain rule, KIVI INT8/INT4/INT2 vs weight NF4/W3g64 & wrong-axis KV tomography; confirmatory Holm(6) 0/6 Class III negative finding): archived in https://doi.org/10.5281/zenodo.25478027
+- OMRI Preprint #13 (OMRI-KVCACHE-COMPETENT-2K: 19 models / G=15 lineages, balanced 4-shot Hamming==1 dL==0 selector pairs, isolated 2x2 single-axis K vs V KV-quantization factorial, matched-byte StreamingLLM/H2O/SnapKV eviction at T=512/1536, gemma-3 SWA boundary probe, Holm(3) + TOST & ordinary LOFO lambda=1.0): archived in https://doi.org/10.5281/zenodo.25487056
 
 ## 3. Sibling OMRI (Open LLM MRI) Official Channels (Isolated Release Cycle)
 
-- [GitHub OMRI (Primary)](https://github.com/a-rk-on/omri) — Standalone Open LLM MRI v1.1.7 (48 Python modules: 8 diagnostic instruments + KVCACHE-FRACTURE, ABSTENTION, MULTITURN, QUANT v2, Forensics F1-F6, Auto-Slim v1.1, Transplant, 6-axis Honest Atlas, SARIF 2.1.0, GitHub Action & 7-tool stdio MCP server).
+- [GitHub OMRI (Primary)](https://github.com/a-rk-on/omri) — Standalone Open LLM MRI v1.1.8 (49 Python modules: 8 diagnostic instruments + KVCACHE-COMPETENT-2K, KVCACHE-FRACTURE, ABSTENTION, MULTITURN, QUANT v2, Forensics F1-F6, Auto-Slim v1.1, Transplant, 6-axis Honest Atlas, SARIF 2.1.0, GitHub Action & 7-tool stdio MCP server).
 - [GitHub OMRI (Mirror)](https://github.com/a-rk-0n/omri) — Official resilience mirror of OMRI on GitHub.
 - [PyPI omri](https://pypi.org/project/omri/) — Official Python scanner package (pip install omri).
 - [crates.io omri](https://crates.io/crates/omri) — Official zero-dependency Rust tensor-header & byte-distribution inspector (cargo install omri).
-- [Hugging Face OMRI](https://huggingface.co/a-rk-on/omri) — Official OMRI benchmark reports and preprints (#1-#12) hub.
+- [Hugging Face OMRI](https://huggingface.co/a-rk-on/omri) — Official OMRI benchmark reports and preprints (#1-#13) hub.
 - [CERN Zenodo OMRI Concept DOI](https://doi.org/10.5281/zenodo.25320884) — Official CERN Zenodo archival record for OMRI.
 
 ## 4. Arkon vs. Corp — Open-Science Commitment ($0, Apache-2.0 vs. Closed Corporate Black-Box APIs)
