@@ -460,7 +460,7 @@
     </button>
     <button class="prod-btn" id="prod-btn-omri" onclick="setProduct('omri')">
       <span class="p-title"><span data-lang="ru">2. OMRI (<code>Open LLM MRI</code> · МРТ-сканер LLM)</span><span data-lang="en">2. OMRI (<code>Open LLM MRI</code> · Layer &amp; KV-Cache Scanner)</span></span>
-      <span class="p-sub"><span data-lang="ru"><code>v1.1.8</code> · <code>KVCACHE-COMPETENT-2K/FRACTURE/ABSTENTION/MULTITURN/SARIF/MCP</code> + 13 препринтов в CERN</span><span data-lang="en"><code>v1.1.8</code> · <code>KVCACHE-COMPETENT-2K/FRACTURE/ABSTENTION/MULTITURN/SARIF/MCP</code> + 13 CERN preprints</span></span>
+      <span class="p-sub"><span data-lang="ru"><code>v1.1.9</code> · <code>KVCACHE-CONFIRM-7B/COMPETENT-2K/FRACTURE/ABSTENTION/SARIF/MCP</code> + 14 препринтов в CERN</span><span data-lang="en"><code>v1.1.9</code> · <code>KVCACHE-CONFIRM-7B/COMPETENT-2K/FRACTURE/ABSTENTION/SARIF/MCP</code> + 14 CERN preprints</span></span>
     </button>
   </div>
 </nav>
@@ -2341,39 +2341,39 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
   <div id="product-omri"><span id="section-omri"></span>
     <section class="hero">
       <div class="eyebrow">
-        <span data-lang="ru">OMRI (Open LLM MRI) v1.1.8 · Открытый МРТ-сканер нейросетей и CI-шлюз · 13 препринтов в CERN Zenodo (самодепонирование + аудит Консилиума) · Apache-2.0</span>
-        <span data-lang="en">OMRI (Open LLM MRI) v1.1.8 · Open-Source LLM MRI Scanner &amp; CI Gate · 13 Self-Deposited CERN Zenodo Preprints · Apache-2.0</span>
+        <span data-lang="ru">OMRI (Open LLM MRI) v1.1.9 · Открытый МРТ-сканер нейросетей и CI-шлюз · 14 препринтов в CERN Zenodo (самодепонирование + аудит Консилиума) · Apache-2.0</span>
+        <span data-lang="en">OMRI (Open LLM MRI) v1.1.9 · Open-Source LLM MRI Scanner &amp; CI Gate · 14 Self-Deposited CERN Zenodo Preprints · Apache-2.0</span>
       </div>
 
       <div data-lang="ru">
         <h1><code>OMRI</code> (<code>Open LLM MRI</code>) — открытый 8-приборный МРТ-сканер весов, <code>KV</code>-кэша, <code>RAG/KAG</code>, <code>CoT</code>, агентов и квантизации</h1>
         <p class="hero-lead">
-          Отдельный научно-измерительный прибор (<code>pip install "omri[scan]==1.1.8"</code> · <code>cargo install omri --version "=1.1.8"</code> · <code>49</code> модулей Python + Rust CLI, <code>0</code> внешних БД, <code>0</code> вызовов <code>LLM-as-a-Judge</code>), проверяющий открытые модели любых производителей (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba / Mamba-2</code> и <code>RWKV-7</code>) по точным каузальным законам сохранения и 40-символьным SHA-хэшам ревизий.
+          Отдельный научно-измерительный прибор (<code>pip install "omri[scan]==1.1.9"</code> · <code>cargo install omri --version "=1.1.9"</code> · <code>50</code> модулей Python + Rust CLI, <code>0</code> внешних БД, <code>0</code> вызовов <code>LLM-as-a-Judge</code>), проверяющий открытые модели любых производителей (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba / Mamba-2</code> и <code>RWKV-7</code>) по точным каузальным законам сохранения и 40-символьным SHA-хэшам ревизий.
         </p>
       </div>
       <div data-lang="en">
         <h1><code>OMRI</code> (<code>Open LLM MRI</code>) — Vendor-Neutral 8-Instrument Mechanistic MRI Suite &amp; Deterministic CI Gate</h1>
         <p class="hero-lead">
-          Standalone open-source diagnostic instrument (<code>pip install "omri[scan]==1.1.8"</code> · <code>cargo install omri --version "=1.1.8"</code> · <code>49</code> Python modules + Rust CLI, <code>0</code> external DBs, <code>0</code> <code>LLM-as-a-Judge</code> calls) auditing <code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba / Mamba-2</code>, and <code>RWKV-7</code> checkpoints via exact <code>FP64</code> conservation laws and pinned 40-character commit SHAs.
+          Standalone open-source diagnostic instrument (<code>pip install "omri[scan]==1.1.9"</code> · <code>cargo install omri --version "=1.1.9"</code> · <code>50</code> Python modules + Rust CLI, <code>0</code> external DBs, <code>0</code> <code>LLM-as-a-Judge</code> calls) auditing <code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba / Mamba-2</code>, and <code>RWKV-7</code> checkpoints via exact <code>FP64</code> conservation laws and pinned 40-character commit SHAs.
         </p>
       </div>
 
       <div class="box box-strong" style="margin:14px 0 16px">
-        <div data-lang="ru"><strong>Запуск всех 8 приборов <code>OMRI v1.1.8</code> одной командой (+ автономный <code>HTML5/SVG</code> атлас и CI-шлюз):</strong></div>
-        <div data-lang="en"><strong>Run All 8 Instruments of <code>OMRI v1.1.8</code> in One Command (+ Offline <code>HTML5/SVG</code> Atlas &amp; CI Gate):</strong></div>
+        <div data-lang="ru"><strong>Запуск всех 8 приборов <code>OMRI v1.1.9</code> одной командой (+ автономный <code>HTML5/SVG</code> атлас и CI-шлюз):</strong></div>
+        <div data-lang="en"><strong>Run All 8 Instruments of <code>OMRI v1.1.9</code> in One Command (+ Offline <code>HTML5/SVG</code> Atlas &amp; CI Gate):</strong></div>
         <div class="cmd-box">
-          <code id="omri-cmd">pip install "omri[scan]==1.1.8" &amp;&amp; omri --model Qwen/Qwen2.5-1.5B --rate-distortion --verify-slim-recipe --task-kernel --rag-kag-mri --cot-mri --agent-mri --quant-mri --multiturn-mri --abstention-mri --kv-fracture-mri --kv-competent-mri --out mri.json --out-html atlas.html</code>
+          <code id="omri-cmd">pip install "omri[scan]==1.1.9" &amp;&amp; omri --model Qwen/Qwen2.5-1.5B --rate-distortion --verify-slim-recipe --task-kernel --rag-kag-mri --cot-mri --agent-mri --quant-mri --multiturn-mri --kv-fracture-mri --kv-competent-mri --kv-confirm-mri --out mri.json --out-html atlas.html</code>
           <button class="copy-btn" onclick="copyTextById('omri-cmd', this)">
             <span data-lang="ru">Скопировать</span>
             <span data-lang="en">Copy</span>
           </button>
         </div>
         <div class="links-row" style="margin-top:10px">
-          <a class="btn-link primary" href="https://doi.org/10.5281/zenodo.25487056">CERN Zenodo v1.1.8 (10.5281/zenodo.25487056)</a>
-          <a class="btn-link primary" href="https://colab.research.google.com/github/a-rk-on/omri/blob/main/notebooks/OMRI_v1_1_8_1Click_Suite_Replication.ipynb">1-Click Colab v1.1.8 (KVCACHE-COMPETENT-2K)</a>
+          <a class="btn-link primary" href="https://doi.org/10.5281/zenodo.25509404">CERN Zenodo v1.1.9 (10.5281/zenodo.25509404)</a>
+          <a class="btn-link primary" href="https://colab.research.google.com/github/a-rk-on/omri/blob/main/notebooks/OMRI_v1_1_9_1Click_Suite_Replication.ipynb">1-Click Colab v1.1.9 (KVCACHE-CONFIRM-7B)</a>
           <a class="btn-link" href="https://github.com/a-rk-on/omri">GitHub (a-rk-on/omri)</a>
           <a class="btn-link" href="https://github.com/a-rk-on/omri/blob/main/CHANGELOG.md">CHANGELOG</a>
-          <a class="btn-link" href="https://pypi.org/project/omri/1.1.8/">PyPI (omri==1.1.8)</a>
+          <a class="btn-link" href="https://pypi.org/project/omri/1.1.9/">PyPI (omri==1.1.9)</a>
           <a class="btn-link" href="https://crates.io/crates/omri">crates.io (omri)</a>
           <a class="btn-link" href="https://huggingface.co/a-rk-on/omri">Hugging Face (a-rk-on/omri)</a>
           <a class="btn-link" href="https://github.com/a-rk-on/omri/blob/main/paper/OMRI_Paper1_Universal_Neural_MRI_v1_0_5.pdf">Paper #1 PDF</a>
@@ -2398,14 +2398,14 @@ python benchmarks/verify_arkon_zero_duel_checkpoint.py --download</pre>
     <div id="omri-view-human">
       <div class="box box-strong" style="margin:0 0 18px">
         <div data-lang="ru">
-          <h2 style="margin-top:0">🔬 Что такое <code>OMRI v1.1.8</code> простыми словами («Мотор» vs «МРТ-сканер»)</h2>
+          <h2 style="margin-top:0">🔬 Что такое <code>OMRI v1.1.9</code> простыми словами («Мотор» vs «МРТ-сканер»)</h2>
           <p>
             <b><code>OMRI</code> (<code>Open LLM MRI</code>)</b> — не чат-бот, а <b>открытый диагностический томограф и CI-контроль качества</b> для любых нейросетей (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba-2</code>, <code>RWKV-7</code>). Все <code>8</code> приборов работают в одной загрузке модели в VRAM без внешних баз данных и без платных вызовов «ИИ-судьи».
           </p>
           <p style="margin-bottom:0"><b>Статус научных работ:</b> все 8 препринтов (<code>#1–#8</code>) — это <b>самодепонированные научные препринты</b> в CERN Zenodo (прошли многораундовый аудит LLM-Консилиума и воспроизводимые GPU-проверки, но не проходили журнальное рецензирование).</p>
         </div>
         <div data-lang="en">
-          <h2 style="margin-top:0">🔬 What Is <code>OMRI v1.1.8</code> in Plain Words (“The Engine” vs “The MRI Scanner”)</h2>
+          <h2 style="margin-top:0">🔬 What Is <code>OMRI v1.1.9</code> in Plain Words (“The Engine” vs “The MRI Scanner”)</h2>
           <p>
             <b><code>OMRI</code> (<code>Open LLM MRI</code>)</b> is not a chatbot — it is a <b>vendor-neutral diagnostic tomograph and CI/CD deployment gate</b> for any open-weight LLM (<code>Transformer</code>, <code>GQA</code>, <code>SWA</code>, <code>MLA</code>, <code>MoE</code>, <code>Mamba-2</code>, <code>RWKV-7</code>). All <code>8</code> instruments run inside a single VRAM session with zero external DBs and zero <code>LLM-as-a-Judge</code> calls.
           </p>
