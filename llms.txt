@@ -50,9 +50,11 @@
 - Systems Preprint #5 (v1.0.9 Sub-2 GiB Streaming Adaptation & Zero-RAM Quantization): https://doi.org/10.5281/zenodo.25380821
 - Systems Preprint #4 (v1.0.8 Addressable Washable Epistemic Memory): https://doi.org/10.5281/zenodo.25373011
 - Systems Preprint #3 (v1.0.7 Tri-Engine C11 Q14.18 / Mojo 1.2 / TPU Pallas): https://doi.org/10.5281/zenodo.25367892
-- OMRI Software Suite: Concept DOI https://doi.org/10.5281/zenodo.25320884 | Version DOI https://doi.org/10.5281/zenodo.25330409
+- OMRI Software Suite (v1.2.0, 51 Python modules + Rust CLI): Concept DOI https://doi.org/10.5281/zenodo.25320884 | Version DOI https://doi.org/10.5281/zenodo.25550992 (v1.1.9: 10.5281/zenodo.25509404; v1.0.6: 10.5281/zenodo.25330409)
 - Preprint #1 (OMRI Universal Layer MRI Levels 1-5): https://doi.org/10.5281/zenodo.25321036
 - Preprint #2 (OMRI-KV Live Cache Tomography Levels KV-0..KV-3): https://doi.org/10.5281/zenodo.25321394
+- OMRI Preprint #14 (OMRI-KVCACHE-CONFIRM-7B, v1.1.9): archived in https://doi.org/10.5281/zenodo.25509404
+- OMRI Preprint #15 (OMRI-EVICT-RETENTION-LOG, v1.2.0: 17 model-level analysis units under unified transformers 5.20.2, Q-blocked exact FP32 H2O/SnapKV scorer, 450 conservation cells, H2O-75% vs H2O-50% policy-reallocation DiD, K-axis scaling T={512..16384}, clean Holm(2) + Bonferroni(2), G_comp=7 descriptive downgrade, mamba2 linear_attention fix): archived in https://doi.org/10.5281/zenodo.25550992
 
 ## 3. Sibling OMRI (Open LLM MRI) Official Channels (Isolated Release Cycle)
 
@@ -60,7 +62,7 @@
 - [GitHub OMRI (Mirror)](https://github.com/a-rk-0n/omri) — Official resilience mirror of OMRI on GitHub.
 - [PyPI omri](https://pypi.org/project/omri/) — Official Python scanner package (pip install omri).
 - [crates.io omri](https://crates.io/crates/omri) — Official zero-dependency Rust tensor-header & byte-distribution inspector (cargo install omri).
-- [Hugging Face OMRI](https://huggingface.co/a-rk-on/omri) — Official OMRI benchmark reports and preprints (#1 & #2) hub.
+- [Hugging Face OMRI](https://huggingface.co/a-rk-on/omri) — Official OMRI benchmark reports and preprints (#1-#15) hub.
 - [CERN Zenodo OMRI Concept DOI](https://doi.org/10.5281/zenodo.25320884) — Official CERN Zenodo archival record for OMRI.
 
 ## 4. Arkon vs. Corp — Open-Science Commitment ($0, Apache-2.0 vs. Closed Corporate Black-Box APIs)
