@@ -81,6 +81,7 @@
 - OMRI Preprint #25 (OMRI-SPLITK-2X2PYR-ROLLOUT, v1.3.1): https://doi.org/10.5281/zenodo.25673298 (concept: https://doi.org/10.5281/zenodo.25673297, sw archive: https://doi.org/10.5281/zenodo.25673285)
 - OMRI Preprint #26 (OMRI-LONGCTX-SPLITK-LAM75-CROSSOVER, v1.3.2): https://doi.org/10.5281/zenodo.25680401 (concept: https://doi.org/10.5281/zenodo.25680400, prereg: https://doi.org/10.5281/zenodo.25675222, sw archive: https://doi.org/10.5281/zenodo.25680366)
 - OMRI Preprint #27 (OMRI-PYR2X2-FRESH-REPLICATION, frozen v1.3.2): https://doi.org/10.5281/zenodo.25703367 (concept: https://doi.org/10.5281/zenodo.25703366, prereg: https://doi.org/10.5281/zenodo.25701037, sw: https://doi.org/10.5281/zenodo.25680366)
+- OMRI Preprint #28 (OMRI-TEMPLATE-FREE-GQA-LONGCTX, frozen v1.3.2): https://doi.org/10.5281/zenodo.25714462 (concept: https://doi.org/10.5281/zenodo.25714461, prereg: https://doi.org/10.5281/zenodo.25709684, sw: https://doi.org/10.5281/zenodo.25680366)
 
 ## 3. Sibling OMRI (Open LLM MRI) Official Channels (Isolated Release Cycle)
 
